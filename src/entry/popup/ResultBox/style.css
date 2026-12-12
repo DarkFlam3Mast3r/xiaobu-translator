@@ -1,0 +1,9 @@
+.popup-container {
+    width: 250px;
+    height: fit-content;
+    background: var(--bg-total);
+    color: var(--text-normal) !important;
+}
+.popup-container__content {
+    margin: 0 4px;
+}

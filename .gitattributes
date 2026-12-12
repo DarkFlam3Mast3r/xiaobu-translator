@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.gz binary
+*.ttf binary
+*.pfb binary
+*.bcmap binary
+public/pdf-viewer/** -text

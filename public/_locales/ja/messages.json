@@ -1,0 +1,1052 @@
+{
+    "extName": {
+        "message": "小布翻訳"
+    },
+    "extDescription": {
+        "message": "選択したテキストやウェブページ、PDFを翻訳し、履歴と単語帳を端末に保存します。"
+    },
+    "extActivateExtensionDescription": {
+        "message": "拡張機能のアクティブ化"
+    },
+    "extTranslateCommandDescription": {
+        "message": "選択したテキストを翻訳する"
+    },
+    "extListenCommandDescription": {
+        "message": "選択したテキストの音声を聞く"
+    },
+    "extCallOutCommandDescription": {
+        "message": "ウェブページで拡張機能を呼び出す"
+    },
+    "extToggleAutoInsertResultDescription": {
+        "message": "「翻訳結果をWebページに自動的に挿入する」オプションを切り替えます"
+    },
+    "extTranslateCurrentPageDescription": {
+        "message": "現在のページを翻訳する"
+    },
+    "extOpenSeparateWindowDescription": {
+        "message": "スタンドアロン翻訳ウィンドウを開く"
+    },
+    "extCloseCommandDescription": {
+        "message": "ウェブページで拡張機能を閉じる"
+    },
+    "extOpenWithPdfViewerDescription": {
+        "message": "PDFビューアでこのページを開く"
+    },
+    "extSwitchWTDisplayModeDescription": {
+        "message": "Webページ内でWebページ翻訳結果の表示モードを切り変えます"
+    },
+    "extTogglePageTranslationStateDescription": {
+        "message": "現在のページのページ翻訳状態を切り替える"
+    },
+    "titleSeparateWindow": {
+        "message": "スタンドアロン翻訳ウィンドウ"
+    },
+    "optionsTitle": {
+        "message": "オプション"
+    },
+    "optionsTranslate": {
+        "message": "翻訳"
+    },
+    "optionsHistory": {
+        "message": "履歴とプライバシー"
+    },
+    "optionsLanguage": {
+        "message": "言語"
+    },
+    "optionsEnableContextMenus": {
+        "message": "コンテキストメニューを有効にする"
+    },
+    "optionsDefaultTranslateOptions": {
+        "message": "デフォルトの翻訳オプション"
+    },
+    "optionsSource": {
+        "message": "ソース"
+    },
+    "optionsFrom": {
+        "message": "ソース言語"
+    },
+    "optionsTo": {
+        "message": "目標言語"
+    },
+    "optionsTranslateDirectly": {
+        "message": "テキストを選択後で直接翻訳する"
+    },
+    "optionsTranslateBlackListMode": {
+        "message": "ブラックリストモード"
+    },
+    "optionsEnableHistory": {
+        "message": "翻訳記録を有効にする"
+    },
+    "optionsHistoryBlackListMode": {
+        "message": "ブラックリストモード"
+    },
+    "optionsTheme": {
+        "message": "テーマ"
+    },
+    "optionsDarkMode": {
+        "message": "ダークモード"
+    },
+    "optionsShowButtonAfterSelect": {
+        "message": "テキストを選択した後にボタンを表示"
+    },
+    "optionsShowButtonAfterSelectDescription": {
+        "message": "テキストを選択した後にマウスの左ボタンを離すと、下でチェックしたボタンが表示されます。ボタンの順序は、チェックした順序に関連しています。ボタンを表示したくない場合は、すべてのボタンのチェックを外してください。"
+    },
+    "optionsAudio": {
+        "message": "音声"
+    },
+    "optionsDefaultAudioOptions": {
+        "message": "デフォルトの音声オプション"
+    },
+    "optionsTranslateWithKeyPress": {
+        "message": "「Ctrl」キーを押してテキストを選択した後に翻訳する"
+    },
+    "optionsInWebPage": {
+        "message": "ウェブページ内"
+    },
+    "optionsDomainfilter": {
+        "message": "ドメイン名フィルター"
+    },
+    "optionsUseDotCn": {
+        "message": "URL で 「.cn」 を使用します（例えば：translate.google.cn）"
+    },
+    "optionsMode": {
+        "message": "モード"
+    },
+    "optionsMultipleTranslateMode": {
+        "message": "複数翻訳モード"
+    },
+    "optionsSourceList": {
+        "message": "ソースリスト"
+    },
+    "optionsEnabled": {
+        "message": "有効"
+    },
+    "optionsNotEnabled": {
+        "message": "無効"
+    },
+    "optionsEnablePdfViewer": {
+        "message": "PDFビューアを有効にする"
+    },
+    "optionsEnablePdfViewerDescription": {
+        "message": "このオプションを有効にすると、この拡張機能はすべてのPDFファイルのURLをリダイレクトします。PDFビューアを使用すると、この拡張機能をPDFファイルで使用することができます。ローカルPDFファイルでもこの拡張機能を有効にする場合は、拡張機能管理の「ファイルの URL へのアクセスを許可する」をチェックしてください。"
+    },
+    "optionsPreferredLanguage": {
+        "message": "優先言語"
+    },
+    "optionsPreferredLanguageDescription": {
+        "message": "翻訳の目標言語が「自動選択」の場合、「優先言語」に翻訳されます。テキストの言語が「優先言語」と同じ場合、「第二優先言語」に翻訳されます。"
+    },
+    "optionsKeyboardShortcut": {
+        "message": "キーボードショートカット"
+    },
+    "optionsCallOutCommandDescription": {
+        "message": "このキーボードショートカットでは、ウェブページで拡張機能を有効にしている場合に、ウェブページ内の拡張機能を呼び出すことができます。拡張機能をもう呼び出した状態でこのキーボードショートカットをクリックすると、テキストボックスにフォーカスします。"
+    },
+    "optionsCustomizeHere": {
+        "message": "ここでカスタマイズ"
+    },
+    "optionsButtonsPosition": {
+        "message": "ボタンの位置"
+    },
+    "optionsVolume": {
+        "message": "音量"
+    },
+    "optionsPlaybackRate": {
+        "message": "再生速度"
+    },
+    "optionsPlayTestAudio": {
+        "message": "テストオーディオを再生する"
+    },
+    "optionsHideButtonAfterFixedTime": {
+        "message": "一定時間後にボタンを非表示にする"
+    },
+    "optionsTheFixedTimeOfHidingButton": {
+        "message": "ボタンを非表示にするの固定時間"
+    },
+    "optionsRespondToSeparateWindow": {
+        "message": "スタンドアロン翻訳ウィンドウに応答する"
+    },
+    "optionsRememberStwSizeAndPosition": {
+        "message": "スタンドアロン翻訳ウィンドウのサイズと位置を記憶する"
+    },
+    "optionsStwDescription": {
+        "message": "スタンドアロン翻訳ウィンドウでは、「複数翻訳モード」の翻訳パネルを使用して、同じ翻訳設定を共有します。スタンドアロン翻訳ウィンドウはキーボードショートカットにも応答できます。"
+    },
+    "optionsResetSizeAndPosition": {
+        "message": "サイズと位置をリセットする"
+    },
+    "optionsSecondPreferredLanguage": {
+        "message": "第二優先言語"
+    },
+    "optionsPinThePanelWhileOpeningIt": {
+        "message": "パネルを開くときに固定する"
+    },
+    "optionsPinThePanelWhileOpeningItDescription": {
+        "message": "パネルを非表示にした状態で翻訳する場合や、「ウェブページで拡張機能を呼び出す」ショートカットを使用している場合は、パネルが自動的に固定されます。"
+    },
+    "optionsRememberPositionOfPinnedPanel": {
+        "message": "固定されたパネルの位置を記憶する"
+    },
+    "optionsRememberPositionOfPinnedPanelDescription": {
+        "message": "パネルの固定しない状態でピンアイコンをクリックすると、最後に固定された位置に自動的に移動します。パネルを固定する状態で移動すると、移動後の位置は自動的にすべてのページに同期されます。"
+    },
+    "optionsTranslatePanel": {
+        "message": "翻訳パネル"
+    },
+    "optionsMaxHeightOfTranslatePanel": {
+        "message": "翻訳パネルの最大高さ"
+    },
+    "optionsPercentage": {
+        "message": "パーセント"
+    },
+    "optionsWidthOfTranslatePanel": {
+        "message": "翻訳パネルの幅"
+    },
+    "optionsFontSizeOfTranslatePanel": {
+        "message": "翻訳パネルのフォントサイズ"
+    },
+    "optionsStwAutoRespondDescription": {
+        "message": "スタンドアロン翻訳ウィンドウは、拡張機能が利用できないページのコンテキストメニューの「翻訳」項目をクリックした翻訳リクエストに自動的に応答します。"
+    },
+    "optionsRememberHistoryPanelStatus": {
+        "message": "翻訳記録パネルのステータスを記憶する"
+    },
+    "optionsTranslateDirectlyWhilePinning": {
+        "message": "翻訳パネルの固定中に直接翻訳する"
+    },
+    "optionsDoNotRespondInTextBox": {
+        "message": "テキストボックスに応答しない"
+    },
+    "optionsDoNotRespondInTextBoxDescription": {
+        "message": "テキストボックスでテキストを選択するでも、拡張機能は「ボタンを表示」や「自動翻訳」をしません。"
+    },
+    "optionsMore": {
+        "message": "小布翻訳について"
+    },
+    "optionsAutoTranslateAfterInput": {
+        "message": "入力ボックスに入力した後に自動翻訳する"
+    },
+    "optionsAutoTranslateAfterInputDescription": {
+        "message": "あなたが入力ボックスに入力した0.6秒後に拡張機能が自動的に翻訳リクエストを送ります。無効にする場合は「Ctrl + Enter」キーボードショートカットを使って翻訳リクエストを送ります。"
+    },
+    "optionsContextMenus": {
+        "message": "コンテキストメニュー"
+    },
+    "optionsClipboard": {
+        "message": "クリップボード"
+    },
+    "optionsAllowExtensionToReadClipboard": {
+        "message": "拡張機能にクリップボードの読み取りを許可する"
+    },
+    "optionsAllowExtensionToReadClipboardDescription": {
+        "message": "一部の機能では、拡張機能がクリップボードを読み取って最後のテキストを取得できるようにする必要があります。例えば：入力ボックスに自動的に貼り付け。"
+    },
+    "optionsReadClipboardAutomatically": {
+        "message": "入力ボックスに自動的に貼り付け"
+    },
+    "optionsReadClipboardAutomaticallyDescription": {
+        "message": "ポップアップページまたはスタンドアロン翻訳ウィンドウを開くときに、最後のクリップボードのテキストが入力ボックスに自動的に貼り付けられます。"
+    },
+    "optionsEnableInsertResult": {
+        "message": "拡張機能が翻訳結果をWebページ内で挿入を許可する"
+    },
+    "optionsEnableInsertResultDescription": {
+        "message": "このオプションを有効にして結果を挿入できる場合、翻訳結果の後に「挿入」アイコンが表示されます。アイコンをクリックすると、拡張機能は選択したテキストの後に翻訳結果を挿入します。アイコンをもう一度クリックすると、以前に挿入された翻訳結果が削除されます。"
+    },
+    "optionsBeta": {
+        "message": "この機能は十分に開発されていない可能性があり、互換性や破壊性的な問題がある可能性があります。バグを報告したり、機能の提案をしたりする場合は、開発者に連絡してください。"
+    },
+    "optionsAutoInsertResult": {
+        "message": "翻訳結果をWebページに自動的に挿入する"
+    },
+    "optionsAutoInsertResultDescription": {
+        "message": "このオプションを有効にすると、拡張機能は、翻訳リクエストが完了して挿入することができるときに、翻訳結果をWebページに自動的に挿入します。このオプションは、「『翻訳結果をWebページに自動的に挿入する』オプションを切り替えます」キーボードショートカットで切り替えることができます。"
+    },
+    "optionsTextPreprocessing": {
+        "message": "テキストの前処理"
+    },
+    "optionsTextPreprocessingDescription": {
+        "message": "「テキストの前処理」は正規表現を使用して、マッチしたテキストを置き換えます。正規表現に慣れていない場合は、自分で正規表現を作成することはお勧めしません。"
+    },
+    "optionsReplaceWithRegExp": {
+        "message": "正規表現で置き換える"
+    },
+    "optionsPattern": {
+        "message": "パターン"
+    },
+    "optionsFlags": {
+        "message": "フラグ"
+    },
+    "optionsReplacement": {
+        "message": "置換値"
+    },
+    "optionsModify": {
+        "message": "変更する"
+    },
+    "optionsPatternCanNotBeEmpty": {
+        "message": "パターンを空にすることはできません。"
+    },
+    "optionsTestSomeText": {
+        "message": "テキストをテストする"
+    },
+    "optionsTestSomeTextDescription": {
+        "message": "下にいる左のテキストボックスにテキストを入力すると、処理されたテキストが右のテキストボックスに表示されます。"
+    },
+    "optionsConvertCamelCase": {
+        "message": "キャメルケースを変換する"
+    },
+    "optionsLearnMoreAboutTextPreprocessing": {
+        "message": "テキストの前処理をもっと知る。"
+    },
+    "optionsCustomizeStyle": {
+        "message": "スタイルをカスタマイズする"
+    },
+    "optionsCustomizeStyleDescription": {
+        "message": "入力したCSSは、オプションページを除くすべてのページに挿入されます。"
+    },
+    "optionsCustomizeStyleNotice": {
+        "message": "注意：要素とクラス名が変更されないという保証はありません。要素とクラス名が変更されると、入力したCSSによって「スタイルの乱れ」が発生する可能性があるため、ここで入力したCSSを調整する必要がある場合があります。"
+    },
+    "optionsPreview": {
+        "message": "プレビュー："
+    },
+    "optionsButtonTranslate": {
+        "message": "翻訳"
+    },
+    "optionsButtonListen": {
+        "message": "音声を聞く"
+    },
+    "optionsButtonCopy": {
+        "message": "コピー"
+    },
+    "optionsWebPageTranslating": {
+        "message": "Webページ翻訳"
+    },
+    "optionsDisplayMode": {
+        "message": "翻訳結果の表示モード"
+    },
+    "optionsOriginalText": {
+        "message": "原文"
+    },
+    "optionsTranslation": {
+        "message": "訳文"
+    },
+    "optionsWebPageTranslatingDescription": {
+        "message": "「Webページ翻訳」は、Webページ全体を選択した言語に翻訳できる機能です。コンテキストメニューまたはキーボードショートカットを使用して、「Webページ翻訳」をアクティブ化できます。「Webページ翻訳」をアクティブ化にすると、ページの右下隅にコントロールバーが表示されます。"
+    },
+    "optionsWebPageTranslateDirectly": {
+        "message": "「Webページ翻訳」をアクティブ化にした直後に翻訳する"
+    },
+    "optionsWebPageTranslateDirectlyDescription": {
+        "message": "このオプションを有効にして「Webページ翻訳」をアクティブ化にした後、「Webページ翻訳を開始する」ボタンをクリックする必要はありません。Webページは自動的に翻訳されます。"
+    },
+    "optionsNoControlBarWhileFirstActivating": {
+        "message": "初アクティブ化にしたときにコントロールバーを表示しない"
+    },
+    "optionsNoControlBarWhileFirstActivatingDescription": {
+        "message": "このオプションは、「『Webページ翻訳』をアクティブ化にした直後に翻訳する」オプションを有効にした場合にのみ使用できます。このオプションを有効にすると、「Webページ翻訳」が初アクティブ化にしたときにコントロールバーが表示されなくなります。初アクティブ化後、「Webページ翻訳」を再びアクティブにすると、コントロールバーを表示または非表示にできます。"
+    },
+    "optionsBeforeSendingTranslateRequest": {
+        "message": "翻訳リクエストを送信する前に"
+    },
+    "optionsBeforeSendingTranslateRequestDescription": {
+        "message": "翻訳したいテキストはリクエストを送信する前に処理されます。"
+    },
+    "optionsAfterSelectingText": {
+        "message": "テキストを選択した後"
+    },
+    "optionsAfterSelectingTextDescription": {
+        "message": "Webページで選択したテキストが処理されます。テキストは正規表現を通して空にされると、ボタンは表示されず、テキストは自動的に翻訳されません。非文字はデフォルトで空に置き換えられます。"
+    },
+    "optionsTranslateToTargetLanguage": {
+        "message": "目標言語に翻訳します"
+    },
+    "optionsAutoPasteInTheInputBoxErrorDescription": {
+        "message": "エラー：クリップボードの読み取り許可を取得できませんでした。クリップボードを読み取りの許可はこの拡張機能にとっては必要でございます。URLバーの右側のアイコンをクリックして拡張機能のクリップボードへのアクセスを許可できます。次のリンクでも許可を管理できます："
+    },
+    "optionsMultipleTranslateSourceListDescription": {
+        "message": "チェックしたソースは、デフォルトでパネルに表示されます。ソースの順序は、チェックした順序に関連しています。"
+    },
+    "optionsCustomTranslateSource": {
+        "message": "カスタム翻訳ソース"
+    },
+    "optionsCustomTranslateSourceDescription": {
+        "message": "自分や他の人が作成したカスタム翻訳ソースを追加できます。"
+    },
+    "optionsCustomTranslateSourceLearn": {
+        "message": "カスタム翻訳ソースをもっと知る。"
+    },
+    "optionsURLCanNotBeEmpty": {
+        "message": "URLを空にすることはできません。"
+    },
+    "optionsSyncSettingsToOtherBrowsers": {
+        "message": "設定を他のブラウザに同期する"
+    },
+    "optionsSyncSettingsToOtherBrowsersDescription": {
+        "message": "この機能を有効にするには、異なる環境で同じブラウザで同じアカウントにログインする必要があります。また、アカウントで拡張機能の同期が有効になっていることを確認する必要があります。"
+    },
+    "optionsSyncSettings": {
+        "message": "設定の同期"
+    },
+    "optionsDisplayOfTranslation": {
+        "message": "翻訳結果の表示"
+    },
+    "optionsDisplayOfTranslationDescription": {
+        "message": "どのようなコンテンツは、翻訳パネルに表示されるかを決めることができます。"
+    },
+    "optionsEnhancementOfDisplay": {
+        "message": "表示の強化"
+    },
+    "optionsAddUnderlineToTranslations": {
+        "message": "訳文に下線を追加します"
+    },
+    "optionsMouseHoverOverTranslation": {
+        "message": "訳文の上にマウスを置いたときに原文を表示します"
+    },
+    "optionsMouseHoverOverOriginalText": {
+        "message": "原文の上にマウスを置いたときに訳文を表示します"
+    },
+    "optionsNotDisplayingTheTranslationsDiscretely": {
+        "message": "訳文を非離散的に表示します"
+    },
+    "optionsCustomWebpageTranslateSource": {
+        "message": "カスタムWebページ翻訳ソース"
+    },
+    "optionsCustomWebpageTranslateSourceDescription": {
+        "message": "自分や他の人が作成したカスタムWebページ翻訳ソースを追加できます。"
+    },
+    "optionsCustomWebpageTranslateSourceLearn": {
+        "message": "カスタムWebページ翻訳ソースをもっと知る。"
+    },
+    "optionsExportSettings": {
+        "message": "エクスポート設定"
+    },
+    "optionsImportSettings": {
+        "message": "インポート設定"
+    },
+    "optionsFileSyncDescription": {
+        "message": "平文形式で一般設定のみ転送します。キー、カスタムサービス、サイト一覧、プライバシー設定は除外されます。"
+    },
+    "optionsWebpageTranslatingInstructions": {
+        "message": "Webページ翻訳説明"
+    },
+    "optionsTranslateDynamicContent": {
+        "message": "動的に生成されたコンテンツを翻訳する"
+    },
+    "optionsTranslateDynamicContentDescription": {
+        "message": "新しいテキストコンテンツを継続的に作成する一部のサイトでWebページ翻訳を使用すると、拡張機能が翻訳要求を送信し続ける可能性があります。"
+    },
+    "optionsEnterDomainNameHere": {
+        "message": "ここにドメイン名を入力"
+    },
+    "optionsEnableAutoTranslateWebpage": {
+        "message": "ウェブページの自動翻訳を有効にする"
+    },
+    "optionsEnableAutoTranslateWebpageDescription": {
+        "message": "このオプションは、「動的に生成されたコンテンツを翻訳する」オプションを有効にした場合にのみ使用できます。このオプションを有効にすると、「このサイトで自動翻訳を有効/無効にする」ボタンがコントロールバーに表示されます。下記のドメイン名リストにあるウェブサイトにアクセスすると、そのページが自動的に翻訳されます。"
+    },
+    "optionsMaintainParagraphStructure": {
+        "message": "段落構造を維持する"
+    },
+    "optionsTogglePageTranslationStateDescription": {
+        "message": "拡張機能が有効なページでこのキーボードショートカットを使用すると、ページ翻訳がアクティブしない状態でアクティブにしたり、アクティブした状態で閉じたりすることができます。"
+    },
+    "optionsKeepUsingDefaultAudioSource": {
+        "message": "この音声ソースを他の翻訳ソースで使用する"
+    },
+    "optionsParagraphWrap": {
+        "message": "段落検出時に改行で訳文を表示する"
+    },
+    "optionsSameLanguageHide": {
+        "message": "原文の言語が目標言語と同じ場合に訳文を表示しない"
+    },
+    "optionsTranslationStyleCustomization": {
+        "message": "訳文スタイルのカスタマイズ"
+    },
+    "optionsColor": {
+        "message": "色"
+    },
+    "optionsUnderlineColor": {
+        "message": "下線色"
+    },
+    "optionsUnderlineStyle": {
+        "message": "下線スタイル"
+    },
+    "optionsUnset": {
+        "message": "設定解除"
+    },
+    "optionsClose": {
+        "message": "閉じる"
+    },
+    "optionsTranslateIframeContent": {
+        "message": "iframe内の内容を翻訳する"
+    },
+    "optionsTranslateRedirectedSameDomainPage": {
+        "message": "リダイレクトされたページのドメイン名が元のページと同じ場合に自動的に翻訳する"
+    },
+    "optionsDisplayOriginalTextWhenCtrlPressed": {
+        "message": "「Ctrl」キーを同時に押したときのみ原文を表示する"
+    },
+    "optionsEnablePageTranslationCache": {
+        "message": "翻訳結果をディスクにキャッシュする"
+    },
+    "optionsEnablePageTranslationCacheDescription": {
+        "message": "ページ翻訳は、翻訳リクエストを送信する前にキャッシュを検索します。以前に翻訳したページを翻訳すると、翻訳の速度が向上し、翻訳リクエストの数を減らすことができます。"
+    },
+    "optionsClearTranslationCache": {
+        "message": "翻訳キャッシュをクリアする"
+    },
+    "optionsConfirmClearTranslationCache": {
+        "message": "翻訳キャッシュがクリアされます。"
+    },
+    "optionsSpecifyTranslate": {
+        "message": "翻訳するかしないかを指定する"
+    },
+    "optionsEnterURLFilterMatchedRules": {
+        "message": "URLを入力して一致したルールを選別"
+    },
+    "optionsAddRule": {
+        "message": "ルールを追加"
+    },
+    "optionsMatchURLs": {
+        "message": "URLの一致"
+    },
+    "optionsMatchURLsDescription": {
+        "message": "http(s)://接頭語は不要。ワイルドカード(*)とターミネータ($$)を使用できます。(,)を使用して区切ります。"
+    },
+    "optionsIncludeSelectors": {
+        "message": "CSSセレクタ - 翻訳"
+    },
+    "optionsExcludeSelectors": {
+        "message": "CSSセレクタ - 翻訳しない"
+    },
+    "optionsUpdateRule": {
+        "message": "ルールを更新"
+    },
+    "optionsMatchPatternError": {
+        "message": "前処理後の一致パターンは空になります。"
+    },
+    "optionsNotValidSelectorError": {
+        "message": "有効なセレクターではありません。"
+    },
+    "optionsAutoplayAudio": {
+        "message": "翻訳が完了したら自動的に音声を再生します"
+    },
+    "optionsAutoplayAudioDescription": {
+        "message": "原文の文字数が30以下と翻訳リクエストに一つ翻訳済みがある場合、原文の音声が自動的に再生されます。"
+    },
+    "optionsSelectAutoplayLanguage": {
+        "message": "自動再生の言語を選択する"
+    },
+    "optionsSelectAutoplayLanguageDescription": {
+        "message": "空の場合は、すべての言語が自動的に再生されます。空でない場合は、選択した言語のみが自動的に再生されます。"
+    },
+    "optionsSelectAutoPlayLanguageClear": {
+        "message": "選択された言語はすべて削除されます。"
+    },
+    "optionsSourceLanguage": {
+        "message": "ソース言語"
+    },
+    "themePreset": {
+        "message": "プリセット"
+    },
+    "themeTextColor": {
+        "message": "テキストの色"
+    },
+    "themeBackgroundColor": {
+        "message": "背景色"
+    },
+    "themeThemeName": {
+        "message": "テーマ名"
+    },
+    "themeSaveColor": {
+        "message": "色を保存"
+    },
+    "contentInputHere": {
+        "message": "ここに入力"
+    },
+    "contentTranslateAfterInput": {
+        "message": "入力後に翻訳"
+    },
+    "contentResult": {
+        "message": "結果"
+    },
+    "contentHistoryTitle": {
+        "message": "翻訳記録"
+    },
+    "contentNoRecord": {
+        "message": "記録なし"
+    },
+    "contentSwitchDisplayModeOfResult": {
+        "message": "翻訳結果の表示モードを切り替えます"
+    },
+    "contentStartWebPageTranslating": {
+        "message": "Webページ翻訳を開始する"
+    },
+    "contentCloseWebPageTranslating": {
+        "message": "Webページ翻訳を閉じる"
+    },
+    "contentAddToCollection": {
+        "message": "現在の翻訳をコレクションに追加する"
+    },
+    "contentRemoveFromCollection": {
+        "message": "コレクションから削除する"
+    },
+    "contentRestartWebpageTranslating": {
+        "message": "Webページ翻訳を再起動する"
+    },
+    "contentEnableAutoTranslationOnThisSite": {
+        "message": "このサイトで自動翻訳を有効にする"
+    },
+    "contentDisableAutoTranslationOnThisSite": {
+        "message": "このサイトで自動翻訳を無効にする"
+    },
+    "contentUpdateToCollection": {
+        "message": "現在の翻訳をコレクションに更新する"
+    },
+    "popupEnableTranslate": {
+        "message": "このサイトで翻訳を有効にする"
+    },
+    "popupDisableTranslate": {
+        "message": "このサイトで翻訳を無効にする"
+    },
+    "popupEnableHistory": {
+        "message": "このサイトで記録を有効にする"
+    },
+    "popupDisableHistory": {
+        "message": "このサイトで記録を無効にする"
+    },
+    "popupNotAvailable": {
+        "message": "このサイトでは利用できません"
+    },
+    "popupOpenOptionsPage": {
+        "message": "オプションページを開く"
+    },
+    "popupEnableDarkMode": {
+        "message": "ダークモードを有効にする"
+    },
+    "popupDisableDarkMode": {
+        "message": "ダークモードを無効にする"
+    },
+    "popupSwitchToTheNextTheme": {
+        "message": "次のテーマに切り替える"
+    },
+    "popupOpenCollectionPage": {
+        "message": "単語帳を開く"
+    },
+    "collectionTitle": {
+        "message": "単語帳"
+    },
+    "collectionSearchText": {
+        "message": "単語、訳文、原文、記事、メモ、タグを検索"
+    },
+    "collectionExportCollection": {
+        "message": "エクスポートコレクション"
+    },
+    "collectionImportCollection": {
+        "message": "インポートコレクション"
+    },
+    "collectionAddNote": {
+        "message": "メモを追加"
+    },
+    "collectionEditNote": {
+        "message": "メモを編集"
+    },
+    "collectionDeleteNote": {
+        "message": "メモを削除"
+    },
+    "collectionNoteHaveBeenDeleted": {
+        "message": "メモは削除されました。"
+    },
+    "collectionUndo": {
+        "message": "元に戻す"
+    },
+    "collectionConfirmingDelete": {
+        "message": "チェックした項目が削除されます。"
+    },
+    "collectionAddTag": {
+        "message": "タグを追加"
+    },
+    "collectionEnterTagName": {
+        "message": "ここにタグ名を入力します"
+    },
+    "collectionOtherTags": {
+        "message": "その他のタグ"
+    },
+    "collectionTags": {
+        "message": "タグ"
+    },
+    "collectionManageTags": {
+        "message": "タグの管理"
+    },
+    "collectionTargetTag": {
+        "message": "ターゲットタグ"
+    },
+    "collectionConfirmRemoveTag": {
+        "message": "このタグは、次のアイテムから削除されます。"
+    },
+    "wordTranslate": {
+        "message": "翻訳"
+    },
+    "wordRequesting": {
+        "message": "ローディング......"
+    },
+    "wordRetry": {
+        "message": "再試行"
+    },
+    "wordSave": {
+        "message": "セーブ"
+    },
+    "wordCancel": {
+        "message": "キャンセル"
+    },
+    "wordRelated": {
+        "message": "関連"
+    },
+    "wordName": {
+        "message": "名称"
+    },
+    "wordResult": {
+        "message": "結果"
+    },
+    "wordDictionary": {
+        "message": "辞書"
+    },
+    "wordPhonetic": {
+        "message": "発音"
+    },
+    "wordExample": {
+        "message": "例"
+    },
+    "wordText": {
+        "message": "テキスト"
+    },
+    "wordDate": {
+        "message": "日付"
+    },
+    "wordNonEnglish": {
+        "message": "非英語"
+    },
+    "wordConfirm": {
+        "message": "確認"
+    },
+    "wordAdd": {
+        "message": "追加"
+    },
+    "wordSearch": {
+        "message": "検索"
+    },
+    "wordSelect": {
+        "message": "選ぶ"
+    },
+    "wordClear": {
+        "message": "クリア"
+    },
+    "wordExport": {
+        "message": "エクスポート"
+    },
+    "wordImport": {
+        "message": "インポート"
+    },
+    "sentenceAddTranslateSource": {
+        "message": "翻訳ソースを追加してください。"
+    },
+    "sentenceNoResult": {
+        "message": "結果なし。"
+    },
+    "sentenceSearchLanguages": {
+        "message": "検索言語"
+    },
+    "sentenceRefreshPage": {
+        "message": "ページを更新"
+    },
+    "sentenceBingHttp429": {
+        "message": "（リクエストが多すぎます）利用を継続する前に、公式サイトで翻訳し、検証を完了する必要があるかもしれない。公式サイト："
+    },
+    "contextMenus_OPEN_THIS_PAGE_WITH_PDF_VIEWER": {
+        "message": "PDFビューアでこのページを開く"
+    },
+    "contextMenus_OPEN_SEPARATE_WINDOW": {
+        "message": "スタンドアロン翻訳ウィンドウを開く"
+    },
+    "contextMenus_TRANSLATE_SELECTION_TEXT": {
+        "message": "選択したテキストを翻訳する"
+    },
+    "contextMenus_LISTEN_SELECTION_TEXT": {
+        "message": "選択したテキストの音声を聞く"
+    },
+    "contextMenus_TRANSLATE_CURRENT_PAGE": {
+        "message": "現在のページを翻訳する"
+    },
+    "errorCode_CONNECTION_TIMED_OUT": {
+        "message": "エラー：接続がタイムアウトしました。"
+    },
+    "errorCode_RESULT_ERROR": {
+        "message": "エラー：サーバーが予期しない結果を返しました。"
+    },
+    "errorCode_LANGUAGE_NOT_SOPPORTED": {
+        "message": "エラー：翻訳ソースはこの言語をサポートしていません。"
+    },
+    "errorCode_NO_RESULT": {
+        "message": "エラー：翻訳結果はありません。"
+    },
+    "errorCode_EXTENSION_UPDATED": {
+        "message": "エラー：拡張機能が更新されている可能性があります、ページを更新して拡張機能を再起動にお試しください。"
+    },
+    "errorCode_SOURCE_ERROR": {
+        "message": "エラー：翻訳ソースが見つかりません。"
+    },
+    "download": {
+        "message": "ダウンロード"
+    },
+    "unavailable": {
+        "message": "利用不可"
+    },
+    "downloadable": {
+        "message": "ダウンロード可能"
+    },
+    "downloading": {
+        "message": "ダウンロード中"
+    },
+    "available": {
+        "message": "利用可能"
+    },
+    "browserAIUnavailable": {
+        "message": "お使いのブラウザではブラウザAIをご利用いただけません。"
+    },
+    "commonPrompt": {
+        "message": "次のテキストを{target}に翻訳:\n\n{text}"
+    },
+    "thirdPartyServices": {
+        "message": "第三者サービス"
+    },
+    "delete": {
+        "message": "削除"
+    },
+    "promptHelperText": {
+        "message": "{target} -> 目標言語。{text} -> 翻訳するテキスト。"
+    },
+    "apiKeyHelperText": {
+        "message": "API Keyは空にできません"
+    },
+    "confirmDeleteService": {
+        "message": "入力されたデータは保持されません"
+    },
+    "thirdPartyServicesDescription": {
+        "message": "使用する第三者サービスが言語検出機能を提供していない場合は、ブラウザに組み込まれている言語検出機能が使用されます（精度は低くなります）。"
+    },
+    "openaiDescription": {
+        "message": "このサービスはデフォルトではChatGPTと同一であり、OpenAI REST APIと互換性のあるAIサービスを追加するために使用できます。"
+    },
+    "highlightCollectedText": {
+        "message": "収集したテキストをハイライトする"
+    },
+    "hoverHighlighted": {
+        "message": "ハイライトされたテキストの上にマウスを置いたときに訳文を表示します"
+    },
+    "brandName": {
+        "message": "小布翻訳"
+    },
+    "lookupTitle": {
+        "message": "検索履歴"
+    },
+    "lookupSearch": {
+        "message": "単語・訳文・ページを検索"
+    },
+    "lookupAllSites": {
+        "message": "すべてのサイト"
+    },
+    "lookupByPage": {
+        "message": "ページ別"
+    },
+    "lookupByTime": {
+        "message": "時刻順"
+    },
+    "lookupOpenPage": {
+        "message": "元ページを開く"
+    },
+    "lookupSaveWord": {
+        "message": "単語帳に追加"
+    },
+    "lookupSaved": {
+        "message": "追加済み"
+    },
+    "lookupDelete": {
+        "message": "この履歴を削除"
+    },
+    "lookupLoadMore": {
+        "message": "もっと見る"
+    },
+    "lookupEmpty": {
+        "message": "検索履歴はまだありません"
+    },
+    "lookupNoMatches": {
+        "message": "一致する履歴がありません"
+    },
+    "lookupLoading": {
+        "message": "履歴を読み込み中…"
+    },
+    "lookupFailure": {
+        "message": "検索履歴を更新できませんでした"
+    },
+    "lookupRecord": {
+        "message": "自動記録"
+    },
+    "lookupClear": {
+        "message": "履歴を消去"
+    },
+    "lookupConfirmClear": {
+        "message": "履歴と回数を消去しますか？単語帳・原文・出典・メモ・復習状況は残ります。"
+    },
+    "lookupManualPopup": {
+        "message": "ツールバー"
+    },
+    "lookupManualWindow": {
+        "message": "独立翻訳ウィンドウ"
+    },
+    "lookupPageWithoutTitle": {
+        "message": "ページで検索"
+    },
+    "lookupRecent": {
+        "message": "過去30日"
+    },
+    "lookupTotal": {
+        "message": "検索回数"
+    },
+    "lookupFrequent": {
+        "message": "よく調べる語"
+    },
+    "lookupBackAll": {
+        "message": "すべての検索履歴"
+    },
+    "lookupSpeak": {
+        "message": "読み上げ"
+    },
+    "lookupStopSpeech": {
+        "message": "停止"
+    },
+    "lookupSpeechError": {
+        "message": "読み上げできません。Chrome で利用できる音声を確認してください。"
+    },
+    "lookupProvidedPhonetic": {
+        "message": "翻訳サービスの発音表記"
+    },
+    "lookupUsPhonetic": {
+        "message": "アメリカ英語の発音"
+    },
+    "optionsAboutBuild": {
+        "message": "検索履歴と単語帳を備えたローカル開発版です。"
+    },
+    "optionsUpstreamSource": {
+        "message": "上流の ScTranslator ソース（GitHub）"
+    },
+    "optionsUpstreamGitHub": {
+        "message": "（上流 GitHub）"
+    },
+    "xbAgain": {
+        "message": "10 分後に再挑戦"
+    },
+    "xbBackup": {
+        "message": "履歴を書き出す"
+    },
+    "xbBackupWarning": {
+        "message": "すべての検索語・訳・URL・例文を平文で書き出しますか？ファイルの扱いにご注意ください。"
+    },
+    "xbChoose": {
+        "message": "単語を選ぶと訳・原文・履歴を確認できます"
+    },
+    "xbClose": {
+        "message": "閉じる"
+    },
+    "xbComplete": {
+        "message": "今回の復習は完了です"
+    },
+    "xbConflict": {
+        "message": "他の画面で更新されました。下書きをコピーして編集を取り消し、最新版をご確認ください。"
+    },
+    "xbDays": {
+        "message": "直近30日の検索日数"
+    },
+    "xbDayUnit": {
+        "message": "日"
+    },
+    "xbDeviceHelp": {
+        "message": "端末内翻訳には Chrome の言語パックが必要です。オンラインのページ翻訳は無効です。変更後はページを再読み込みしてください。ローカル音声の代わりにオンライン音声は使いません。"
+    },
+    "xbDeviceOnly": {
+        "message": "端末内の翻訳と音声のみ"
+    },
+    "xbEdit": {
+        "message": "原文と言語の編集"
+    },
+    "xbExcluded": {
+        "message": "履歴に残さないサイト（サブドメインを含む）"
+    },
+    "xbKnown": {
+        "message": "覚えた"
+    },
+    "xbLast": {
+        "message": "前回"
+    },
+    "xbLocalOnly": {
+        "message": "端末内モードです。ブラウザー内蔵翻訳をお使いください。"
+    },
+    "xbLocate": {
+        "message": "原文へ"
+    },
+    "xbMerge": {
+        "message": "新規 / 重複 / 無効。既存メモは維持しタグと新しい翻訳元を統合します。続けますか？"
+    },
+    "xbMoreSources": {
+        "message": "他の翻訳"
+    },
+    "xbNothing": {
+        "message": "この条件で復習する単語はありません"
+    },
+    "xbPin": {
+        "message": "固定を切り替える"
+    },
+    "xbPrivacy": {
+        "message": "履歴とプライバシー"
+    },
+    "xbRefresh": {
+        "message": "履歴が更新されました · 再表示"
+    },
+    "xbReveal": {
+        "message": "訳を見る"
+    },
+    "xbReview": {
+        "message": "今日の復習"
+    },
+    "xbSentence": {
+        "message": "原文を表示"
+    },
+    "xbSentenceOpt": {
+        "message": "選択語を含む本文の一文を保存"
+    },
+    "xbShort": {
+        "message": "URL のパラメータとフラグメントを除去"
+    },
+    "xbSyncDone": {
+        "message": "同期ストレージに保存済み"
+    },
+    "xbSyncFailed": {
+        "message": "同期に失敗しました。容量と同期設定をご確認ください。"
+    },
+    "xbTemporary": {
+        "message": "ページ内の一時履歴（検索履歴とは独立）"
+    },
+    "xbTimes": {
+        "message": "回"
+    },
+    "xbVoiceOnly": {
+        "message": "端末内の音声のみ"
+    },
+    "xbArticle": {
+        "message": "すべての記事"
+    },
+    "xbInvalidDomain": {
+        "message": "example.org などのドメインを入力してください。サブドメインも除外されます。"
+    }
+}

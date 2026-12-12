@@ -1,0 +1,93 @@
+{
+  "name": "__MSG_extName__",
+  "default_locale": "en",
+  "version": "6.1.1",
+  "version_name": "6.1.1 Xiaobu",
+  "description": "__MSG_extDescription__",
+  "icons": {
+    "16": "image/icon-16.png",
+    "32": "image/icon-32.png",
+    "48": "image/icon-48.png",
+    "128": "image/icon-128.png"
+  },
+  "manifest_version": 3,
+  "minimum_chrome_version": "122",
+  "background": {
+    "service_worker": "background-6.1.1.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "image/icon-16.png",
+      "32": "image/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options.html"
+  },
+  "commands": {
+    "sc-translate": {
+      "suggested_key": {
+        "default": "Alt+Z"
+      },
+      "description": "__MSG_extTranslateCommandDescription__"
+    },
+    "sc-audio": {
+      "suggested_key": {
+        "default": "Alt+X"
+      },
+      "description": "__MSG_extListenCommandDescription__"
+    },
+    "sc-call-out": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "__MSG_extCallOutCommandDescription__"
+    },
+    "sc-open-separate-window": {
+      "description": "__MSG_extOpenSeparateWindowDescription__"
+    },
+    "sc-close": {
+      "description": "__MSG_extCloseCommandDescription__"
+    },
+    "sc-toggle-auto-insert-result": {
+      "description": "__MSG_extToggleAutoInsertResultDescription__"
+    },
+    "sc-translate-current-page": {
+      "description": "__MSG_extTranslateCurrentPageDescription__"
+    },
+    "sc-switch-wt-display-mode": {
+      "description": "__MSG_extSwitchWTDisplayModeDescription__"
+    },
+    "sc-toggle-page-translation-state": {
+      "description": "__MSG_extTogglePageTranslationStateDescription__"
+    }
+  },
+  "optional_permissions": [
+    "webNavigation"
+  ],
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts" : [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["/static/js/content.js"]
+    }
+  ],
+  "web_accessible_resources":[
+    {
+      "resources": ["/static/css/content.css"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

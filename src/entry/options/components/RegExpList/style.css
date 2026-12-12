@@ -1,0 +1,10 @@
+.regexp-list__grid {
+    display: grid;
+    grid-template-columns: 50% 10% 20% auto;
+    grid-column-gap: 1%;
+    padding: 3px;
+    align-items: center;
+}
+.regexp-list__grid .draggable-move {
+    cursor: move;
+}

@@ -1,0 +1,5 @@
+ipa-dict General American English, data/en_US.txt
+https://github.com/open-dict-data/ipa-dict/tree/972cd67dd5f96bc5660e28070cde26e3928abcd7
+Source credits: dohliam and ipa-dict contributors, lingz/cmudict-ipa, kylebgorman/syllabify,
+and Carnegie Mellon University. Source license notices are included in this directory.
+The extension stores lowercase spellings in separate gzip-compressed TSV files.

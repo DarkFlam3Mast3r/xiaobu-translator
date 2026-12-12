@@ -1,0 +1,1052 @@
+{
+    "extName": {
+        "message": "Xiaobu Translate"
+    },
+    "extDescription": {
+        "message": "Translate selected text, pages, and PDFs. Keep a local lookup history and vocabulary list."
+    },
+    "extActivateExtensionDescription": {
+        "message": "Activate the extension"
+    },
+    "extTranslateCommandDescription": {
+        "message": "Translate the text you select"
+    },
+    "extListenCommandDescription": {
+        "message": "Listen the text you select"
+    },
+    "extCallOutCommandDescription": {
+        "message": "Call out extension in web page"
+    },
+    "extToggleAutoInsertResultDescription": {
+        "message": "Toggle the option of \"insert translate results in web pages automatically\""
+    },
+    "extTranslateCurrentPageDescription": {
+        "message": "Translate the current page"
+    },
+    "extOpenSeparateWindowDescription": {
+        "message": "Open separate translate window"
+    },
+    "extCloseCommandDescription": {
+        "message": "Close extension in web page"
+    },
+    "extOpenWithPdfViewerDescription": {
+        "message": "Open this page with PDF viewer"
+    },
+    "extSwitchWTDisplayModeDescription": {
+        "message": "Switch the display mode of webpage translations inside the webpage"
+    },
+    "extTogglePageTranslationStateDescription": {
+        "message": "Toggle the page translation state of current page"
+    },
+    "titleSeparateWindow": {
+        "message": "Separate translate window"
+    },
+    "optionsTitle": {
+        "message": "Options"
+    },
+    "optionsTranslate": {
+        "message": "Translate"
+    },
+    "optionsHistory": {
+        "message": "History & privacy"
+    },
+    "optionsLanguage": {
+        "message": "Language"
+    },
+    "optionsEnableContextMenus": {
+        "message": "Enable context menus"
+    },
+    "optionsDefaultTranslateOptions": {
+        "message": "Default translate options"
+    },
+    "optionsSource": {
+        "message": "Source"
+    },
+    "optionsFrom": {
+        "message": "Source language"
+    },
+    "optionsTo": {
+        "message": "Target language"
+    },
+    "optionsTranslateDirectly": {
+        "message": "Translate directly after selecting text"
+    },
+    "optionsTranslateBlackListMode": {
+        "message": "Black list mode"
+    },
+    "optionsEnableHistory": {
+        "message": "Enable history function"
+    },
+    "optionsHistoryBlackListMode": {
+        "message": "Black list mode"
+    },
+    "optionsTheme": {
+        "message": "Theme"
+    },
+    "optionsDarkMode": {
+        "message": "Dark Mode"
+    },
+    "optionsShowButtonAfterSelect": {
+        "message": "Show buttons after selecting text"
+    },
+    "optionsShowButtonAfterSelectDescription": {
+        "message": "When you select some text and release the left mouse button, the buttons you checked below will be displayed. The order of the buttons is related to the order in which you checked. If you don't want to show any buttons, just uncheck all the buttons."
+    },
+    "optionsAudio": {
+        "message": "Audio"
+    },
+    "optionsDefaultAudioOptions": {
+        "message": "Default audio options"
+    },
+    "optionsTranslateWithKeyPress": {
+        "message": "Press \"Ctrl\" key and select text to translate"
+    },
+    "optionsInWebPage": {
+        "message": "In web page"
+    },
+    "optionsDomainfilter": {
+        "message": "Domain name filtering"
+    },
+    "optionsUseDotCn": {
+        "message": "Use \".cn\" in URL (For example: translate.google.cn)"
+    },
+    "optionsMode": {
+        "message": "Mode"
+    },
+    "optionsMultipleTranslateMode": {
+        "message": "Multiple translate mode"
+    },
+    "optionsSourceList": {
+        "message": "source list"
+    },
+    "optionsEnabled": {
+        "message": "Enabled"
+    },
+    "optionsNotEnabled": {
+        "message": "Not enabled"
+    },
+    "optionsEnablePdfViewer": {
+        "message": "Enable PDF viewer"
+    },
+    "optionsEnablePdfViewerDescription": {
+        "message": "When you enable this option, this extension will redirect the URL of all PDF files. With the PDF viewer, this extension can be used on PDF files. If you want to enable this extension for local PDF files as well, check \"Allow access to file URLs\" in extension management."
+    },
+    "optionsPreferredLanguage": {
+        "message": "Preferred Language"
+    },
+    "optionsPreferredLanguageDescription": {
+        "message": "When the target language of translation is \"auto\", it will be translated into the \"preferred language\". When the language of the text is the same as the \"preferred language\", it will be translated into \"second preferred Language\"."
+    },
+    "optionsKeyboardShortcut": {
+        "message": "Keyboard shortcut"
+    },
+    "optionsCallOutCommandDescription": {
+        "message": "You can call out extension in web page when the extension is enabled in web page with this keyboard shortcut. When you click this keyboard shortcut with the extension called out, it focuses on the text box."
+    },
+    "optionsCustomizeHere": {
+        "message": "Customize here"
+    },
+    "optionsButtonsPosition": {
+        "message": "Button's position"
+    },
+    "optionsVolume": {
+        "message": "Volume"
+    },
+    "optionsPlaybackRate": {
+        "message": "Playback rate"
+    },
+    "optionsPlayTestAudio": {
+        "message": "Play test audio"
+    },
+    "optionsHideButtonAfterFixedTime": {
+        "message": "Hide button after fixed time"
+    },
+    "optionsTheFixedTimeOfHidingButton": {
+        "message": "The fixed time of hiding button"
+    },
+    "optionsRespondToSeparateWindow": {
+        "message": "Respond to separate translate window"
+    },
+    "optionsRememberStwSizeAndPosition": {
+        "message": "Remember separate translate window's size and position"
+    },
+    "optionsStwDescription": {
+        "message": "The separate translate window uses the \"Multiple translate mode\" translate panel, which shares the same set of translation settings. The separate translate window can also respond to keyboard shortcuts."
+    },
+    "optionsResetSizeAndPosition": {
+        "message": "Reset size and position"
+    },
+    "optionsSecondPreferredLanguage": {
+        "message": "Second preferred Language"
+    },
+    "optionsPinThePanelWhileOpeningIt": {
+        "message": "Pin the panel while opening it"
+    },
+    "optionsPinThePanelWhileOpeningItDescription": {
+        "message": "The panel will be pinned automatically while translating or the shortcut of \"Call out extension in web page\" is used."
+    },
+    "optionsRememberPositionOfPinnedPanel": {
+        "message": "Remember the position of the pinned panel"
+    },
+    "optionsRememberPositionOfPinnedPanelDescription": {
+        "message": "When you click the pin icon in the unpinned state of the panel, it will automatically move to the last pinned position. Moving the panel in the pinned state will automatically synchronize the current position to all pages."
+    },
+    "optionsTranslatePanel": {
+        "message": "Translate panel"
+    },
+    "optionsMaxHeightOfTranslatePanel": {
+        "message": "Max height of translate panel"
+    },
+    "optionsPercentage": {
+        "message": "Percentage"
+    },
+    "optionsWidthOfTranslatePanel": {
+        "message": "Width of translate panel"
+    },
+    "optionsFontSizeOfTranslatePanel": {
+        "message": "Font size of translate panel"
+    },
+    "optionsStwAutoRespondDescription": {
+        "message": "Separate translate window will auto respond to the translate request which you click the \"translate\" item of context menus in the extension unavailable page."
+    },
+    "optionsRememberHistoryPanelStatus": {
+        "message": "Remember the status of translate history panel"
+    },
+    "optionsTranslateDirectlyWhilePinning": {
+        "message": "Translate directly while translate panel pinning"
+    },
+    "optionsDoNotRespondInTextBox": {
+        "message": "Do not respond in text box"
+    },
+    "optionsDoNotRespondInTextBoxDescription": {
+        "message": "Extension will not show button and will not auto translate if you select some text in text box."
+    },
+    "optionsMore": {
+        "message": "About Xiaobu Translate"
+    },
+    "optionsAutoTranslateAfterInput": {
+        "message": "Auto translate after input in input box"
+    },
+    "optionsAutoTranslateAfterInputDescription": {
+        "message": "Extension will send a translate request automatically with the text you input in input box in 0.6s. If you disable it, you will need to use \"Ctrl + Enter\" keyboard shortcut to trigger the translate request."
+    },
+    "optionsContextMenus": {
+        "message": "Context menus"
+    },
+    "optionsClipboard": {
+        "message": "Clipboard"
+    },
+    "optionsAllowExtensionToReadClipboard": {
+        "message": "Allow extension to read clipboard"
+    },
+    "optionsAllowExtensionToReadClipboardDescription": {
+        "message": "Some features require you to allow the extension to read the clipboard to get the lase text. For example: Paste in the input box automatically."
+    },
+    "optionsReadClipboardAutomatically": {
+        "message": "Paste in the input box automatically"
+    },
+    "optionsReadClipboardAutomaticallyDescription": {
+        "message": "The last clipboard text will be automatically pasted in the input box while opening popup page or separate translate window."
+    },
+    "optionsEnableInsertResult": {
+        "message": "Allow extension to insert translate results in web pages"
+    },
+    "optionsEnableInsertResultDescription": {
+        "message": "When you enable this option and the result can be inserted, there will be an \"insert\" icon behind the translate result. After clicking the icon, extension will insert the translate result behind the text you selected. Clicking the icon again will remove the previously inserted translate result."
+    },
+    "optionsBeta": {
+        "message": "This function may not be fully developed, and there may be compatibility and destructive issues. If you want to report a bug or make a feature suggestion, please contact the developer."
+    },
+    "optionsAutoInsertResult": {
+        "message": "Insert translate results in web pages automatically"
+    },
+    "optionsAutoInsertResultDescription": {
+        "message": "After enabling this option, the extension will insert translate result in web page automatically when the translate request is completed and can be inserted. You can toggle this option through \"Toggle the option of 'insert translate results in web pages automatically'\" keyboard shortcut."
+    },
+    "optionsTextPreprocessing": {
+        "message": "Text preprocessing"
+    },
+    "optionsTextPreprocessingDescription": {
+        "message": "\"Text preprocessing\" use the regular expressions to match the string and then replace them. If you are not familiar with regular expressions, you are not recommended to write your own regular expressions."
+    },
+    "optionsReplaceWithRegExp": {
+        "message": "Replace with regular expression"
+    },
+    "optionsPattern": {
+        "message": "Pattern"
+    },
+    "optionsFlags": {
+        "message": "Flags"
+    },
+    "optionsReplacement": {
+        "message": "Replacement"
+    },
+    "optionsModify": {
+        "message": "Modify"
+    },
+    "optionsPatternCanNotBeEmpty": {
+        "message": "Pattern can not be empty."
+    },
+    "optionsTestSomeText": {
+        "message": "Test some text"
+    },
+    "optionsTestSomeTextDescription": {
+        "message": "After entering the text in the text box on the left below, the processed text will be displayed in the text box on the right."
+    },
+    "optionsConvertCamelCase": {
+        "message": "Convert camel case"
+    },
+    "optionsLearnMoreAboutTextPreprocessing": {
+        "message": "Learn more about text preprocessing."
+    },
+    "optionsCustomizeStyle": {
+        "message": "Customize style"
+    },
+    "optionsCustomizeStyleDescription": {
+        "message": "The CSS you input here will inject in all page except the options page."
+    },
+    "optionsCustomizeStyleNotice": {
+        "message": "Notice: there is no guarantee that elements or class names wil not be changed. Once elements or class names are changed, the CSS you input might cause \"style disorder\", then, you might need to adjust the CSS you input here."
+    },
+    "optionsPreview": {
+        "message": "Preview:"
+    },
+    "optionsButtonTranslate": {
+        "message": "Translate"
+    },
+    "optionsButtonListen": {
+        "message": "Listen"
+    },
+    "optionsButtonCopy": {
+        "message": "Copy"
+    },
+    "optionsWebPageTranslating": {
+        "message": "Web page translating"
+    },
+    "optionsDisplayMode": {
+        "message": "The display mode of translate results"
+    },
+    "optionsOriginalText": {
+        "message": "Original text"
+    },
+    "optionsTranslation": {
+        "message": "Translation"
+    },
+    "optionsWebPageTranslatingDescription": {
+        "message": "\"Webpage translating\" is a feature that can translate the whole webpage with the language you want. You can activate webpage translating through context menu or keyboard shortcut. After activating webpage translating, there will be a control bar in the bottom right corner of the page."
+    },
+    "optionsWebPageTranslateDirectly": {
+        "message": "Translate directly after activating webpage translating"
+    },
+    "optionsWebPageTranslateDirectlyDescription": {
+        "message": "After enabling this option and you activating webpage translating, you don't need to click the \"Start webpage translating\" button, the webpage will be automatically translated."
+    },
+    "optionsNoControlBarWhileFirstActivating": {
+        "message": "Not displaying control bar while first activating"
+    },
+    "optionsNoControlBarWhileFirstActivatingDescription": {
+        "message": "This option is only available when you enable the \"Translate directly after activating webpage translating\" option. After enabling this option, the control bar will not be displayed while the first time of \"Webpage translating\" activating. After first activating, you can activate \"Webpage translating\" again to display or hide the control bar."
+    },
+    "optionsBeforeSendingTranslateRequest": {
+        "message": "Before sending translate request"
+    },
+    "optionsBeforeSendingTranslateRequestDescription": {
+        "message": "The text you want to translate will be processed before sending a translate request."
+    },
+    "optionsAfterSelectingText": {
+        "message": "After selecting text"
+    },
+    "optionsAfterSelectingTextDescription": {
+        "message": "The text you selected in the webpage will be processed. When the text is emptied through regular expressions, the button will not be displayed, and the text will not be automatically translated. Non-letter has been replaced as empty by default."
+    },
+    "optionsTranslateToTargetLanguage": {
+        "message": "Translate to target language"
+    },
+    "optionsAutoPasteInTheInputBoxErrorDescription": {
+        "message": "Error: Failed to get the permission of reading clipboard. You need to allow extension to read your clipboard. You can click on the icon on the right of the URL bar to allow this extension to read the clipboard. You can also allow the requestion in the following link:"
+    },
+    "optionsMultipleTranslateSourceListDescription": {
+        "message": "The source you check will be displayed in panel by default. The order of the sources is related to the order in which you checked."
+    },
+    "optionsCustomTranslateSource": {
+        "message": "Custom translate source"
+    },
+    "optionsCustomTranslateSourceDescription": {
+        "message": "You can add custom translate sources which built by yourself or others."
+    },
+    "optionsCustomTranslateSourceLearn": {
+        "message": "Learn more about custom translate source."
+    },
+    "optionsURLCanNotBeEmpty": {
+        "message": "URL can not be empty."
+    },
+    "optionsSyncSettingsToOtherBrowsers": {
+        "message": "Sync settings to other browsers"
+    },
+    "optionsSyncSettingsToOtherBrowsersDescription": {
+        "message": "You need to log in to the same account in the same browser in different environments to enable this feature. And you need to make sure that your account has enabled the sync of extensions."
+    },
+    "optionsSyncSettings": {
+        "message": "Sync settings"
+    },
+    "optionsDisplayOfTranslation": {
+        "message": "Display of translation"
+    },
+    "optionsDisplayOfTranslationDescription": {
+        "message": "You can decide what content will be displayed on the translation panel."
+    },
+    "optionsEnhancementOfDisplay": {
+        "message": "Enhancement of display"
+    },
+    "optionsAddUnderlineToTranslations": {
+        "message": "Add underline to translations"
+    },
+    "optionsMouseHoverOverTranslation": {
+        "message": "Display the original text when the mouse hovers over the translation"
+    },
+    "optionsMouseHoverOverOriginalText": {
+        "message": "Display the translation when the mouse hovers over the original text"
+    },
+    "optionsNotDisplayingTheTranslationsDiscretely": {
+        "message": "Not displaying the translations discretely"
+    },
+    "optionsCustomWebpageTranslateSource": {
+        "message": "Custom webpage translate source"
+    },
+    "optionsCustomWebpageTranslateSourceDescription": {
+        "message": "You can add custom webpage translate sources which built by yourself or others."
+    },
+    "optionsCustomWebpageTranslateSourceLearn": {
+        "message": "Learn more about custom webpage translate source."
+    },
+    "optionsExportSettings": {
+        "message": "Export settings"
+    },
+    "optionsImportSettings": {
+        "message": "Import settings"
+    },
+    "optionsFileSyncDescription": {
+        "message": "Plain text. Only general preferences transfer. Keys, custom services, site lists and device privacy choices stay local."
+    },
+    "optionsWebpageTranslatingInstructions": {
+        "message": "Webpage translating instructions"
+    },
+    "optionsTranslateDynamicContent": {
+        "message": "Translate dynamically generated content"
+    },
+    "optionsTranslateDynamicContentDescription": {
+        "message": "Using webpage translating in some websites that continually create new text content may cause the extension to keep sending translate requests."
+    },
+    "optionsEnterDomainNameHere": {
+        "message": "Enter domain name here"
+    },
+    "optionsEnableAutoTranslateWebpage": {
+        "message": "Enable automatic translation of webpages"
+    },
+    "optionsEnableAutoTranslateWebpageDescription": {
+        "message": "This option is only available when you enable the \"Enable automatic translation of webpages\" option. After enabling this option, the \"Enable/Disable automatic translation on this website\" button will be displayed on the control bar. When you visit a website in the domain name list below, the page will be automatically translated."
+    },
+    "optionsMaintainParagraphStructure": {
+        "message": "Maintain paragraph structure"
+    },
+    "optionsTogglePageTranslationStateDescription": {
+        "message": "When this keyboard shortcut is used on an extension enabled page, you can activate page translation while it is not activated, or close it while it is activated."
+    },
+    "optionsKeepUsingDefaultAudioSource": {
+        "message": "Use this audio source in other translation sources"
+    },
+    "optionsParagraphWrap": {
+        "message": "Display translation in a new line when paragraph is detected"
+    },
+    "optionsSameLanguageHide": {
+        "message": "Not displaying translation when the language of original text is the same as the target language"
+    },
+    "optionsTranslationStyleCustomization": {
+        "message": "Translation style customization"
+    },
+    "optionsColor": {
+        "message": "Color"
+    },
+    "optionsUnderlineColor": {
+        "message": "Underline color"
+    },
+    "optionsUnderlineStyle": {
+        "message": "Underline style"
+    },
+    "optionsUnset": {
+        "message": "Unset"
+    },
+    "optionsClose": {
+        "message": "Close"
+    },
+    "optionsTranslateIframeContent": {
+        "message": "Translate the content inside iframe"
+    },
+    "optionsTranslateRedirectedSameDomainPage": {
+        "message": "Automatically translate when the domain name of the redirected page is the same as the original page"
+    },
+    "optionsDisplayOriginalTextWhenCtrlPressed": {
+        "message": "Display original text only when \"Ctrl\" key is pressed at the same time"
+    },
+    "optionsEnablePageTranslationCache": {
+        "message": "Cache translation results to disk"
+    },
+    "optionsEnablePageTranslationCacheDescription": {
+        "message": "Page translation will look in the cache before sending a translation request. Translating previously translated pages can speed up translation and reduce the number of translation requests."
+    },
+    "optionsClearTranslationCache": {
+        "message": "Clear translation cache"
+    },
+    "optionsConfirmClearTranslationCache": {
+        "message": "The translation cache will be cleared."
+    },
+    "optionsSpecifyTranslate": {
+        "message": "Specify what to translate or not translate"
+    },
+    "optionsEnterURLFilterMatchedRules": {
+        "message": "Enter a URL to filter matched rules"
+    },
+    "optionsAddRule": {
+        "message": "Add rule"
+    },
+    "optionsMatchURLs": {
+        "message": "Match URLs"
+    },
+    "optionsMatchURLsDescription": {
+        "message": "No need http(s):// prefix; Support wildcard(*) and terminator($$); Use (,) to separate;"
+    },
+    "optionsIncludeSelectors": {
+        "message": "CSS selectors - translate"
+    },
+    "optionsExcludeSelectors": {
+        "message": "CSS selectors - no translate"
+    },
+    "optionsUpdateRule": {
+        "message": "Update rule"
+    },
+    "optionsMatchPatternError": {
+        "message": "After preprocessing, the value of the matching pattern is empty."
+    },
+    "optionsNotValidSelectorError": {
+        "message": "It is not a valid selector."
+    },
+    "optionsAutoplayAudio": {
+        "message": "Automatically play audio after translation is completed"
+    },
+    "optionsAutoplayAudioDescription": {
+        "message": "When the number of characters in the original text is 30 or less and there is a completed translation in the translation request, the audio of the original text will be played automatically."
+    },
+    "optionsSelectAutoplayLanguage": {
+        "message": "Select the language for autoplay"
+    },
+    "optionsSelectAutoplayLanguageDescription": {
+        "message": "If it is empty, all languages will be played automatically. If it is not empty, only the language you selected will be played automatically."
+    },
+    "optionsSelectAutoPlayLanguageClear": {
+        "message": "All selected languages will be cleared."
+    },
+    "optionsSourceLanguage": {
+        "message": "Source language"
+    },
+    "themePreset": {
+        "message": "Preset"
+    },
+    "themeTextColor": {
+        "message": "Text color"
+    },
+    "themeBackgroundColor": {
+        "message": "Background color"
+    },
+    "themeThemeName": {
+        "message": "Theme name"
+    },
+    "themeSaveColor": {
+        "message": "Save color"
+    },
+    "contentInputHere": {
+        "message": "Input here"
+    },
+    "contentTranslateAfterInput": {
+        "message": "Translate after input"
+    },
+    "contentResult": {
+        "message": "Result"
+    },
+    "contentHistoryTitle": {
+        "message": "History"
+    },
+    "contentNoRecord": {
+        "message": "No record"
+    },
+    "contentSwitchDisplayModeOfResult": {
+        "message": "Switch the display mode of translate results"
+    },
+    "contentStartWebPageTranslating": {
+        "message": "Start web page translating"
+    },
+    "contentCloseWebPageTranslating": {
+        "message": "Close web page translating"
+    },
+    "contentAddToCollection": {
+        "message": "Add the current translation(s) to collection"
+    },
+    "contentRemoveFromCollection": {
+        "message": "Remove from collection"
+    },
+    "contentRestartWebpageTranslating": {
+        "message": "Restart webpage translating"
+    },
+    "contentEnableAutoTranslationOnThisSite": {
+        "message": "Enable automatic translation on this website"
+    },
+    "contentDisableAutoTranslationOnThisSite": {
+        "message": "Disable automatic translation on this website"
+    },
+    "contentUpdateToCollection": {
+        "message": "Update the current translation(s) to collection"
+    },
+    "popupEnableTranslate": {
+        "message": "Enable translate on this website"
+    },
+    "popupDisableTranslate": {
+        "message": "Disable translate on this website"
+    },
+    "popupEnableHistory": {
+        "message": "Enable history on this website"
+    },
+    "popupDisableHistory": {
+        "message": "Disable history on this website"
+    },
+    "popupNotAvailable": {
+        "message": "Not available on this site"
+    },
+    "popupOpenOptionsPage": {
+        "message": "Open options page"
+    },
+    "popupEnableDarkMode": {
+        "message": "Enable dark mode"
+    },
+    "popupDisableDarkMode": {
+        "message": "Disable dark mode"
+    },
+    "popupSwitchToTheNextTheme": {
+        "message": "Switch to the next theme"
+    },
+    "popupOpenCollectionPage": {
+        "message": "Open vocabulary"
+    },
+    "collectionTitle": {
+        "message": "Vocabulary"
+    },
+    "collectionSearchText": {
+        "message": "Search words, translations, context, articles, notes or tags"
+    },
+    "collectionExportCollection": {
+        "message": "Export collection"
+    },
+    "collectionImportCollection": {
+        "message": "Import collection"
+    },
+    "collectionAddNote": {
+        "message": "Add note"
+    },
+    "collectionEditNote": {
+        "message": "Edit note"
+    },
+    "collectionDeleteNote": {
+        "message": "Delete note"
+    },
+    "collectionNoteHaveBeenDeleted": {
+        "message": "Note have been deleted."
+    },
+    "collectionUndo": {
+        "message": "Undo"
+    },
+    "collectionConfirmingDelete": {
+        "message": "The checked items will be deleted."
+    },
+    "collectionAddTag": {
+        "message": "Add tag"
+    },
+    "collectionEnterTagName": {
+        "message": "Enter the tag name here"
+    },
+    "collectionOtherTags": {
+        "message": "Other Tags"
+    },
+    "collectionTags": {
+        "message": "Tags"
+    },
+    "collectionManageTags": {
+        "message": "Manage Tags"
+    },
+    "collectionTargetTag": {
+        "message": "Target Tag"
+    },
+    "collectionConfirmRemoveTag": {
+        "message": "This tag will be removed from the following items."
+    },
+    "wordTranslate": {
+        "message": "Translate"
+    },
+    "wordRequesting": {
+        "message": "Requesting..."
+    },
+    "wordRetry": {
+        "message": "Retry"
+    },
+    "wordSave": {
+        "message": "Save"
+    },
+    "wordCancel": {
+        "message": "Cancel"
+    },
+    "wordRelated": {
+        "message": "Related"
+    },
+    "wordName": {
+        "message": "Name"
+    },
+    "wordResult": {
+        "message": "Result"
+    },
+    "wordDictionary": {
+        "message": "Dictionary"
+    },
+    "wordPhonetic": {
+        "message": "Phonetic"
+    },
+    "wordExample": {
+        "message": "Example"
+    },
+    "wordText": {
+        "message": "Text"
+    },
+    "wordDate": {
+        "message": "Date"
+    },
+    "wordNonEnglish": {
+        "message": "Non-English"
+    },
+    "wordConfirm": {
+        "message": "Confirm"
+    },
+    "wordAdd": {
+        "message": "Add"
+    },
+    "wordSearch": {
+        "message": "Search"
+    },
+    "wordSelect": {
+        "message": "Select"
+    },
+    "wordClear": {
+        "message": "Clear"
+    },
+    "wordExport": {
+        "message": "Export"
+    },
+    "wordImport": {
+        "message": "Import"
+    },
+    "sentenceAddTranslateSource": {
+        "message": "Please add a translate source."
+    },
+    "sentenceNoResult": {
+        "message": "No result."
+    },
+    "sentenceSearchLanguages": {
+        "message": "Search languages"
+    },
+    "sentenceRefreshPage": {
+        "message": "Refresh page"
+    },
+    "sentenceBingHttp429": {
+        "message": "(Too Many Requests) You may need to go to the official website to translate and complete the verification before you can continue to use it. Official website:"
+    },
+    "contextMenus_OPEN_THIS_PAGE_WITH_PDF_VIEWER": {
+        "message": "Open this page with PDF viewer"
+    },
+    "contextMenus_OPEN_SEPARATE_WINDOW": {
+        "message": "Open separate translate window"
+    },
+    "contextMenus_TRANSLATE_SELECTION_TEXT": {
+        "message": "Translate the text you select"
+    },
+    "contextMenus_LISTEN_SELECTION_TEXT": {
+        "message": "Listen the text you select"
+    },
+    "contextMenus_TRANSLATE_CURRENT_PAGE": {
+        "message": "Translate the current page"
+    },
+    "errorCode_CONNECTION_TIMED_OUT": {
+        "message": "Error: Connection timed out."
+    },
+    "errorCode_RESULT_ERROR": {
+        "message": "Error: Server return an unexpected result."
+    },
+    "errorCode_LANGUAGE_NOT_SOPPORTED": {
+        "message": "Error: The translate source doesn't support this language."
+    },
+    "errorCode_NO_RESULT": {
+        "message": "Error: No translate result."
+    },
+    "errorCode_EXTENSION_UPDATED": {
+        "message": "Error: Extension might be updated, try refreshing page to reactivate extension."
+    },
+    "errorCode_SOURCE_ERROR": {
+        "message": "Error: Translate source not found."
+    },
+    "download": {
+        "message": "Download"
+    },
+    "unavailable": {
+        "message": "unavailable"
+    },
+    "downloadable": {
+        "message": "downloadable"
+    },
+    "downloading": {
+        "message": "downloading"
+    },
+    "available": {
+        "message": "available"
+    },
+    "browserAIUnavailable": {
+        "message": "Browser AI is unavailable for your browser."
+    },
+    "commonPrompt": {
+        "message": "Translate the following text into {target}:\n\n{text}"
+    },
+    "thirdPartyServices": {
+        "message": "Third-party services"
+    },
+    "delete": {
+        "message": "Delete"
+    },
+    "promptHelperText": {
+        "message": "{target} -> Target language; {text} -> The text to be translated;"
+    },
+    "apiKeyHelperText": {
+        "message": "API Key cannot be empty"
+    },
+    "confirmDeleteService": {
+        "message": "The filled data will not be retained"
+    },
+    "thirdPartyServicesDescription": {
+        "message": "When the third-party service you use does not provide language detection, the browser's built-in language detection will be used (with low accuracy)."
+    },
+    "openaiDescription": {
+        "message": "This service is identical to ChatGPT by default and can be used to add AI services compatible with the OpenAI REST API."
+    },
+    "highlightCollectedText": {
+        "message": "Highlight collected text"
+    },
+    "hoverHighlighted": {
+        "message": "Display the translation when the mouse hovers over the highlighted text"
+    },
+    "brandName": {
+        "message": "Xiaobu Translate"
+    },
+    "lookupTitle": {
+        "message": "Lookup history"
+    },
+    "lookupSearch": {
+        "message": "Search words, translations or pages"
+    },
+    "lookupAllSites": {
+        "message": "All sites"
+    },
+    "lookupByPage": {
+        "message": "By page"
+    },
+    "lookupByTime": {
+        "message": "By time"
+    },
+    "lookupOpenPage": {
+        "message": "Open page"
+    },
+    "lookupSaveWord": {
+        "message": "Add word"
+    },
+    "lookupSaved": {
+        "message": "Saved"
+    },
+    "lookupDelete": {
+        "message": "Delete lookup"
+    },
+    "lookupLoadMore": {
+        "message": "Load more"
+    },
+    "lookupEmpty": {
+        "message": "No lookups yet"
+    },
+    "lookupNoMatches": {
+        "message": "No matching lookups"
+    },
+    "lookupLoading": {
+        "message": "Loading lookups…"
+    },
+    "lookupFailure": {
+        "message": "Could not update lookup history"
+    },
+    "lookupRecord": {
+        "message": "Save lookups"
+    },
+    "lookupClear": {
+        "message": "Clear history"
+    },
+    "lookupConfirmClear": {
+        "message": "Clear all history and reset counts? Saved words, context, notes and review progress are kept."
+    },
+    "lookupManualPopup": {
+        "message": "Toolbar popup"
+    },
+    "lookupManualWindow": {
+        "message": "Separate window"
+    },
+    "lookupPageWithoutTitle": {
+        "message": "Page lookup"
+    },
+    "lookupRecent": {
+        "message": "Last 30 days"
+    },
+    "lookupTotal": {
+        "message": "All lookups"
+    },
+    "lookupFrequent": {
+        "message": "Frequent lookups"
+    },
+    "lookupBackAll": {
+        "message": "All lookups"
+    },
+    "lookupSpeak": {
+        "message": "Read aloud"
+    },
+    "lookupStopSpeech": {
+        "message": "Stop"
+    },
+    "lookupSpeechError": {
+        "message": "Could not play the reading. Check the system voices available in Chrome."
+    },
+    "lookupProvidedPhonetic": {
+        "message": "Pronunciation from the translation source"
+    },
+    "lookupUsPhonetic": {
+        "message": "American English pronunciation"
+    },
+    "optionsAboutBuild": {
+        "message": "Local development build with lookup history and a vocabulary list."
+    },
+    "optionsUpstreamSource": {
+        "message": "Upstream ScTranslator source (GitHub)"
+    },
+    "optionsUpstreamGitHub": {
+        "message": " (upstream GitHub)"
+    },
+    "xbAgain": {
+        "message": "Again · 10 min"
+    },
+    "xbBackup": {
+        "message": "Export log"
+    },
+    "xbBackupWarning": {
+        "message": "Export all records in plain text including queries, translations, URLs and saved sentences? Keep this file private."
+    },
+    "xbChoose": {
+        "message": "Choose a word to see its meaning, context and history"
+    },
+    "xbClose": {
+        "message": "Close panel"
+    },
+    "xbComplete": {
+        "message": "Session complete"
+    },
+    "xbConflict": {
+        "message": "This note changed elsewhere. Copy your draft before cancelling and checking the latest version."
+    },
+    "xbDays": {
+        "message": "Days in last 30"
+    },
+    "xbDayUnit": {
+        "message": "days"
+    },
+    "xbDeviceHelp": {
+        "message": "Device-only translation uses Chrome language packs and disables online page translation. Reload open tabs after changing this option. Local speech never falls back to online audio."
+    },
+    "xbDeviceOnly": {
+        "message": "On-device translation and speech only"
+    },
+    "xbEdit": {
+        "message": "Edit text and languages"
+    },
+    "xbExcluded": {
+        "message": "Exclude sites and subdomains from the log"
+    },
+    "xbKnown": {
+        "message": "Got it"
+    },
+    "xbLast": {
+        "message": "Last"
+    },
+    "xbLocalOnly": {
+        "message": "Device-only mode is on. Use the built-in translator."
+    },
+    "xbLocate": {
+        "message": "Find in page"
+    },
+    "xbMerge": {
+        "message": "Import preview · New / Duplicate / Invalid. Keep local notes and merge tags and new sources. Continue?"
+    },
+    "xbMoreSources": {
+        "message": "Other translations"
+    },
+    "xbNothing": {
+        "message": "Nothing due in this selection"
+    },
+    "xbPin": {
+        "message": "Toggle pin"
+    },
+    "xbPrivacy": {
+        "message": "History & privacy"
+    },
+    "xbRefresh": {
+        "message": "History changed · Refresh"
+    },
+    "xbReveal": {
+        "message": "Show meaning"
+    },
+    "xbReview": {
+        "message": "Daily review"
+    },
+    "xbSentence": {
+        "message": "Show context"
+    },
+    "xbSentenceOpt": {
+        "message": "Save one sentence around selected text in articles"
+    },
+    "xbShort": {
+        "message": "Strip URL parameters and fragments (may affect links)"
+    },
+    "xbSyncDone": {
+        "message": "Saved to browser sync storage"
+    },
+    "xbSyncFailed": {
+        "message": "Sync failed. Check settings size and browser sync status."
+    },
+    "xbTemporary": {
+        "message": "Temporary page panel · separate from the log"
+    },
+    "xbTimes": {
+        "message": "lookups"
+    },
+    "xbVoiceOnly": {
+        "message": "Use local voices only"
+    },
+    "xbArticle": {
+        "message": "All articles"
+    },
+    "xbInvalidDomain": {
+        "message": "Enter a domain such as example.org. Subdomains are included."
+    }
+}

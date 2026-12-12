@@ -1,0 +1,1052 @@
+{
+    "extName": {
+        "message": "小布翻译"
+    },
+    "extDescription": {
+        "message": "支持划词、整页和 PDF 翻译，自动保存本地查询记录，可将词句收进生词本。"
+    },
+    "extActivateExtensionDescription": {
+        "message": "激活扩展"
+    },
+    "extTranslateCommandDescription": {
+        "message": "翻译您选择的文本"
+    },
+    "extListenCommandDescription": {
+        "message": "朗读您选择的文本"
+    },
+    "extCallOutCommandDescription": {
+        "message": "在网页中唤出扩展"
+    },
+    "extToggleAutoInsertResultDescription": {
+        "message": "切换“自动在网页中插入翻译结果”选项"
+    },
+    "extTranslateCurrentPageDescription": {
+        "message": "翻译当前页面"
+    },
+    "extOpenSeparateWindowDescription": {
+        "message": "打开独立翻译窗口"
+    },
+    "extCloseCommandDescription": {
+        "message": "在网页中关闭扩展"
+    },
+    "extOpenWithPdfViewerDescription": {
+        "message": "用 PDF 阅读器打开此页面"
+    },
+    "extSwitchWTDisplayModeDescription": {
+        "message": "切换网页内网页翻译结果的显示方式"
+    },
+    "extTogglePageTranslationStateDescription": {
+        "message": "切换当前网页的网页翻译状态"
+    },
+    "titleSeparateWindow": {
+        "message": "独立翻译窗口"
+    },
+    "optionsTitle": {
+        "message": "常规选项"
+    },
+    "optionsTranslate": {
+        "message": "翻译"
+    },
+    "optionsHistory": {
+        "message": "记录与隐私"
+    },
+    "optionsLanguage": {
+        "message": "语言"
+    },
+    "optionsEnableContextMenus": {
+        "message": "启用右键菜单"
+    },
+    "optionsDefaultTranslateOptions": {
+        "message": "默认翻译选项"
+    },
+    "optionsSource": {
+        "message": "源"
+    },
+    "optionsFrom": {
+        "message": "源语言"
+    },
+    "optionsTo": {
+        "message": "目标语言"
+    },
+    "optionsTranslateDirectly": {
+        "message": "选择文本后直接翻译"
+    },
+    "optionsTranslateBlackListMode": {
+        "message": "黑名单模式"
+    },
+    "optionsEnableHistory": {
+        "message": "启用翻译历史"
+    },
+    "optionsHistoryBlackListMode": {
+        "message": "黑名单模式"
+    },
+    "optionsTheme": {
+        "message": "主题"
+    },
+    "optionsDarkMode": {
+        "message": "黑夜模式"
+    },
+    "optionsShowButtonAfterSelect": {
+        "message": "选择文本后展示按钮"
+    },
+    "optionsShowButtonAfterSelectDescription": {
+        "message": "当你选择一些文本并释放鼠标左键后，将显示你在下方所勾选的按钮。按钮的顺序与你勾选的顺序相关。如果你不想显示任何按钮，只需取消勾选所有按钮即可。"
+    },
+    "optionsAudio": {
+        "message": "朗读"
+    },
+    "optionsDefaultAudioOptions": {
+        "message": "默认朗读选项"
+    },
+    "optionsTranslateWithKeyPress": {
+        "message": "按住 Ctrl 键并选择文本后翻译"
+    },
+    "optionsInWebPage": {
+        "message": "在网页中"
+    },
+    "optionsDomainfilter": {
+        "message": "域名筛选"
+    },
+    "optionsUseDotCn": {
+        "message": "在 URL 中使用“.cn”（例如：translate.google.cn）"
+    },
+    "optionsMode": {
+        "message": "模式"
+    },
+    "optionsMultipleTranslateMode": {
+        "message": "复数翻译模式"
+    },
+    "optionsSourceList": {
+        "message": "源列表"
+    },
+    "optionsEnabled": {
+        "message": "启用"
+    },
+    "optionsNotEnabled": {
+        "message": "未启用"
+    },
+    "optionsEnablePdfViewer": {
+        "message": "启用 PDF 阅读器"
+    },
+    "optionsEnablePdfViewerDescription": {
+        "message": "启用此选项时，此扩展将重定向所有 PDF 文件的 URL。通过使用 PDF 阅读器，可以令此扩展在 PDF 文件内使用。如果你想要对本地 PDF 文件也启用此扩展，请在扩展管理中勾选“允许访问文件 URL”。"
+    },
+    "optionsPreferredLanguage": {
+        "message": "首选语言"
+    },
+    "optionsPreferredLanguageDescription": {
+        "message": "当翻译的目标语言为“自动选择”时，会翻译为“首选语言”。当文本的语言与“首选语言”相同时，将会翻译为“次选语言”。"
+    },
+    "optionsKeyboardShortcut": {
+        "message": "快捷键"
+    },
+    "optionsCallOutCommandDescription": {
+        "message": "当扩展在网页中启用时，点击此快捷键可以直接唤出扩展。当在已唤出扩展的状态下点击此快捷键时，将会聚焦文本框。"
+    },
+    "optionsCustomizeHere": {
+        "message": "在此自定义"
+    },
+    "optionsButtonsPosition": {
+        "message": "按钮的位置"
+    },
+    "optionsVolume": {
+        "message": "音量"
+    },
+    "optionsPlaybackRate": {
+        "message": "播放速率"
+    },
+    "optionsPlayTestAudio": {
+        "message": "播放测试音频"
+    },
+    "optionsHideButtonAfterFixedTime": {
+        "message": "在固定时间后隐藏按钮"
+    },
+    "optionsTheFixedTimeOfHidingButton": {
+        "message": "隐藏按钮的固定时间"
+    },
+    "optionsRespondToSeparateWindow": {
+        "message": "响应到独立翻译窗口"
+    },
+    "optionsRememberStwSizeAndPosition": {
+        "message": "记住独立翻译窗口的大小与位置"
+    },
+    "optionsStwDescription": {
+        "message": "独立翻译窗口使用“复数翻译模式”的翻译面板，与其共用同一套翻译设置。独立翻译窗口也可以响应键盘快捷键。"
+    },
+    "optionsResetSizeAndPosition": {
+        "message": "重置大小与位置"
+    },
+    "optionsSecondPreferredLanguage": {
+        "message": "次选语言"
+    },
+    "optionsPinThePanelWhileOpeningIt": {
+        "message": "打开面板时将其固定"
+    },
+    "optionsPinThePanelWhileOpeningItDescription": {
+        "message": "在面板处于隐藏的状态下进行翻译或是使用“在网页中唤出扩展”快捷键时会自动固定面板。"
+    },
+    "optionsRememberPositionOfPinnedPanel": {
+        "message": "记住面板固定的位置"
+    },
+    "optionsRememberPositionOfPinnedPanelDescription": {
+        "message": "在未固定的状态下点击图钉图标时会自动移到最后固定的位置。在已固定的状态下移动面板后会把当前位置自动同步到所有页面中。"
+    },
+    "optionsTranslatePanel": {
+        "message": "翻译面板"
+    },
+    "optionsMaxHeightOfTranslatePanel": {
+        "message": "翻译面板的最大高度"
+    },
+    "optionsPercentage": {
+        "message": "百分比"
+    },
+    "optionsWidthOfTranslatePanel": {
+        "message": "翻译面板的宽度"
+    },
+    "optionsFontSizeOfTranslatePanel": {
+        "message": "翻译面板的字体大小"
+    },
+    "optionsStwAutoRespondDescription": {
+        "message": "独立翻译窗口会自动响应你在扩展不可用的页面中点击右键菜单中的“翻译”项后产生的翻译请求。"
+    },
+    "optionsRememberHistoryPanelStatus": {
+        "message": "记住翻译历史面板的状态"
+    },
+    "optionsTranslateDirectlyWhilePinning": {
+        "message": "翻译面板固定时直接翻译"
+    },
+    "optionsDoNotRespondInTextBox": {
+        "message": "不在文本框中响应"
+    },
+    "optionsDoNotRespondInTextBoxDescription": {
+        "message": "在文本框内选择文本时，扩展不会展示按钮和自动翻译。"
+    },
+    "optionsMore": {
+        "message": "关于小布翻译"
+    },
+    "optionsAutoTranslateAfterInput": {
+        "message": "在输入框输入后自动翻译"
+    },
+    "optionsAutoTranslateAfterInputDescription": {
+        "message": "当你在输入框输入后，经过0.6秒，扩展会自动发送翻译请求。当不启用时，需要使用“Ctrl + Enter”快捷键来发送翻译请求。"
+    },
+    "optionsContextMenus": {
+        "message": "右键菜单"
+    },
+    "optionsClipboard": {
+        "message": "剪贴板"
+    },
+    "optionsAllowExtensionToReadClipboard": {
+        "message": "允许扩展读取剪贴板"
+    },
+    "optionsAllowExtensionToReadClipboardDescription": {
+        "message": "部分功能需要你允许扩展去读取剪贴板来获取最后的文本。如：自动粘贴到输入框中。"
+    },
+    "optionsReadClipboardAutomatically": {
+        "message": "自动粘贴到输入框中"
+    },
+    "optionsReadClipboardAutomaticallyDescription": {
+        "message": "打开弹出页面或独立翻译窗口时，最后的剪贴板文本将自动粘贴到输入框中。"
+    },
+    "optionsEnableInsertResult": {
+        "message": "允许扩展在网页中插入翻译结果"
+    },
+    "optionsEnableInsertResultDescription": {
+        "message": "在你启用这个选项并且在可插入结果的情况下，翻译结果后会有一个“插入”图标。点击该图标后，扩展会在你选择的文本的后面插入翻译结果。再次点击图标会移除之前插入的翻译结果。"
+    },
+    "optionsBeta": {
+        "message": "该功能可能没有开发完整，可能会存在兼容性和破坏性的问题。如果想要报告错误或者提出功能上的建议，请与开发者联系。"
+    },
+    "optionsAutoInsertResult": {
+        "message": "自动在网页中插入翻译结果"
+    },
+    "optionsAutoInsertResultDescription": {
+        "message": "启用此选项后，扩展将在翻译请求完成并可以插入时自动在网页中插入翻译结果。你可以通过使用“切换‘自动在网页中插入翻译结果’选项”键盘快捷键来切换此选项。"
+    },
+    "optionsTextPreprocessing": {
+        "message": "文本预处理"
+    },
+    "optionsTextPreprocessingDescription": {
+        "message": "“文本预处理”通过正则表达式来匹配字符串，并在匹配后将其替换。如果你不熟悉正则表达式，则不建议自己编写正则表达式。"
+    },
+    "optionsReplaceWithRegExp": {
+        "message": "用正则表达式替换"
+    },
+    "optionsPattern": {
+        "message": "模式"
+    },
+    "optionsFlags": {
+        "message": "标志"
+    },
+    "optionsReplacement": {
+        "message": "替换值"
+    },
+    "optionsModify": {
+        "message": "修改"
+    },
+    "optionsPatternCanNotBeEmpty": {
+        "message": "模式不能为空。"
+    },
+    "optionsTestSomeText": {
+        "message": "测试一些文本"
+    },
+    "optionsTestSomeTextDescription": {
+        "message": "在下方左边的文本框里输入文本后会在右边的文本框里展示处理后的文本。"
+    },
+    "optionsConvertCamelCase": {
+        "message": "转换驼峰式"
+    },
+    "optionsLearnMoreAboutTextPreprocessing": {
+        "message": "深入了解文本预处理。"
+    },
+    "optionsCustomizeStyle": {
+        "message": "自定义样式"
+    },
+    "optionsCustomizeStyleDescription": {
+        "message": "在此输入的 CSS 将会注入到除了设置页外的所有页面。"
+    },
+    "optionsCustomizeStyleNotice": {
+        "message": "注意：不能保证元素和类名不会更改。一旦元素和类名被更改了，你在此输入的 CSS 可能会造成样式错乱，然后你可能会需要调整你所输入的 CSS。"
+    },
+    "optionsPreview": {
+        "message": "预览："
+    },
+    "optionsButtonTranslate": {
+        "message": "翻译"
+    },
+    "optionsButtonListen": {
+        "message": "朗读"
+    },
+    "optionsButtonCopy": {
+        "message": "复制"
+    },
+    "optionsWebPageTranslating": {
+        "message": "网页翻译"
+    },
+    "optionsDisplayMode": {
+        "message": "翻译结果的显示方式"
+    },
+    "optionsOriginalText": {
+        "message": "原文"
+    },
+    "optionsTranslation": {
+        "message": "译文"
+    },
+    "optionsWebPageTranslatingDescription": {
+        "message": "“网页翻译”是一种可以用你想要的语言翻译整个网页的功能。你可以通过右键菜单或键盘快捷键激活网页翻译。激活网页翻译后，页面右下角会出现一个控制栏。"
+    },
+    "optionsWebPageTranslateDirectly": {
+        "message": "激活网页翻译后直接翻译"
+    },
+    "optionsWebPageTranslateDirectlyDescription": {
+        "message": "启用此选项并激活网页翻译后，你无需点击“开始网页翻译”按钮，网页将被自动翻译。"
+    },
+    "optionsNoControlBarWhileFirstActivating": {
+        "message": "首次激活时不显示控制栏"
+    },
+    "optionsNoControlBarWhileFirstActivatingDescription": {
+        "message": "只有当“激活网页翻译后直接翻译”选项启用后此选项才会生效。启用此选项后，首次激活“网页翻译”将不会展示控制栏。首次激活后，再次激活“网页翻译”可以展示或隐藏控制栏。"
+    },
+    "optionsBeforeSendingTranslateRequest": {
+        "message": "在发送翻译请求之前"
+    },
+    "optionsBeforeSendingTranslateRequestDescription": {
+        "message": "你要翻译的文本将在发送翻译请求之前进行处理。"
+    },
+    "optionsAfterSelectingText": {
+        "message": "选择文本后"
+    },
+    "optionsAfterSelectingTextDescription": {
+        "message": "你在网页中选择的文本将会被处理。文本通过正则表达式被置为空后，按钮将不会被展示，文本也不会被自动翻译。非文字已被默认置换为空。"
+    },
+    "optionsTranslateToTargetLanguage": {
+        "message": "翻译为目标语言"
+    },
+    "optionsAutoPasteInTheInputBoxErrorDescription": {
+        "message": "错误：未能获得读取剪贴板的许可。你需要允许该扩展读取剪贴板。你可以点击 URL 栏右边的图标来允许该扩展访问剪贴板。同样你可以通过以下链接来管理剪贴板权限："
+    },
+    "optionsMultipleTranslateSourceListDescription": {
+        "message": "你勾选的源将默认被展示在面板中。源的顺序与你勾选的顺序相关。"
+    },
+    "optionsCustomTranslateSource": {
+        "message": "自定义翻译源"
+    },
+    "optionsCustomTranslateSourceDescription": {
+        "message": "你可以添加自己或是其他人构造的自定义翻译源。"
+    },
+    "optionsCustomTranslateSourceLearn": {
+        "message": "深入了解自定义翻译源。"
+    },
+    "optionsURLCanNotBeEmpty": {
+        "message": "URL 不能为空。"
+    },
+    "optionsSyncSettingsToOtherBrowsers": {
+        "message": "同步设置到其它浏览器"
+    },
+    "optionsSyncSettingsToOtherBrowsersDescription": {
+        "message": "你需要在不同环境中的相同浏览器中登录相同账号以启用此功能。同时，你需要确认你的账号已启用扩展的同步功能。"
+    },
+    "optionsSyncSettings": {
+        "message": "同步设置"
+    },
+    "optionsDisplayOfTranslation": {
+        "message": "翻译结果的展示"
+    },
+    "optionsDisplayOfTranslationDescription": {
+        "message": "你可以决定在翻译面板上展示哪些内容。"
+    },
+    "optionsEnhancementOfDisplay": {
+        "message": "增强展示"
+    },
+    "optionsAddUnderlineToTranslations": {
+        "message": "将下划线添加到译文"
+    },
+    "optionsMouseHoverOverTranslation": {
+        "message": "鼠标悬停在译文上时显示原文"
+    },
+    "optionsMouseHoverOverOriginalText": {
+        "message": "鼠标悬停在原文上时显示译文"
+    },
+    "optionsNotDisplayingTheTranslationsDiscretely": {
+        "message": "非离散地展示译文"
+    },
+    "optionsCustomWebpageTranslateSource": {
+        "message": "自定义网页翻译源"
+    },
+    "optionsCustomWebpageTranslateSourceDescription": {
+        "message": "你可以添加自己或是其他人构造的自定义网页翻译源。"
+    },
+    "optionsCustomWebpageTranslateSourceLearn": {
+        "message": "深入了解自定义网页翻译源。"
+    },
+    "optionsExportSettings": {
+        "message": "导出设置"
+    },
+    "optionsImportSettings": {
+        "message": "导入设置"
+    },
+    "optionsFileSyncDescription": {
+        "message": "设置文件为明文。导出和同步仅包括通用偏好，不含密钥、自定义服务、网站名单和本机隐私开关。"
+    },
+    "optionsWebpageTranslatingInstructions": {
+        "message": "网页翻译说明"
+    },
+    "optionsTranslateDynamicContent": {
+        "message": "翻译动态生成的内容"
+    },
+    "optionsTranslateDynamicContentDescription": {
+        "message": "在某些不断创建新文本内容的网站中使用网页翻译可能会导致扩展程序不断发送翻译请求。"
+    },
+    "optionsEnterDomainNameHere": {
+        "message": "在此输入域名"
+    },
+    "optionsEnableAutoTranslateWebpage": {
+        "message": "启用自动翻译网页"
+    },
+    "optionsEnableAutoTranslateWebpageDescription": {
+        "message": "只有当“翻译动态生成的内容”选项启用后此选项才会生效。启用此选项后，“在此网站上启用/禁用自动翻译” 按钮将会被展示在控制栏中。当你访问在下方域名列表中的网站时，网页将会自动被翻译。"
+    },
+    "optionsMaintainParagraphStructure": {
+        "message": "保持段落结构"
+    },
+    "optionsTogglePageTranslationStateDescription": {
+        "message": "在扩展已启用的网页中使用此快捷键时，你可以在网页翻译未激活时激活它，或在已激活时关闭它。"
+    },
+    "optionsKeepUsingDefaultAudioSource": {
+        "message": "在其他翻译源中使用此朗读源"
+    },
+    "optionsParagraphWrap": {
+        "message": "检测到段落时换行展示译文"
+    },
+    "optionsSameLanguageHide": {
+        "message": "当原文的语言与目标语言相同时不展示译文"
+    },
+    "optionsTranslationStyleCustomization": {
+        "message": "译文样式自定义"
+    },
+    "optionsColor": {
+        "message": "颜色"
+    },
+    "optionsUnderlineColor": {
+        "message": "下划线颜色"
+    },
+    "optionsUnderlineStyle": {
+        "message": "下划线样式"
+    },
+    "optionsUnset": {
+        "message": "取消设置"
+    },
+    "optionsClose": {
+        "message": "关闭"
+    },
+    "optionsTranslateIframeContent": {
+        "message": "翻译 iframe 内的内容"
+    },
+    "optionsTranslateRedirectedSameDomainPage": {
+        "message": "跳转页面的域名与原页面相同时自动翻译"
+    },
+    "optionsDisplayOriginalTextWhenCtrlPressed": {
+        "message": "仅在同时按住“Ctrl”键时显示原文"
+    },
+    "optionsEnablePageTranslationCache": {
+        "message": "将翻译结果缓存到磁盘"
+    },
+    "optionsEnablePageTranslationCacheDescription": {
+        "message": "页面翻译发送翻译请求前会先在缓存中寻找。翻译曾经翻译过的页面可以加快翻译速度和减少翻译请求的数量。"
+    },
+    "optionsClearTranslationCache": {
+        "message": "清除翻译缓存"
+    },
+    "optionsConfirmClearTranslationCache": {
+        "message": "翻译缓存将被清除。"
+    },
+    "optionsSpecifyTranslate": {
+        "message": "指定要翻译或不翻译的内容"
+    },
+    "optionsEnterURLFilterMatchedRules": {
+        "message": "输入 URL 以过滤匹配的规则"
+    },
+    "optionsAddRule": {
+        "message": "添加规则"
+    },
+    "optionsMatchURLs": {
+        "message": "匹配 URL"
+    },
+    "optionsMatchURLsDescription": {
+        "message": "不需要 http(s):// 前缀；支持通配符(*)与终止符($$)；使用(,)来分隔；"
+    },
+    "optionsIncludeSelectors": {
+        "message": "CSS 选择器 - 翻译"
+    },
+    "optionsExcludeSelectors": {
+        "message": "CSS 选择器 - 不翻译"
+    },
+    "optionsUpdateRule": {
+        "message": "更新规则"
+    },
+    "optionsMatchPatternError": {
+        "message": "预处理后匹配模式的值为空。"
+    },
+    "optionsNotValidSelectorError": {
+        "message": "这不是一个有效的选择器。"
+    },
+    "optionsAutoplayAudio": {
+        "message": "翻译完成后自动播放音频"
+    },
+    "optionsAutoplayAudioDescription": {
+        "message": "当原文的字符数在 30 个以下且翻译请求中有已完成的翻译时，自动播放原文的音频。"
+    },
+    "optionsSelectAutoplayLanguage": {
+        "message": "选择自动播放的语言"
+    },
+    "optionsSelectAutoplayLanguageDescription": {
+        "message": "如果为空，将自动播放所有语言。如果不为空，则只会自动播放你选择的语言。"
+    },
+    "optionsSelectAutoPlayLanguageClear": {
+        "message": "所有已选择的语言将被清除。"
+    },
+    "optionsSourceLanguage": {
+        "message": "源语言"
+    },
+    "themePreset": {
+        "message": "预设"
+    },
+    "themeTextColor": {
+        "message": "文本颜色"
+    },
+    "themeBackgroundColor": {
+        "message": "背景颜色"
+    },
+    "themeThemeName": {
+        "message": "主题名称"
+    },
+    "themeSaveColor": {
+        "message": "保存颜色"
+    },
+    "contentInputHere": {
+        "message": "在此输入"
+    },
+    "contentTranslateAfterInput": {
+        "message": "输入后翻译"
+    },
+    "contentResult": {
+        "message": "结果"
+    },
+    "contentHistoryTitle": {
+        "message": "翻译历史"
+    },
+    "contentNoRecord": {
+        "message": "无记录"
+    },
+    "contentSwitchDisplayModeOfResult": {
+        "message": "切换翻译结果的显示方式"
+    },
+    "contentStartWebPageTranslating": {
+        "message": "开始网页翻译"
+    },
+    "contentCloseWebPageTranslating": {
+        "message": "关闭网页翻译"
+    },
+    "contentAddToCollection": {
+        "message": "加入生词本"
+    },
+    "contentRemoveFromCollection": {
+        "message": "从收藏中删除"
+    },
+    "contentRestartWebpageTranslating": {
+        "message": "重新开始网页翻译"
+    },
+    "contentEnableAutoTranslationOnThisSite": {
+        "message": "在此网站上启用自动翻译"
+    },
+    "contentDisableAutoTranslationOnThisSite": {
+        "message": "在此网站上禁用自动翻译"
+    },
+    "contentUpdateToCollection": {
+        "message": "更新生词本中的翻译"
+    },
+    "popupEnableTranslate": {
+        "message": "在此网站启用翻译"
+    },
+    "popupDisableTranslate": {
+        "message": "在此网站禁用翻译"
+    },
+    "popupEnableHistory": {
+        "message": "在此网站启用临时历史面板"
+    },
+    "popupDisableHistory": {
+        "message": "在此网站关闭临时历史面板"
+    },
+    "popupNotAvailable": {
+        "message": "在此网站不可用"
+    },
+    "popupOpenOptionsPage": {
+        "message": "打开选项页面"
+    },
+    "popupEnableDarkMode": {
+        "message": "启用黑夜模式"
+    },
+    "popupDisableDarkMode": {
+        "message": "禁用黑夜模式"
+    },
+    "popupSwitchToTheNextTheme": {
+        "message": "切换到下一个主题"
+    },
+    "popupOpenCollectionPage": {
+        "message": "打开生词本"
+    },
+    "collectionTitle": {
+        "message": "生词本"
+    },
+    "collectionSearchText": {
+        "message": "搜索单词、译文、原句、文章、笔记或标签"
+    },
+    "collectionExportCollection": {
+        "message": "导出生词本"
+    },
+    "collectionImportCollection": {
+        "message": "导入生词本"
+    },
+    "collectionAddNote": {
+        "message": "添加笔记"
+    },
+    "collectionEditNote": {
+        "message": "编辑笔记"
+    },
+    "collectionDeleteNote": {
+        "message": "删除笔记"
+    },
+    "collectionNoteHaveBeenDeleted": {
+        "message": "笔记已删除。"
+    },
+    "collectionUndo": {
+        "message": "撤销"
+    },
+    "collectionConfirmingDelete": {
+        "message": "选中的项目将会被删除。"
+    },
+    "collectionAddTag": {
+        "message": "添加标签"
+    },
+    "collectionEnterTagName": {
+        "message": "在此输入标签名称"
+    },
+    "collectionOtherTags": {
+        "message": "其他标签"
+    },
+    "collectionTags": {
+        "message": "标签"
+    },
+    "collectionManageTags": {
+        "message": "管理标签"
+    },
+    "collectionTargetTag": {
+        "message": "目标标签"
+    },
+    "collectionConfirmRemoveTag": {
+        "message": "此标签将从以下项目中删除。"
+    },
+    "wordTranslate": {
+        "message": "翻译"
+    },
+    "wordRequesting": {
+        "message": "正在请求……"
+    },
+    "wordRetry": {
+        "message": "重试"
+    },
+    "wordSave": {
+        "message": "保存"
+    },
+    "wordCancel": {
+        "message": "取消"
+    },
+    "wordRelated": {
+        "message": "相关"
+    },
+    "wordName": {
+        "message": "名称"
+    },
+    "wordResult": {
+        "message": "结果"
+    },
+    "wordDictionary": {
+        "message": "字典"
+    },
+    "wordPhonetic": {
+        "message": "发音"
+    },
+    "wordExample": {
+        "message": "示例"
+    },
+    "wordText": {
+        "message": "文本"
+    },
+    "wordDate": {
+        "message": "日期"
+    },
+    "wordNonEnglish": {
+        "message": "非英语"
+    },
+    "wordConfirm": {
+        "message": "确认"
+    },
+    "wordAdd": {
+        "message": "添加"
+    },
+    "wordSearch": {
+        "message": "搜索"
+    },
+    "wordSelect": {
+        "message": "选择"
+    },
+    "wordClear": {
+        "message": "清空"
+    },
+    "wordExport": {
+        "message": "导出"
+    },
+    "wordImport": {
+        "message": "导入"
+    },
+    "sentenceAddTranslateSource": {
+        "message": "请添加翻译源。"
+    },
+    "sentenceNoResult": {
+        "message": "无结果。"
+    },
+    "sentenceSearchLanguages": {
+        "message": "搜索语言"
+    },
+    "sentenceRefreshPage": {
+        "message": "刷新页面"
+    },
+    "sentenceBingHttp429": {
+        "message": "（请求过多）你可能需要前往官网进行翻译并完成验证后才能继续使用。官网："
+    },
+    "contextMenus_OPEN_THIS_PAGE_WITH_PDF_VIEWER": {
+        "message": "用 PDF 阅读器打开此页面"
+    },
+    "contextMenus_OPEN_SEPARATE_WINDOW": {
+        "message": "打开独立翻译窗口"
+    },
+    "contextMenus_TRANSLATE_SELECTION_TEXT": {
+        "message": "翻译您选择的文本"
+    },
+    "contextMenus_LISTEN_SELECTION_TEXT": {
+        "message": "朗读您选择的文本"
+    },
+    "contextMenus_TRANSLATE_CURRENT_PAGE": {
+        "message": "翻译当前页面"
+    },
+    "errorCode_CONNECTION_TIMED_OUT": {
+        "message": "错误：连接超时。"
+    },
+    "errorCode_RESULT_ERROR": {
+        "message": "错误：服务器返回了一个意外的结果。"
+    },
+    "errorCode_LANGUAGE_NOT_SOPPORTED": {
+        "message": "错误：当前翻译源不支持这种语言。"
+    },
+    "errorCode_NO_RESULT": {
+        "message": "错误：无翻译结果。"
+    },
+    "errorCode_EXTENSION_UPDATED": {
+        "message": "错误：扩展可能已更新了，请尝试刷新页面以重新启动扩展。"
+    },
+    "errorCode_SOURCE_ERROR": {
+        "message": "错误：未找到翻译源。"
+    },
+    "download": {
+        "message": "下载"
+    },
+    "unavailable": {
+        "message": "不可用"
+    },
+    "downloadable": {
+        "message": "可下载"
+    },
+    "downloading": {
+        "message": "正在下载"
+    },
+    "available": {
+        "message": "可用"
+    },
+    "browserAIUnavailable": {
+        "message": "你的浏览器不支持浏览器 AI。"
+    },
+    "commonPrompt": {
+        "message": "将下面的文本翻译成{target}:\n\n{text}"
+    },
+    "thirdPartyServices": {
+        "message": "第三方服务"
+    },
+    "delete": {
+        "message": "删除"
+    },
+    "promptHelperText": {
+        "message": "{target} -> 目标语言；{text} -> 需要翻译的文本；"
+    },
+    "apiKeyHelperText": {
+        "message": "API Key 不能为空"
+    },
+    "confirmDeleteService": {
+        "message": "已填写的数据不会被保留"
+    },
+    "thirdPartyServicesDescription": {
+        "message": "当你使用的第三方服务不提供语言检测功能时会使用浏览器内置的语言检测功能（准确率偏低）。"
+    },
+    "openaiDescription": {
+        "message": "此服务在默认情况下与 ChatGPT 完全相同，能用于添加兼容 OpenAI REST API 的 AI 服务。"
+    },
+    "highlightCollectedText": {
+        "message": "高亮显示收藏的文本"
+    },
+    "hoverHighlighted": {
+        "message": "鼠标悬停在高亮文本上时显示译文"
+    },
+    "brandName": {
+        "message": "小布翻译"
+    },
+    "lookupTitle": {
+        "message": "查询记录"
+    },
+    "lookupSearch": {
+        "message": "搜索单词、译文或网页"
+    },
+    "lookupAllSites": {
+        "message": "全部网站"
+    },
+    "lookupByPage": {
+        "message": "按网页"
+    },
+    "lookupByTime": {
+        "message": "按时间"
+    },
+    "lookupOpenPage": {
+        "message": "打开原页"
+    },
+    "lookupSaveWord": {
+        "message": "加入生词本"
+    },
+    "lookupSaved": {
+        "message": "已入本"
+    },
+    "lookupDelete": {
+        "message": "删除该次查询"
+    },
+    "lookupLoadMore": {
+        "message": "加载更多"
+    },
+    "lookupEmpty": {
+        "message": "还没有查询记录"
+    },
+    "lookupNoMatches": {
+        "message": "没有符合条件的查询记录"
+    },
+    "lookupLoading": {
+        "message": "正在读取查询记录…"
+    },
+    "lookupFailure": {
+        "message": "查询记录操作失败，请重试"
+    },
+    "lookupRecord": {
+        "message": "自动记录"
+    },
+    "lookupClear": {
+        "message": "清空记录"
+    },
+    "lookupConfirmClear": {
+        "message": "清空全部查询记录并重置查询次数？生词本、已收藏的原句、来源、笔记和复习进度会保留。"
+    },
+    "lookupManualPopup": {
+        "message": "工具栏查词"
+    },
+    "lookupManualWindow": {
+        "message": "独立翻译窗口"
+    },
+    "lookupPageWithoutTitle": {
+        "message": "网页划词"
+    },
+    "lookupRecent": {
+        "message": "近 30 天"
+    },
+    "lookupTotal": {
+        "message": "累计查询"
+    },
+    "lookupFrequent": {
+        "message": "反复查"
+    },
+    "lookupBackAll": {
+        "message": "查看全部查询"
+    },
+    "lookupSpeak": {
+        "message": "朗读"
+    },
+    "lookupStopSpeech": {
+        "message": "停止"
+    },
+    "lookupSpeechError": {
+        "message": "未能播放朗读，请检查 Chrome 可用的系统语音。"
+    },
+    "lookupProvidedPhonetic": {
+        "message": "翻译源提供的音标"
+    },
+    "lookupUsPhonetic": {
+        "message": "美式音标 · 本地词典"
+    },
+    "optionsAboutBuild": {
+        "message": "本地开发版，提供查询记录和生词本。"
+    },
+    "optionsUpstreamSource": {
+        "message": "可可翻译上游源码（GitHub）"
+    },
+    "optionsUpstreamGitHub": {
+        "message": "（上游 GitHub）"
+    },
+    "xbAgain": {
+        "message": "再练 · 10 分钟后"
+    },
+    "xbBackup": {
+        "message": "导出记录"
+    },
+    "xbBackupWarning": {
+        "message": "导出所有查询记录？文件将以明文包含原文、译文、网页地址和已保存的原句，请妥善保管。"
+    },
+    "xbChoose": {
+        "message": "选择一个词，回看释义、原句和查询记录"
+    },
+    "xbClose": {
+        "message": "关闭浮窗"
+    },
+    "xbComplete": {
+        "message": "这一轮复习完成"
+    },
+    "xbConflict": {
+        "message": "别处已修改这条笔记。请先复制草稿，再取消编辑并核对新版。"
+    },
+    "xbDays": {
+        "message": "近 30 天查询天数"
+    },
+    "xbDayUnit": {
+        "message": "天"
+    },
+    "xbDeviceHelp": {
+        "message": "仅本机翻译使用 Chrome 内置翻译，需先下载语种包，在线整页翻译会停用。修改后请刷新已打开的网页。本机没有匹配的语音时不会改用在线发音。"
+    },
+    "xbDeviceOnly": {
+        "message": "仅本机翻译与朗读"
+    },
+    "xbEdit": {
+        "message": "编辑原文与语言"
+    },
+    "xbExcluded": {
+        "message": "不保存查询的网站（包含子域名）"
+    },
+    "xbKnown": {
+        "message": "记住了"
+    },
+    "xbLast": {
+        "message": "上次"
+    },
+    "xbLocalOnly": {
+        "message": "仅本机模式已开启，请用浏览器内置翻译。"
+    },
+    "xbLocate": {
+        "message": "定位原文"
+    },
+    "xbMerge": {
+        "message": "导入预览　新增 / 重复 / 无效。重复词保留本地笔记，合并标签和新增译源。继续导入？"
+    },
+    "xbMoreSources": {
+        "message": "其他翻译源"
+    },
+    "xbNothing": {
+        "message": "当前筛选下没有到期的词"
+    },
+    "xbPin": {
+        "message": "固定或取消固定"
+    },
+    "xbPrivacy": {
+        "message": "记录与隐私"
+    },
+    "xbRefresh": {
+        "message": "记录有更新 · 点击刷新"
+    },
+    "xbReveal": {
+        "message": "查看释义"
+    },
+    "xbReview": {
+        "message": "每日复习"
+    },
+    "xbSentence": {
+        "message": "查看原句"
+    },
+    "xbSentenceOpt": {
+        "message": "保存选中词所在的原句（仅正文，最多一句）"
+    },
+    "xbShort": {
+        "message": "精简来源网址，去掉参数和片段（可能影响定位）"
+    },
+    "xbSyncDone": {
+        "message": "已写入浏览器同步存储"
+    },
+    "xbSyncFailed": {
+        "message": "同步写入失败，请检查设置大小和浏览器同步状态。"
+    },
+    "xbTemporary": {
+        "message": "本页临时历史面板（不影响查询记录）"
+    },
+    "xbTimes": {
+        "message": "次"
+    },
+    "xbVoiceOnly": {
+        "message": "仅使用本机语音朗读"
+    },
+    "xbArticle": {
+        "message": "全部文章"
+    },
+    "xbInvalidDomain": {
+        "message": "请输入有效域名，如 example.org，子域名会一并排除。"
+    }
+}

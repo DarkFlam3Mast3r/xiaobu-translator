@@ -1,0 +1,111 @@
+import db, { DB_STORE_COLLECTION as WORDS, DB_STORE_LOOKUP_HISTORY as HISTORY, readRequest, type StoreCollectionValue as Word } from './sc-indexed-db';
+import { cleanAddress } from './lookup-policy';
+
+export const wordKey = (word: string) => /^[A-Z][a-z'-]+$/.test(word.trim()) ? word.trim().toLowerCase() : word.trim();
+export const spellings = (word: string) => {
+    const key = wordKey(word);
+    return /^[a-z][a-z'-]+$/.test(key) ? [key, key[0].toUpperCase() + key.slice(1)] : [key];
+};
+export const findWord = async (store: IDBObjectStore, text: string): Promise<Word | undefined> => {
+    const options = [...new Set([text.trim(), ...spellings(text)])];
+    const rows = await Promise.all(options.map(key => readRequest<Word | undefined>(store.get(key))));
+    return rows.find(Boolean);
+};
+
+type Edit = { tag: string } | { remove: string } | { note?: string; previousNote: string | undefined } | { review: Word['review'] };
+export const patchWord = (text: string, change: Edit) => db.withTransaction([WORDS], 'readwrite', async tx => {
+    const store = tx.objectStore(WORDS);
+    const value: Word | undefined = await readRequest(store.get(text));
+    if (!value) { throw Error('MISSING'); }
+    if ('previousNote' in change) {
+        if (value.note !== change.previousNote && value.note !== change.note) { throw Error('CONFLICT'); }
+        if (change.note === undefined) { delete value.note; }
+        else { value.note = change.note; }
+    } else if ('tag' in change) { value.tags = [...new Set([...(value.tags ?? []), change.tag])]; }
+    else if ('remove' in change) { value.tags = value.tags?.filter(t => t !== change.remove); }
+    else { value.review = change.review; }
+    store.put(value);
+    return value;
+}, {metadataOnly:true});
+
+export const removeTag = (texts: string[], tag: string) => db.withTransaction([WORDS], 'readwrite', tx => {
+    const store = tx.objectStore(WORDS);
+    return Promise.all(texts.map(async text => {
+        const value: Word | undefined = await readRequest(store.get(text));
+        if (value?.tags?.includes(tag)) { store.put({ ...value, tags: value.tags.filter(t => t !== tag) }); }
+    }));
+}, {metadataOnly:true});
+
+export const mergeVocabulary = (words: Word[]) => db.withTransaction([WORDS], 'readwrite', async tx => {
+    const store = tx.objectStore(WORDS);
+    for (const item of words) {
+        const old: Word | undefined = await readRequest(store.get(item.text));
+        const next = { ...item };
+        if (next.origin) {
+            const pageUrl = cleanAddress(next.origin.pageUrl);
+            if (pageUrl && typeof next.origin.createdAt === 'number') { next.origin = { ...next.origin, pageUrl }; }
+            else { delete next.origin; }
+        }
+        if (!old) { store.add(next); continue; }
+        const translations = [...old.translations, ...next.translations.filter(t => !old.translations.some(prev => prev.source === t.source))];
+        store.put({ ...next, ...old, translations, tags: [...new Set([...(old.tags ?? []), ...(next.tags ?? [])])] });
+    }
+});
+
+export type Activity = { total: number; recent: number; days: number; latest: number; previous: number };
+export const dayTime = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+export const activityFor = (texts?: string[], since = Date.now() - 30 * 86400000) => db.withTransaction([HISTORY], 'readonly', async tx => {
+    const index = tx.objectStore(HISTORY).index('text-time');
+    const byWord = new Map<string, Activity>();
+    const seen = new Map<string, Set<number>>();
+    const scan = (range?: IDBKeyRange) => new Promise<void>((resolve, reject) => {
+        const req = index.openKeyCursor(range);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+            const cursor = req.result;
+            if (!cursor) { resolve(); return; }
+            const [text, at] = cursor.key as [string, number];
+            const key = wordKey(text);
+            let stats = byWord.get(key);
+            if (!stats) {
+                stats = { total: 0, recent: 0, days: 0, latest: 0, previous: 0 };
+                byWord.set(key, stats);
+                seen.set(key, new Set());
+            }
+            stats.total++;
+            if (at >= stats.latest) { stats.previous = stats.latest; stats.latest = at; }
+            else { stats.previous = Math.max(stats.previous, at); }
+            if (at >= since) {
+                stats.recent++;
+                stats.days = seen.get(key)!.add(dayTime(at)).size;
+            }
+            cursor.continue();
+        };
+    });
+    if (texts) {
+        await Promise.all([...new Set(texts.flatMap(spellings))].map(text => scan(IDBKeyRange.bound([text], [text, []]))));
+    } else { await scan(); }
+    return byWord;
+});
+
+export const reviewResult = (word: Word, known: boolean, now = Date.now()) => {
+    const streak = known ? (word.review?.streak ?? 0) + 1 : 0;
+    const due = new Date(now);
+    if (known) { due.setDate(due.getDate() + [1, 3, 7, 14, 30][Math.min(4, streak - 1)]); due.setHours(0,0,0,0); }
+    else { due.setMinutes(due.getMinutes() + 10); }
+    return { known, at: now, streak, due: due.getTime() };
+};
+
+export function activityChanged(text?: string) {
+    if (typeof chrome === 'undefined' || !chrome.runtime?.id) { return; }
+    const channel = new BroadcastChannel('xb-activity');
+    channel.postMessage(text ? wordKey(text) : null);
+    channel.close();
+}
+
+export function reviewOrder(a: Word, b: Word, counts: Map<string,Activity>) {
+    const x = counts.get(wordKey(a.text));
+    const y = counts.get(wordKey(b.text));
+    return (y?.days ?? 0) - (x?.days ?? 0) || (y?.recent ?? 0) - (x?.recent ?? 0)
+        || (y?.total ?? 0) - (x?.total ?? 0) || b.date - a.date;
+}

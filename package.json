@@ -1,0 +1,43 @@
+{
+  "name": "xiaobu-translator",
+  "version": "6.1.1",
+  "private": true,
+  "description": "Xiaobu Translate with local lookup history and a vocabulary list.",
+  "scripts": {
+    "build": "webpack --env production --config config/webpack.config.js",
+    "dev": "webpack --env development --config config/webpack.config.js",
+    "check-types": "tsc --project tsconfig.json --noEmit",
+    "test": "node --test",
+    "test:chrome": "node tests/chrome-smoke.cjs"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.12.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-redux": "^9.3.0",
+    "react-signal-slot": "^1.0.1",
+    "redux": "^5.0.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "@babel/preset-react": "^8.0.1",
+    "@babel/preset-typescript": "^8.0.1",
+    "@types/chrome": "^0.2.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "babel-loader": "^10.1.1",
+    "copy-webpack-plugin": "^14.0.0",
+    "eslint": "^10.5.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-webpack-plugin": "^6.0.0",
+    "fake-indexeddb": "6.2.5",
+    "html-webpack-plugin": "^5.6.7",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.0",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.0.3"
+  }
+}

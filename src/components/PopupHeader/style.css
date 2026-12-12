@@ -1,0 +1,34 @@
+.popup-header {
+    color: var(--text-icon);
+    padding: 2px 4px;
+}
+.popup-header__icons .iconfont, .popup-header__left .iconfont {
+    font-size: 20px !important;
+    color: var(--text-icon);
+}
+.xiaobu-popup-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px;
+    background: #f7f0e5;
+    border-bottom: 1px solid #e6dccc;
+    color: #273b48;
+}
+.xiaobu-popup-brand > span, .xiaobu-popup-brand nav { display: flex; align-items: center; gap: 7px; }
+.xiaobu-popup-brand > span { font-weight: 700; }
+.xiaobu-popup-brand .logo { width: 27px; height: 27px; }
+.xiaobu-popup-brand nav a, .xiaobu-popup-brand nav button {
+    font: inherit;
+    color: #1d5573;
+    padding: 5px 8px;
+    border: 1px solid #b7cad4;
+    border-radius: 7px;
+    background: #f2f7f8;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.xiaobu-popup-brand nav a:hover, .xiaobu-popup-brand nav button:hover { background: #e4eff3; }
+.xiaobu-popup-brand nav a:focus-visible, .xiaobu-popup-brand nav button:focus-visible { outline: 2px solid #367d9a; }

@@ -1,0 +1,1052 @@
+{
+    "extName": {
+        "message": "小布翻譯"
+    },
+    "extDescription": {
+        "message": "支援劃詞、整頁及 PDF 翻譯，並提供本機查詢紀錄和生字簿。"
+    },
+    "extActivateExtensionDescription": {
+        "message": "啟用擴充功能"
+    },
+    "extTranslateCommandDescription": {
+        "message": "翻譯您選擇的文字"
+    },
+    "extListenCommandDescription": {
+        "message": "讀讀您選擇的文字"
+    },
+    "extCallOutCommandDescription": {
+        "message": "在網頁中喚出擴充功能"
+    },
+    "extToggleAutoInsertResultDescription": {
+        "message": "切換「自動在網頁中插入翻譯結果」選項"
+    },
+    "extTranslateCurrentPageDescription": {
+        "message": "翻譯當前頁面"
+    },
+    "extOpenSeparateWindowDescription": {
+        "message": "打開獨立翻譯視窗"
+    },
+    "extCloseCommandDescription": {
+        "message": "在網頁中關閉擴充功能"
+    },
+    "extOpenWithPdfViewerDescription": {
+        "message": "用 PDF 閱讀器打開此頁面"
+    },
+    "extSwitchWTDisplayModeDescription": {
+        "message": "切換網頁內網頁翻譯結果的顯示方式"
+    },
+    "extTogglePageTranslationStateDescription": {
+        "message": "切換當前網頁的網頁翻譯狀態"
+    },
+    "titleSeparateWindow": {
+        "message": "獨立翻譯視窗"
+    },
+    "optionsTitle": {
+        "message": "常規選項"
+    },
+    "optionsTranslate": {
+        "message": "翻譯"
+    },
+    "optionsHistory": {
+        "message": "紀錄與隱私"
+    },
+    "optionsLanguage": {
+        "message": "語言"
+    },
+    "optionsEnableContextMenus": {
+        "message": "啟用右鍵菜單"
+    },
+    "optionsDefaultTranslateOptions": {
+        "message": "默認翻譯選項"
+    },
+    "optionsSource": {
+        "message": "源"
+    },
+    "optionsFrom": {
+        "message": "源語言"
+    },
+    "optionsTo": {
+        "message": "目標語言"
+    },
+    "optionsTranslateDirectly": {
+        "message": "選擇文本後直接翻譯"
+    },
+    "optionsTranslateBlackListMode": {
+        "message": "黑名單模式"
+    },
+    "optionsEnableHistory": {
+        "message": "啟用翻譯歷史"
+    },
+    "optionsHistoryBlackListMode": {
+        "message": "黑名單模式"
+    },
+    "optionsTheme": {
+        "message": "主題"
+    },
+    "optionsDarkMode": {
+        "message": "黑夜模式"
+    },
+    "optionsShowButtonAfterSelect": {
+        "message": "選擇文本後展示按鈕"
+    },
+    "optionsShowButtonAfterSelectDescription": {
+        "message": "當你選擇一些文本並釋放鼠標左鍵後，將顯示你在下方所勾選的按鈕。按鈕的順序與你勾選的順序相關。如果你不想顯示任何按鈕，只需取消勾選所有按鈕即可。"
+    },
+    "optionsAudio": {
+        "message": "朗讀"
+    },
+    "optionsDefaultAudioOptions": {
+        "message": "默認朗讀選項"
+    },
+    "optionsTranslateWithKeyPress": {
+        "message": "按住 Ctrl 鍵並選擇文本後翻譯"
+    },
+    "optionsInWebPage": {
+        "message": "在網頁中"
+    },
+    "optionsDomainfilter": {
+        "message": "網域名稱篩選"
+    },
+    "optionsUseDotCn": {
+        "message": "在 URL 中使用「.cn」（例如：translate.google.cn）"
+    },
+    "optionsMode": {
+        "message": "模式"
+    },
+    "optionsMultipleTranslateMode": {
+        "message": "複數翻譯模式"
+    },
+    "optionsSourceList": {
+        "message": "源清單"
+    },
+    "optionsEnabled": {
+        "message": "啟用"
+    },
+    "optionsNotEnabled": {
+        "message": "未啟用"
+    },
+    "optionsEnablePdfViewer": {
+        "message": "啟用 PDF 閱讀器"
+    },
+    "optionsEnablePdfViewerDescription": {
+        "message": "啟用此選項時，此擴充功能將重定向所有 PDF 文件的 URL。通過使用PDF閱讀器，可以令此擴充功能在 PDF 文件內使用。如果你想要對本地 PDF 檔案也啟用此擴充功能，請在擴充功能管理中勾選「允許存取檔案URL」。"
+    },
+    "optionsPreferredLanguage": {
+        "message": "首選語言"
+    },
+    "optionsPreferredLanguageDescription": {
+        "message": "當翻譯的目標語言為「自動選擇」時，會翻譯為「首選語言」。當文本的語言與「首選語言」相同時，將會翻譯為「次選語言」。"
+    },
+    "optionsKeyboardShortcut": {
+        "message": "鍵盤快捷鍵"
+    },
+    "optionsCallOutCommandDescription": {
+        "message": "當擴充功能在網頁中啟用時，點擊此快捷鍵可以直接喚出擴充功能。當在已喚出擴充功能的狀態下點擊此快捷鍵時，將會聚焦文本框。"
+    },
+    "optionsCustomizeHere": {
+        "message": "在此自定義"
+    },
+    "optionsButtonsPosition": {
+        "message": "按鈕的位置"
+    },
+    "optionsVolume": {
+        "message": "音量"
+    },
+    "optionsPlaybackRate": {
+        "message": "播放速率"
+    },
+    "optionsPlayTestAudio": {
+        "message": "播放測試音訊"
+    },
+    "optionsHideButtonAfterFixedTime": {
+        "message": "在固定時間後隱藏按鈕"
+    },
+    "optionsTheFixedTimeOfHidingButton": {
+        "message": "隱藏按鈕的固定時間"
+    },
+    "optionsRespondToSeparateWindow": {
+        "message": "響應到獨立翻譯視窗"
+    },
+    "optionsRememberStwSizeAndPosition": {
+        "message": "記住獨立翻譯視窗的大小與位置"
+    },
+    "optionsStwDescription": {
+        "message": "獨立翻譯視窗使用「複數翻譯模式」的翻譯面板，與其共用同一套翻譯設置。獨立翻譯視窗也可以響應鍵盤快速鍵。"
+    },
+    "optionsResetSizeAndPosition": {
+        "message": "重置大小與位置"
+    },
+    "optionsSecondPreferredLanguage": {
+        "message": "次選語言"
+    },
+    "optionsPinThePanelWhileOpeningIt": {
+        "message": "打開面板時將其固定"
+    },
+    "optionsPinThePanelWhileOpeningItDescription": {
+        "message": "在面板處於隱藏的狀態下進行翻譯或是使用「在網頁中喚出擴充功能」快速鍵時會自動固定面板。"
+    },
+    "optionsRememberPositionOfPinnedPanel": {
+        "message": "記住面板固定的位置"
+    },
+    "optionsRememberPositionOfPinnedPanelDescription": {
+        "message": "在未固定的狀態下點擊圖釘圖標時會自動移到最後固定的位置。在已固定的狀態下移動面板後會把當前位置自動同步到所有頁面中。"
+    },
+    "optionsTranslatePanel": {
+        "message": "翻譯面板"
+    },
+    "optionsMaxHeightOfTranslatePanel": {
+        "message": "翻譯面板的最大高度"
+    },
+    "optionsPercentage": {
+        "message": "百分比"
+    },
+    "optionsWidthOfTranslatePanel": {
+        "message": "翻譯面板的寬度"
+    },
+    "optionsFontSizeOfTranslatePanel": {
+        "message": "翻譯面板的字體大小"
+    },
+    "optionsStwAutoRespondDescription": {
+        "message": "獨立翻譯視窗會自動回應你在擴充功能不可用的頁面中點擊右鍵功能表中的「翻譯」項後產生的翻譯請求。"
+    },
+    "optionsRememberHistoryPanelStatus": {
+        "message": "記住翻譯歷史面板的狀態"
+    },
+    "optionsTranslateDirectlyWhilePinning": {
+        "message": "翻譯面板固定時直接翻譯"
+    },
+    "optionsDoNotRespondInTextBox": {
+        "message": "不在文本框中響應"
+    },
+    "optionsDoNotRespondInTextBoxDescription": {
+        "message": "在文本框內選擇文本時，擴充功能不會展示按鈕和自動翻譯。"
+    },
+    "optionsMore": {
+        "message": "關於小布翻譯"
+    },
+    "optionsAutoTranslateAfterInput": {
+        "message": "在輸入框輸入後自動翻譯"
+    },
+    "optionsAutoTranslateAfterInputDescription": {
+        "message": "當你在輸入框輸入后，經過0.6秒，擴充功能會自動發送翻譯請求。當不啟用時，需要使用「Ctrl + Enter」鍵盤快速鍵來發送翻譯請求。"
+    },
+    "optionsContextMenus": {
+        "message": "右鍵菜單"
+    },
+    "optionsClipboard": {
+        "message": "剪貼板"
+    },
+    "optionsAllowExtensionToReadClipboard": {
+        "message": "允許擴充功能讀取剪貼板"
+    },
+    "optionsAllowExtensionToReadClipboardDescription": {
+        "message": "部分功能需要你允許擴充功能去讀取剪貼板來獲取最後的文本。 如：自動粘貼到輸入框中。"
+    },
+    "optionsReadClipboardAutomatically": {
+        "message": "自動粘貼到輸入框中"
+    },
+    "optionsReadClipboardAutomaticallyDescription": {
+        "message": "打開彈出頁面或獨立翻譯視窗時，最後的剪貼板文本將自動粘貼到輸入框中。"
+    },
+    "optionsEnableInsertResult": {
+        "message": "允許擴充功能在網頁中插入翻譯結果"
+    },
+    "optionsEnableInsertResultDescription": {
+        "message": "在你啟用這個選項並且在可插入結果的情況下，翻譯結果後會有一個「插入」圖標。點擊該圖標後，擴充功能會在你選擇的文本的後面插入翻譯結果。再次點擊圖標會移除之前插入的翻譯結果。"
+    },
+    "optionsBeta": {
+        "message": "該功能可能沒有開發完整，可能會存在兼容性和破壞性的問題。如果想要報告錯誤或者提出功能上的建議，請與開發者聯繫。"
+    },
+    "optionsAutoInsertResult": {
+        "message": "自動在網頁中插入翻譯結果"
+    },
+    "optionsAutoInsertResultDescription": {
+        "message": "啟用此選項後，擴充功能將在翻譯請求完成並可以插入時自動在網頁中插入翻譯結果。你可以通過使用「切換『自動在網頁中插入翻譯結果』選項」鍵盤快速鍵來切換此選項。"
+    },
+    "optionsTextPreprocessing": {
+        "message": "文本預處理"
+    },
+    "optionsTextPreprocessingDescription": {
+        "message": "「文本預處理」通過正則表達式來匹配字符串，並在匹配後將其替換。如果你不熟悉正則表達式，則不建議自己編寫正則表達式。"
+    },
+    "optionsReplaceWithRegExp": {
+        "message": "用正則表達式替換"
+    },
+    "optionsPattern": {
+        "message": "模式"
+    },
+    "optionsFlags": {
+        "message": "標誌"
+    },
+    "optionsReplacement": {
+        "message": "替換值"
+    },
+    "optionsModify": {
+        "message": "修改"
+    },
+    "optionsPatternCanNotBeEmpty": {
+        "message": "模式不能為空。"
+    },
+    "optionsTestSomeText": {
+        "message": "測試一些文本"
+    },
+    "optionsTestSomeTextDescription": {
+        "message": "在下方左邊的文本框裡輸入文本後會在右邊的文本框裡展示處理後的文本。"
+    },
+    "optionsConvertCamelCase": {
+        "message": "轉換駝峰式"
+    },
+    "optionsLearnMoreAboutTextPreprocessing": {
+        "message": "深入瞭解文本預處理。"
+    },
+    "optionsCustomizeStyle": {
+        "message": "自定義樣式"
+    },
+    "optionsCustomizeStyleDescription": {
+        "message": "在此輸入的 CSS 將會注入到除了設置頁外的所有頁面。"
+    },
+    "optionsCustomizeStyleNotice": {
+        "message": "注意：不能保證元素和類名不會更改。一旦元素和類名被更改了，你在此輸入的 CSS 可能會造成樣式錯亂，然後你可能會需要調整你所輸入的 CSS。"
+    },
+    "optionsPreview": {
+        "message": "預覽："
+    },
+    "optionsButtonTranslate": {
+        "message": "翻譯"
+    },
+    "optionsButtonListen": {
+        "message": "朗讀"
+    },
+    "optionsButtonCopy": {
+        "message": "複製"
+    },
+    "optionsWebPageTranslating": {
+        "message": "網頁翻譯"
+    },
+    "optionsDisplayMode": {
+        "message": "翻譯結果的顯示方式"
+    },
+    "optionsOriginalText": {
+        "message": "原文"
+    },
+    "optionsTranslation": {
+        "message": "譯文"
+    },
+    "optionsWebPageTranslatingDescription": {
+        "message": "「網頁翻譯」是一種可以用你想要的語言翻譯整個網頁的功能。你可以通過右鍵菜單或鍵盤快捷鍵啟動網頁翻譯。啟動網頁翻譯後，頁面右下角會出現一個控制欄。"
+    },
+    "optionsWebPageTranslateDirectly": {
+        "message": "啟動網頁翻譯後直接翻譯"
+    },
+    "optionsWebPageTranslateDirectlyDescription": {
+        "message": "啟用此選項並啟動網頁翻譯后，你無需點擊「開始網頁翻譯」按鈕，網頁將被自動翻譯。"
+    },
+    "optionsNoControlBarWhileFirstActivating": {
+        "message": "首次啟動時不顯示控制欄"
+    },
+    "optionsNoControlBarWhileFirstActivatingDescription": {
+        "message": "只有當「啟動網頁翻譯後直接翻譯」選項啟用後此選項才會生效。啟用此選項後，首次啟動「網頁翻譯」將不會展示控制欄。首次啟動後，再次啟動「網頁翻譯」可以展示或隱藏控制欄。"
+    },
+    "optionsBeforeSendingTranslateRequest": {
+        "message": "在發送翻譯請求之前"
+    },
+    "optionsBeforeSendingTranslateRequestDescription": {
+        "message": "你要翻譯的文本將在發送翻譯請求之前進行處理。"
+    },
+    "optionsAfterSelectingText": {
+        "message": "選擇文本後"
+    },
+    "optionsAfterSelectingTextDescription": {
+        "message": "你在網頁中選擇的文本將會被處理。文本通過正則表達式被置為空後，按鈕將不會被展示，文本也不會被自動翻譯。非文字已被默認置換為空。"
+    },
+    "optionsTranslateToTargetLanguage": {
+        "message": "翻譯為目標語言"
+    },
+    "optionsAutoPasteInTheInputBoxErrorDescription": {
+        "message": "錯誤：未能獲得讀取剪貼板的許可。你需要允許該擴充功能讀取剪貼板。你可以點擊 URL 欄右邊的圖標來允許該擴充功能訪問剪貼板。同樣你可以通過以下鏈接來管理剪貼板權限："
+    },
+    "optionsMultipleTranslateSourceListDescription": {
+        "message": "你勾選的源將默認被展示在面板中。源的順序與你勾選的順序相關。"
+    },
+    "optionsCustomTranslateSource": {
+        "message": "自定義翻譯源"
+    },
+    "optionsCustomTranslateSourceDescription": {
+        "message": "你可以添加自己或是其他人構造的自定義翻譯源。"
+    },
+    "optionsCustomTranslateSourceLearn": {
+        "message": "深入瞭解自定義翻譯源。"
+    },
+    "optionsURLCanNotBeEmpty": {
+        "message": "URL 不能為空。"
+    },
+    "optionsSyncSettingsToOtherBrowsers": {
+        "message": "同步設置到其它瀏覽器"
+    },
+    "optionsSyncSettingsToOtherBrowsersDescription": {
+        "message": "你需要在不同環境中的相同瀏覽器中登錄相同帳號以啟用此功能。同時，你需要確認你的帳號已啟用擴展的同步功能。"
+    },
+    "optionsSyncSettings": {
+        "message": "同步設置"
+    },
+    "optionsDisplayOfTranslation": {
+        "message": "翻譯結果的展示"
+    },
+    "optionsDisplayOfTranslationDescription": {
+        "message": "你可以決定在翻譯面板上顯示哪些內容。"
+    },
+    "optionsEnhancementOfDisplay": {
+        "message": "增強展示"
+    },
+    "optionsAddUnderlineToTranslations": {
+        "message": "將下劃線添加到譯文"
+    },
+    "optionsMouseHoverOverTranslation": {
+        "message": "滑鼠懸停在譯文上時顯示原文"
+    },
+    "optionsMouseHoverOverOriginalText": {
+        "message": "滑鼠懸停在原文上時顯示譯文"
+    },
+    "optionsNotDisplayingTheTranslationsDiscretely": {
+        "message": "非離散地展示譯文"
+    },
+    "optionsCustomWebpageTranslateSource": {
+        "message": "自定義網頁翻譯源"
+    },
+    "optionsCustomWebpageTranslateSourceDescription": {
+        "message": "你可以添加自己或是其他人構造的自定義網頁翻譯源。"
+    },
+    "optionsCustomWebpageTranslateSourceLearn": {
+        "message": "深入瞭解自定義網頁翻譯源。"
+    },
+    "optionsExportSettings": {
+        "message": "導出設置"
+    },
+    "optionsImportSettings": {
+        "message": "導入設置"
+    },
+    "optionsFileSyncDescription": {
+        "message": "設定以純文字匯出。匯出與同步僅包含一般偏好，不含金鑰、自訂服務、網站清單與本機隱私選項。"
+    },
+    "optionsWebpageTranslatingInstructions": {
+        "message": "網頁翻譯說明"
+    },
+    "optionsTranslateDynamicContent": {
+        "message": "翻譯動態生成的內容"
+    },
+    "optionsTranslateDynamicContentDescription": {
+        "message": "在某些不斷創建新文本內容的網站中使用網頁翻譯可能會導致擴展程序不斷發送翻譯請求。"
+    },
+    "optionsEnterDomainNameHere": {
+        "message": "在此輸入網域名稱"
+    },
+    "optionsEnableAutoTranslateWebpage": {
+        "message": "啟用自動翻譯網頁"
+    },
+    "optionsEnableAutoTranslateWebpageDescription": {
+        "message": "只有當“翻譯動態生成的內容”選項啟用後此選項才會生效。啟用此選項後，“在此網站上啟用/禁用自動翻譯” 按鈕將會被展示在控制欄中。當你訪問在下方域名列表中的網站時，網頁將會自動被翻譯。"
+    },
+    "optionsMaintainParagraphStructure": {
+        "message": "保持段落結構"
+    },
+    "optionsTogglePageTranslationStateDescription": {
+        "message": "在擴充功能已啟用的網頁中使用此快捷鍵時，你可以在網頁翻譯未激活時激活它，或在已激活時關閉它。"
+    },
+    "optionsKeepUsingDefaultAudioSource": {
+        "message": "在其他翻譯源中使用此朗讀源"
+    },
+    "optionsParagraphWrap": {
+        "message": "檢測到段落時換行展示譯文"
+    },
+    "optionsSameLanguageHide": {
+        "message": "當原文的語言與目標語言相同時不展示譯文"
+    },
+    "optionsTranslationStyleCustomization": {
+        "message": "譯文樣式自定義"
+    },
+    "optionsColor": {
+        "message": "顏色"
+    },
+    "optionsUnderlineColor": {
+        "message": "下劃線顏色"
+    },
+    "optionsUnderlineStyle": {
+        "message": "下劃線樣式"
+    },
+    "optionsUnset": {
+        "message": "取消設置"
+    },
+    "optionsClose": {
+        "message": "關閉"
+    },
+    "optionsTranslateIframeContent": {
+        "message": "翻譯 iframe 內的內容"
+    },
+    "optionsTranslateRedirectedSameDomainPage": {
+        "message": "跳轉頁面的網域名稱與原頁面相同時自動翻譯"
+    },
+    "optionsDisplayOriginalTextWhenCtrlPressed": {
+        "message": "僅在同時按住「Ctrl」鍵時顯示原文"
+    },
+    "optionsEnablePageTranslationCache": {
+        "message": "將翻譯結果快取到磁碟"
+    },
+    "optionsEnablePageTranslationCacheDescription": {
+        "message": "頁面翻譯將在發送翻譯請求之前查看快取。翻譯先前翻譯的頁面可以加快翻譯速度並減少翻譯請求的數量。"
+    },
+    "optionsClearTranslationCache": {
+        "message": "清除翻譯快取"
+    },
+    "optionsConfirmClearTranslationCache": {
+        "message": "翻譯快取將被清除。"
+    },
+    "optionsSpecifyTranslate": {
+        "message": "指定要翻譯或不翻譯的內容"
+    },
+    "optionsEnterURLFilterMatchedRules": {
+        "message": "輸入 URL 以過濾符合的規則"
+    },
+    "optionsAddRule": {
+        "message": "新增規則"
+    },
+    "optionsMatchURLs": {
+        "message": "匹配 URL"
+    },
+    "optionsMatchURLsDescription": {
+        "message": "不需要 http(s):// 前綴；支援通配符(*)和終止符($$)；用(,)分隔；"
+    },
+    "optionsIncludeSelectors": {
+        "message": "CSS 選擇器 - 翻譯"
+    },
+    "optionsExcludeSelectors": {
+        "message": "CSS 選擇器 - 不翻譯"
+    },
+    "optionsUpdateRule": {
+        "message": "更新規則"
+    },
+    "optionsMatchPatternError": {
+        "message": "預處理後匹配模式的值為空。"
+    },
+    "optionsNotValidSelectorError": {
+        "message": "這不是一個有效的選擇器。"
+    },
+    "optionsAutoplayAudio": {
+        "message": "翻譯完成後自動播放音頻"
+    },
+    "optionsAutoplayAudioDescription": {
+        "message": "當原文的字元數在 30 個以下且翻譯請求中有已完成的翻譯時，自動播放原文的音訊。"
+    },
+    "optionsSelectAutoplayLanguage": {
+        "message": "選擇自動播放的語言"
+    },
+    "optionsSelectAutoplayLanguageDescription": {
+        "message": "如果為空，將自動播放所有語言。如果不為空，則只會自動播放你選擇的語言。"
+    },
+    "optionsSelectAutoPlayLanguageClear": {
+        "message": "所有已選擇的語言將被清除。"
+    },
+    "optionsSourceLanguage": {
+        "message": "源語言"
+    },
+    "themePreset": {
+        "message": "預設"
+    },
+    "themeTextColor": {
+        "message": "文字顏色"
+    },
+    "themeBackgroundColor": {
+        "message": "背景顏色"
+    },
+    "themeThemeName": {
+        "message": "主題名稱"
+    },
+    "themeSaveColor": {
+        "message": "保存顏色"
+    },
+    "contentInputHere": {
+        "message": "在此輸入"
+    },
+    "contentTranslateAfterInput": {
+        "message": "輸入後翻譯"
+    },
+    "contentResult": {
+        "message": "結果"
+    },
+    "contentHistoryTitle": {
+        "message": "翻譯歷史"
+    },
+    "contentNoRecord": {
+        "message": "無記錄"
+    },
+    "contentSwitchDisplayModeOfResult": {
+        "message": "切換翻譯結果的顯示方式"
+    },
+    "contentStartWebPageTranslating": {
+        "message": "開始網頁翻譯"
+    },
+    "contentCloseWebPageTranslating": {
+        "message": "關閉網頁翻譯"
+    },
+    "contentAddToCollection": {
+        "message": "將當前翻譯添加到收藏中"
+    },
+    "contentRemoveFromCollection": {
+        "message": "從收藏中刪除"
+    },
+    "contentRestartWebpageTranslating": {
+        "message": "重新開始網頁翻譯"
+    },
+    "contentEnableAutoTranslationOnThisSite": {
+        "message": "在此網站上啟用自動翻譯"
+    },
+    "contentDisableAutoTranslationOnThisSite": {
+        "message": "在此網站上禁用自動翻譯"
+    },
+    "contentUpdateToCollection": {
+        "message": "將當前翻譯更新到收藏中"
+    },
+    "popupEnableTranslate": {
+        "message": "在此網站啟用翻譯"
+    },
+    "popupDisableTranslate": {
+        "message": "在此網站禁用翻譯"
+    },
+    "popupEnableHistory": {
+        "message": "在此網站啟用歷史"
+    },
+    "popupDisableHistory": {
+        "message": "在此網站禁用歷史"
+    },
+    "popupNotAvailable": {
+        "message": "在此網站不可用"
+    },
+    "popupOpenOptionsPage": {
+        "message": "打開選項頁面"
+    },
+    "popupEnableDarkMode": {
+        "message": "啟用黑夜模式"
+    },
+    "popupDisableDarkMode": {
+        "message": "禁用黑夜模式"
+    },
+    "popupSwitchToTheNextTheme": {
+        "message": "切換到下一個主題"
+    },
+    "popupOpenCollectionPage": {
+        "message": "開啟生字簿"
+    },
+    "collectionTitle": {
+        "message": "生字簿"
+    },
+    "collectionSearchText": {
+        "message": "搜尋單字、譯文、原句、文章、筆記或標籤"
+    },
+    "collectionExportCollection": {
+        "message": "導出收藏"
+    },
+    "collectionImportCollection": {
+        "message": "導入收藏"
+    },
+    "collectionAddNote": {
+        "message": "添加筆記"
+    },
+    "collectionEditNote": {
+        "message": "編輯筆記"
+    },
+    "collectionDeleteNote": {
+        "message": "刪除筆記"
+    },
+    "collectionNoteHaveBeenDeleted": {
+        "message": "筆記已刪除。"
+    },
+    "collectionUndo": {
+        "message": "撤銷"
+    },
+    "collectionConfirmingDelete": {
+        "message": "選中的項目將會被刪除。"
+    },
+    "collectionAddTag": {
+        "message": "添加標籤"
+    },
+    "collectionEnterTagName": {
+        "message": "在此輸入標籤名稱"
+    },
+    "collectionOtherTags": {
+        "message": "其他標籤"
+    },
+    "collectionTags": {
+        "message": "標籤"
+    },
+    "collectionManageTags": {
+        "message": "管理標籤"
+    },
+    "collectionTargetTag": {
+        "message": "目標標籤"
+    },
+    "collectionConfirmRemoveTag": {
+        "message": "此標籤將從以下項目中刪除。"
+    },
+    "wordTranslate": {
+        "message": "翻譯"
+    },
+    "wordRequesting": {
+        "message": "正在請求……"
+    },
+    "wordRetry": {
+        "message": "重試"
+    },
+    "wordSave": {
+        "message": "保存"
+    },
+    "wordCancel": {
+        "message": "取消"
+    },
+    "wordRelated": {
+        "message": "相關"
+    },
+    "wordName": {
+        "message": "名稱"
+    },
+    "wordResult": {
+        "message": "結果"
+    },
+    "wordDictionary": {
+        "message": "字典"
+    },
+    "wordPhonetic": {
+        "message": "發音"
+    },
+    "wordExample": {
+        "message": "示例"
+    },
+    "wordText": {
+        "message": "文本"
+    },
+    "wordDate": {
+        "message": "日期"
+    },
+    "wordNonEnglish": {
+        "message": "非英語"
+    },
+    "wordConfirm": {
+        "message": "確認"
+    },
+    "wordAdd": {
+        "message": "添加"
+    },
+    "wordSearch": {
+        "message": "搜索"
+    },
+    "wordSelect": {
+        "message": "選擇"
+    },
+    "wordClear": {
+        "message": "清空"
+    },
+    "wordExport": {
+        "message": "導出"
+    },
+    "wordImport": {
+        "message": "導入"
+    },
+    "sentenceAddTranslateSource": {
+        "message": "請添加翻譯源。"
+    },
+    "sentenceNoResult": {
+        "message": "無結果。"
+    },
+    "sentenceSearchLanguages": {
+        "message": "搜索語言"
+    },
+    "sentenceRefreshPage": {
+        "message": "刷新頁面"
+    },
+    "sentenceBingHttp429": {
+        "message": "（請求過多）你可能需要前往官網進行翻譯並完成驗證後才能繼續使用。官網："
+    },
+    "contextMenus_OPEN_THIS_PAGE_WITH_PDF_VIEWER": {
+        "message": "用 PDF 閱讀器打開此頁面"
+    },
+    "contextMenus_OPEN_SEPARATE_WINDOW": {
+        "message": "打開獨立翻譯視窗"
+    },
+    "contextMenus_TRANSLATE_SELECTION_TEXT": {
+        "message": "翻譯您選擇的文字"
+    },
+    "contextMenus_LISTEN_SELECTION_TEXT": {
+        "message": "讀讀您選擇的文字"
+    },
+    "contextMenus_TRANSLATE_CURRENT_PAGE": {
+        "message": "翻譯當前頁面"
+    },
+    "errorCode_CONNECTION_TIMED_OUT": {
+        "message": "錯誤：連接超時。"
+    },
+    "errorCode_RESULT_ERROR": {
+        "message": "錯誤：服務器返回了一個意外的結果。"
+    },
+    "errorCode_LANGUAGE_NOT_SOPPORTED": {
+        "message": "錯誤：當前翻譯源不支持這種語言。"
+    },
+    "errorCode_NO_RESULT": {
+        "message": "錯誤：無翻譯結果。"
+    },
+    "errorCode_EXTENSION_UPDATED": {
+        "message": "錯誤：擴充功能可能已更新，請嘗試刷新頁面以重新啟動擴充功能。"
+    },
+    "errorCode_SOURCE_ERROR": {
+        "message": "錯誤：未找到翻譯源。"
+    },
+    "download": {
+        "message": "下載"
+    },
+    "unavailable": {
+        "message": "不可用"
+    },
+    "downloadable": {
+        "message": "可下載"
+    },
+    "downloading": {
+        "message": "正在下載"
+    },
+    "available": {
+        "message": "可用"
+    },
+    "browserAIUnavailable": {
+        "message": "你的瀏覽器無法使用瀏覽器 AI。"
+    },
+    "commonPrompt": {
+        "message": "將下面的文字翻譯成{target}:\n\n{text}"
+    },
+    "thirdPartyServices": {
+        "message": "第三方服務"
+    },
+    "delete": {
+        "message": "刪除"
+    },
+    "promptHelperText": {
+        "message": "{target} -> 目標語言；{text} -> 需要翻譯的文本；"
+    },
+    "apiKeyHelperText": {
+        "message": "API Key 不能為空"
+    },
+    "confirmDeleteService": {
+        "message": "已填寫的資料不會被保留"
+    },
+    "thirdPartyServicesDescription": {
+        "message": "當你使用的第三方服務不提供語言偵測功能時會使用瀏覽器內建的語言偵測功能（準確率偏低）。"
+    },
+    "openaiDescription": {
+        "message": "此服務在預設情況下與 ChatGPT 完全相同，可用於新增與 OpenAI REST API 相容的 AI 服務。"
+    },
+    "highlightCollectedText": {
+        "message": "高亮顯示收藏的文本"
+    },
+    "hoverHighlighted": {
+        "message": "滑鼠懸停在高亮文本上時顯示譯文"
+    },
+    "brandName": {
+        "message": "小布翻譯"
+    },
+    "lookupTitle": {
+        "message": "查詢紀錄"
+    },
+    "lookupSearch": {
+        "message": "搜尋單字、譯文或網頁"
+    },
+    "lookupAllSites": {
+        "message": "所有網站"
+    },
+    "lookupByPage": {
+        "message": "依網頁"
+    },
+    "lookupByTime": {
+        "message": "依時間"
+    },
+    "lookupOpenPage": {
+        "message": "開啟原頁"
+    },
+    "lookupSaveWord": {
+        "message": "加入生字簿"
+    },
+    "lookupSaved": {
+        "message": "已收錄"
+    },
+    "lookupDelete": {
+        "message": "刪除這次查詢"
+    },
+    "lookupLoadMore": {
+        "message": "載入更多"
+    },
+    "lookupEmpty": {
+        "message": "還沒有查詢紀錄"
+    },
+    "lookupNoMatches": {
+        "message": "沒有符合條件的查詢紀錄"
+    },
+    "lookupLoading": {
+        "message": "正在讀取查詢紀錄…"
+    },
+    "lookupFailure": {
+        "message": "查詢紀錄操作失敗，請重試"
+    },
+    "lookupRecord": {
+        "message": "自動記錄"
+    },
+    "lookupClear": {
+        "message": "清空記錄"
+    },
+    "lookupConfirmClear": {
+        "message": "清空所有查詢紀錄並重設次數？保留生詞本、原句、來源、筆記與複習進度。"
+    },
+    "lookupManualPopup": {
+        "message": "工具列查詢"
+    },
+    "lookupManualWindow": {
+        "message": "獨立翻譯視窗"
+    },
+    "lookupPageWithoutTitle": {
+        "message": "網頁劃詞"
+    },
+    "lookupRecent": {
+        "message": "近 30 天"
+    },
+    "lookupTotal": {
+        "message": "累計查詢"
+    },
+    "lookupFrequent": {
+        "message": "反覆查詢"
+    },
+    "lookupBackAll": {
+        "message": "查看所有查詢"
+    },
+    "lookupSpeak": {
+        "message": "朗讀"
+    },
+    "lookupStopSpeech": {
+        "message": "停止"
+    },
+    "lookupSpeechError": {
+        "message": "無法播放朗讀，請檢查 Chrome 可用的系統語音。"
+    },
+    "lookupProvidedPhonetic": {
+        "message": "翻譯來源提供的音標"
+    },
+    "lookupUsPhonetic": {
+        "message": "美式音標 · 本機字典"
+    },
+    "optionsAboutBuild": {
+        "message": "本機開發版，提供查詢紀錄和生字簿。"
+    },
+    "optionsUpstreamSource": {
+        "message": "可可翻譯上游原始碼（GitHub）"
+    },
+    "optionsUpstreamGitHub": {
+        "message": "（上游 GitHub）"
+    },
+    "xbAgain": {
+        "message": "再練 · 10 分鐘後"
+    },
+    "xbBackup": {
+        "message": "匯出紀錄"
+    },
+    "xbBackupWarning": {
+        "message": "匯出全部紀錄？檔案含原文、譯文、網址與例句，請妥善保管。"
+    },
+    "xbChoose": {
+        "message": "選擇詞條查看翻譯、原句與紀錄"
+    },
+    "xbClose": {
+        "message": "關閉浮窗"
+    },
+    "xbComplete": {
+        "message": "這一輪複習完成"
+    },
+    "xbConflict": {
+        "message": "筆記已在別處修改。請複製草稿後取消編輯並核對新版。"
+    },
+    "xbDays": {
+        "message": "近 30 天查詢天數"
+    },
+    "xbDayUnit": {
+        "message": "天"
+    },
+    "xbDeviceHelp": {
+        "message": "本機翻譯使用 Chrome 內建語言套件，停用線上整頁翻譯。變更後請重新整理網頁。沒有本機語音時不會改用線上發音。"
+    },
+    "xbDeviceOnly": {
+        "message": "僅本機翻譯與朗讀"
+    },
+    "xbEdit": {
+        "message": "編輯原文與語言"
+    },
+    "xbExcluded": {
+        "message": "不儲存查詢的網站（含子網域）"
+    },
+    "xbKnown": {
+        "message": "記住了"
+    },
+    "xbLast": {
+        "message": "上次"
+    },
+    "xbLocalOnly": {
+        "message": "已啟用本機模式，請使用瀏覽器內建翻譯。"
+    },
+    "xbLocate": {
+        "message": "定位原文"
+    },
+    "xbMerge": {
+        "message": "匯入預覽　新增 / 重複 / 無效。重複詞保留本機筆記，合併標籤與新譯源。繼續？"
+    },
+    "xbMoreSources": {
+        "message": "其他翻譯來源"
+    },
+    "xbNothing": {
+        "message": "目前篩選下沒有到期的詞"
+    },
+    "xbPin": {
+        "message": "固定或取消固定"
+    },
+    "xbPrivacy": {
+        "message": "紀錄與隱私"
+    },
+    "xbRefresh": {
+        "message": "紀錄已更新 · 點選重新整理"
+    },
+    "xbReveal": {
+        "message": "查看釋義"
+    },
+    "xbReview": {
+        "message": "每日複習"
+    },
+    "xbSentence": {
+        "message": "查看原句"
+    },
+    "xbSentenceOpt": {
+        "message": "儲存選取詞所在的原句（僅正文，最多一句）"
+    },
+    "xbShort": {
+        "message": "精簡來源網址，移除參數和片段（可能影響定位）"
+    },
+    "xbSyncDone": {
+        "message": "已寫入瀏覽器同步儲存區"
+    },
+    "xbSyncFailed": {
+        "message": "同步失敗，請檢查設定大小與瀏覽器同步狀態。"
+    },
+    "xbTemporary": {
+        "message": "本頁暫存歷史面板（不影響查詢紀錄）"
+    },
+    "xbTimes": {
+        "message": "次"
+    },
+    "xbVoiceOnly": {
+        "message": "僅使用本機語音朗讀"
+    },
+    "xbArticle": {
+        "message": "所有文章"
+    },
+    "xbInvalidDomain": {
+        "message": "請輸入有效網域，如 example.org，子網域會一起排除。"
+    }
+}
