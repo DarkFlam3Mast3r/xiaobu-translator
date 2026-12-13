@@ -35,3 +35,7 @@ yarn-error.log*
 /.idea/
 __pycache__/
 *.pyc
+
+# Personal Supabase deployment (only project URL and publishable key)
+/config/cloud.local.json
+/auth-page-build/

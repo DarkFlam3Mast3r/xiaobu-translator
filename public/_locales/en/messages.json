@@ -387,7 +387,7 @@
         "message": "You need to log in to the same account in the same browser in different environments to enable this feature. And you need to make sure that your account has enabled the sync of extensions."
     },
     "optionsSyncSettings": {
-        "message": "Sync settings"
+        "message": "Account and sync"
     },
     "optionsDisplayOfTranslation": {
         "message": "Display of translation"
@@ -1048,5 +1048,158 @@
     },
     "xbInvalidDomain": {
         "message": "Enter a domain such as example.org. Subdomains are included."
+    },
+    "xbCloudTitle": {
+        "message": "Study across devices"
+    },
+    "xbCloudOff": {
+        "message": "Local only"
+    },
+    "xbCloudSynced": {
+        "message": "Synced"
+    },
+    "xbCloudJustNow": {
+        "message": "just now"
+    },
+    "xbCloudSyncing": {
+        "message": "Syncing"
+    },
+    "xbCloudPending": {
+        "message": "Waiting to sync"
+    },
+    "xbCloudCount": {
+        "message": "{count} pending"
+    },
+    "xbCloudFailed": {
+        "message": "Sync failed"
+    },
+    "xbCloudRetry": {
+        "message": "Retry"
+    },
+    "xbCloudPaused": {
+        "message": "Paused"
+    },
+    "xbCloudExpiredTitle": {
+        "message": "Session expired"
+    },
+    "xbCloudSignInAgain": {
+        "message": "Sign in again"
+    },
+    "xbCloudProgressLabel": {
+        "message": "Local vocabulary and lookup progress"
+    },
+    "xbCloudLast": {
+        "message": "Last successful sync"
+    },
+    "xbCloudIntro": {
+        "message": "Sign in on each device, then choose what to sync."
+    },
+    "xbCloudEmail": {
+        "message": "Email"
+    },
+    "xbCloudPassword": {
+        "message": "Xiaobu password"
+    },
+    "xbCloudLogin": {
+        "message": "Sign in"
+    },
+    "xbCloudRegister": {
+        "message": "Create an account"
+    },
+    "xbCloudExisting": {
+        "message": "Back to sign in"
+    },
+    "xbCloudRegisterHelp": {
+        "message": "Use your Supabase team email and a separate password of at least 8 characters."
+    },
+    "xbCloudProject": {
+        "message": "Supabase project"
+    },
+    "xbCloudTrust": {
+        "message": "Only use a trusted project and its publishable key. Never enter a secret key."
+    },
+    "xbCloudVerify": {
+        "message": "Check your email, confirm the link and return here to sign in."
+    },
+    "xbCloudWord": {
+        "message": "Vocabulary"
+    },
+    "xbCloudHistory": {
+        "message": "Lookups"
+    },
+    "xbCloudSettings": {
+        "message": "Preferences"
+    },
+    "xbCloudPages": {
+        "message": "Page titles and URLs"
+    },
+    "xbCloudSentences": {
+        "message": "Original sentences"
+    },
+    "xbCloudAuto": {
+        "message": "Sync automatically"
+    },
+    "xbCloudAutoHelp": {
+        "message": "Local changes sync after about 30 seconds. Cloud changes are checked every 5 minutes."
+    },
+    "xbCloudContent": {
+        "message": "What to sync"
+    },
+    "xbCloudOptional": {
+        "message": "Optional reading context"
+    },
+    "xbCloudDetail": {
+        "message": "Cards include translations, tags, notes and review progress. Counts come from lookup history."
+    },
+    "xbCloudPrivacy": {
+        "message": "URLs omit queries and fragments. Turning an option off keeps previous uploads."
+    },
+    "xbCloudConsent": {
+        "message": "Selected data will merge with this account. Deletions sync too. Consider exporting a backup first."
+    },
+    "xbCloudEnable": {
+        "message": "Merge and enable sync"
+    },
+    "xbCloudSave": {
+        "message": "Save and sync"
+    },
+    "xbCloudNow": {
+        "message": "Sync now"
+    },
+    "xbCloudPause": {
+        "message": "Pause sync"
+    },
+    "xbCloudLogout": {
+        "message": "Sign out"
+    },
+    "xbCloudBusy": {
+        "message": "Working…"
+    },
+    "xbCloudCONFIG": {
+        "message": "Check the project URL and publishable key."
+    },
+    "xbCloudNETWORK": {
+        "message": "Offline. Your changes are saved locally. Retry when connected."
+    },
+    "xbCloudLOGIN": {
+        "message": "Check the project, email, password and email confirmation."
+    },
+    "xbCloudSIGNUP": {
+        "message": "Check password and mail settings, or try signing in."
+    },
+    "xbCloudLIMIT": {
+        "message": "Too many requests. Try again later."
+    },
+    "xbCloudACCOUNT": {
+        "message": "This profile belongs to another account. Use the original account or another Chrome profile."
+    },
+    "xbCloudEXPIRED": {
+        "message": "Session expired. Sign out and sign in again."
+    },
+    "xbCloudSCHEMA": {
+        "message": "Check sync.sql and database permissions in your project."
+    },
+    "xbCloudLOCAL": {
+        "message": "Could not finish. Local data is retained. Please retry."
     }
 }

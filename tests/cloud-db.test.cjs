@@ -1,0 +1,44 @@
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const test = require('node:test');
+const { PGlite } = require('@electric-sql/pglite');
+
+const users = ['665d6cf4-f3e0-41b2-9788-831433ed9cf0','0a31a41a-a79c-44be-a343-88d7c54ef500'];
+test('云端数据库隔离用户、拒绝匿名写、重试不重复、删除阻止旧版本覆盖', async t => {
+    const sql = readFileSync(join(__dirname,'../supabase/sync.sql'),'utf8');
+    const db = new PGlite();
+    t.after(()=>db.close());
+    await db.exec(`create role anon; create role authenticated;
+        create schema auth; create table auth.users(id uuid primary key);
+        insert into auth.users values ('${users[0]}'), ('${users[1]}');
+        create function auth.uid() returns uuid language sql stable as $$
+        select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+        grant usage on schema auth to authenticated;
+    `);
+    await db.exec(sql);
+    await db.exec(sql);
+    const change = {kind:'word',item_id:'a'.repeat(64),payload:{text:'articulate'},base:0};
+    const save = async (...changes)=>(await db.query('select * from public.xb_apply($1::jsonb)', [JSON.stringify(changes)])).rows;
+    const list = async ()=>(await db.query('select * from public.xb_records order by revision')).rows;
+    const login = async i=> db.exec(`set role authenticated; set request.jwt.claim.sub = '${users[i]}';`);
+    await db.exec('set role anon');
+    await assert.rejects(list);
+    await assert.rejects(save(change));
+    await login(0);
+    const [first] = await save({...change,user_id:users[1]});
+    assert.equal(first.user_id,users[0]);
+    assert.equal((await save(change))[0].revision,first.revision);
+    const [deleted] = await save({...change,payload:null,base:Number(first.revision)});
+    assert.equal(deleted.payload,null);
+    assert.ok(Number(deleted.revision)>Number(first.revision));
+    assert.equal((await save({...change,base:Number(first.revision)}))[0].payload,null);
+    await assert.rejects(save({...change,kind:'illegal'}));
+    await assert.rejects(db.exec('delete from public.xb_records'));
+    await login(1);
+    assert.equal((await list()).length,0);
+    await save(change);
+    assert.equal((await list())[0].payload.text, 'articulate');
+    await login(0);
+    assert.equal((await list())[0].payload,null);
+});

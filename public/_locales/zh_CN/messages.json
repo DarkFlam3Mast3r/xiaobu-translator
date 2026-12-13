@@ -387,7 +387,7 @@
         "message": "你需要在不同环境中的相同浏览器中登录相同账号以启用此功能。同时，你需要确认你的账号已启用扩展的同步功能。"
     },
     "optionsSyncSettings": {
-        "message": "同步设置"
+        "message": "账号与云同步"
     },
     "optionsDisplayOfTranslation": {
         "message": "翻译结果的展示"
@@ -1048,5 +1048,158 @@
     },
     "xbInvalidDomain": {
         "message": "请输入有效域名，如 example.org，子域名会一并排除。"
+    },
+    "xbCloudTitle": {
+        "message": "跨设备学习"
+    },
+    "xbCloudOff": {
+        "message": "仅本机"
+    },
+    "xbCloudSynced": {
+        "message": "已同步"
+    },
+    "xbCloudJustNow": {
+        "message": "刚刚"
+    },
+    "xbCloudSyncing": {
+        "message": "正在同步"
+    },
+    "xbCloudPending": {
+        "message": "等待同步"
+    },
+    "xbCloudCount": {
+        "message": "{count} 条"
+    },
+    "xbCloudFailed": {
+        "message": "同步失败"
+    },
+    "xbCloudRetry": {
+        "message": "点击重试"
+    },
+    "xbCloudPaused": {
+        "message": "已暂停"
+    },
+    "xbCloudExpiredTitle": {
+        "message": "登录已过期"
+    },
+    "xbCloudSignInAgain": {
+        "message": "重新登录"
+    },
+    "xbCloudProgressLabel": {
+        "message": "本机生词和查询记录处理进度"
+    },
+    "xbCloudLast": {
+        "message": "上次同步成功"
+    },
+    "xbCloudIntro": {
+        "message": "用同一账号在其他设备接着学。登录后，可先选择同步内容。"
+    },
+    "xbCloudEmail": {
+        "message": "邮箱"
+    },
+    "xbCloudPassword": {
+        "message": "小布账号密码"
+    },
+    "xbCloudLogin": {
+        "message": "登录"
+    },
+    "xbCloudRegister": {
+        "message": "注册小布账号"
+    },
+    "xbCloudExisting": {
+        "message": "已有账号，去登录"
+    },
+    "xbCloudRegisterHelp": {
+        "message": "个人项目请用 Supabase 团队成员邮箱，设置独立密码，至少 8 位。"
+    },
+    "xbCloudProject": {
+        "message": "Supabase 项目"
+    },
+    "xbCloudTrust": {
+        "message": "只连接你信任的项目。请填 Publishable key，切勿输入管理员密钥。"
+    },
+    "xbCloudVerify": {
+        "message": "请打开注册邮件中的确认链接，看到「邮箱确认完成」后回到这里登录。"
+    },
+    "xbCloudWord": {
+        "message": "生词本"
+    },
+    "xbCloudHistory": {
+        "message": "查询记录"
+    },
+    "xbCloudSettings": {
+        "message": "通用设置"
+    },
+    "xbCloudPages": {
+        "message": "网页标题与网址"
+    },
+    "xbCloudSentences": {
+        "message": "选中词所在原句"
+    },
+    "xbCloudAuto": {
+        "message": "自动同步"
+    },
+    "xbCloudAutoHelp": {
+        "message": "本机改动约 30 秒后自动同步，每 5 分钟检查一次云端。"
+    },
+    "xbCloudContent": {
+        "message": "同步内容"
+    },
+    "xbCloudOptional": {
+        "message": "可选的阅读信息"
+    },
+    "xbCloudDetail": {
+        "message": "词卡包含译文、标签、笔记和复习进度。查询次数由记录统计。"
+    },
+    "xbCloudPrivacy": {
+        "message": "网址会去掉参数和片段。关闭选项会停止后续同步，已上传的内容会保留。"
+    },
+    "xbCloudConsent": {
+        "message": "所选内容会合并到当前账号，之后删除也会同步。首次开启前建议导出备份。"
+    },
+    "xbCloudEnable": {
+        "message": "合并并开启同步"
+    },
+    "xbCloudSave": {
+        "message": "保存并同步"
+    },
+    "xbCloudNow": {
+        "message": "立即同步"
+    },
+    "xbCloudPause": {
+        "message": "暂停同步"
+    },
+    "xbCloudLogout": {
+        "message": "退出登录"
+    },
+    "xbCloudBusy": {
+        "message": "处理中…"
+    },
+    "xbCloudCONFIG": {
+        "message": "请检查项目地址和公开密钥。"
+    },
+    "xbCloudNETWORK": {
+        "message": "网络连接失败，本机改动已保留。请联网后重试。"
+    },
+    "xbCloudLOGIN": {
+        "message": "请检查项目、邮箱和密码，并确认邮箱已验证。"
+    },
+    "xbCloudSIGNUP": {
+        "message": "注册失败。请检查密码和项目邮件设置，或尝试登录。"
+    },
+    "xbCloudLIMIT": {
+        "message": "请求过于频繁，请稍后再试。"
+    },
+    "xbCloudACCOUNT": {
+        "message": "本机数据已绑定其他账号。请用原账号登录，或换一个 Chrome 用户。"
+    },
+    "xbCloudEXPIRED": {
+        "message": "登录已过期，请退出后重新登录。"
+    },
+    "xbCloudSCHEMA": {
+        "message": "同步表或权限配置异常，请检查项目中的 sync.sql。"
+    },
+    "xbCloudLOCAL": {
+        "message": "操作未完成。本机数据仍在，请稍后重试。"
     }
 }

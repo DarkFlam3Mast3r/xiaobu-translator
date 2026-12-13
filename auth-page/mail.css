@@ -1,0 +1,58 @@
+* {box-sizing:border-box}
+:root {--ink:#173953;--muted:#526776;--stamp:#277567;--pale:#e1f1e9}
+:root[data-status="error"] {--stamp:#ad5437;--pale:#fcead9}
+:root[data-status="start"] {--stamp:#255776;--pale:#e1eff6}
+body {margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+    background:#f5efe4 radial-gradient(#a98e690f .85px,transparent .9px) 0 0/5px 5px;
+    color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main {width:min(92%,550px);text-align:center;padding:36px 0}
+article {position:relative;overflow:hidden;padding:36px clamp(22px,6vw,48px) 30px;
+    border:1px solid #dfd3c1;border-radius:18px;background:#fffdf7;
+    box-shadow:0 5px 12px #5a443208,0 20px 60px #72562b12}
+article::before {content:"";position:absolute;left:0;top:0;width:100%;height:6px;
+    background:repeating-linear-gradient(-48deg,#8eb9cc 0 13px,transparent 13px 25px,#d9977e 25px 38px,transparent 38px 50px)}
+header {display:flex;align-items:center;justify-content:space-between;text-align:left}
+.brand,h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-weight:700}
+.brand {font-size:22px;letter-spacing:.09em}
+.brand span {display:block;font:600 10px/1.4 Georgia,serif;letter-spacing:.135em;color:#60798a}
+.stamp {position:relative;color:#80a1b5;margin-right:3px}
+.stamp img {display:block;height:auto;transform:rotate(8deg)}
+.stamp svg {position:absolute;top:16px;right:48px;opacity:.55}
+.seal {display:grid;place-items:center;width:72px;height:72px;margin:34px auto 18px;
+    border-radius:50%;background:var(--pale);color:var(--stamp);outline:1px solid var(--pale);outline-offset:5px}
+.seal path {display:none;stroke-width:3.8}
+[data-status="start"] .mail {display:block;stroke-width:2.4}
+[data-status="success"] .tick,[data-status="error"] .warning {display:block}
+h1 {font-size:clamp(27px,6vw,34px);letter-spacing:.05em;margin:24px 0 12px;line-height:1.35;text-wrap:balance}
+p {margin:0}
+#detail {color:var(--muted);max-width:23em;margin:0 auto;text-wrap:pretty}
+.route {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 10px;
+    font-size:14px;border-radius:10px;background:#eaf2f4;color:#21516a;padding:12px 8px;margin:26px 0;font-weight:600}
+.route i {font:20px Georgia,serif;color:#7297a7}
+footer {font-size:14px;border-top:1px dashed #d8cdbb;padding-top:21px;color:#687376}
+aside {color:#736b5f;font-size:13px;margin:20px 6px 0}
+@media(max-width:430px) {
+    .route {gap:4px;font-size:12px;padding-inline:2px}
+    .stamp svg {width:54px}
+    #detail {font-size:15px}
+    article {padding-inline:18px}
+}
+@media(prefers-reduced-motion:no-preference) {
+    .tick {stroke-dasharray:46;animation:draw .5s ease-out both}
+    @keyframes draw {from {stroke-dashoffset:46}to {stroke-dashoffset:0}}
+}
+
+[hidden] {display:none!important}
+[data-status="reset"] .route,[data-status="reset"] footer,[data-status="reset"] .seal {display:none}
+#reset {display:grid;gap:6px;text-align:left;margin:20px auto 0;max-width:350px}
+#reset label {font-size:14px;font-weight:600}
+#reset input,button {font:inherit;padding:9px 13px;border-radius:9px}
+#reset input {margin-bottom:8px;min-width:0;color:var(--ink);border:1px solid #a0b0b7;background:#fff}
+button {cursor:pointer;color:#fff;background:#1c5672;border:0;font-weight:600}
+button:enabled:hover {background:#16445b}
+button:disabled {opacity:.65;cursor:progress}
+#retry {margin-top:20px}
+input:focus-visible,button:focus-visible {outline:2px solid #4c87a3;outline-offset:2px}
+#issue {color:#963e25;font-size:14px;line-height:1.5}
+#issue:empty {display:none}
+#detail {overflow-wrap:anywhere}

@@ -1,7 +1,7 @@
 import type { DefaultOptions } from '../types';
 
 // Never derive the transfer list from storage keys. New settings are private by default.
-const transferable = [
+export const transferable = [
     'userLanguage', 'translateDirectly', 'translateWithKeyPress', 'defaultAudioSource',
     'preferredLanguage', 'secondPreferredLanguage', 'audioVolume', 'audioPlaybackRate',
     'translatePanelWidth', 'translatePanelMaxHeight', 'translatePanelFontSize', 'styleVarsList',

@@ -1,0 +1,46 @@
+#sync-settings { scroll-margin-top: 56px; }
+.xb-cloud { padding: 22px 24px; border-bottom: 1px solid #8998a344; margin-bottom: 8px; line-height: 1.6; }
+.xb-cloud header, .xb-cloud .xb-actions, .xb-cloud label, .xb-cloud .xb-status,
+.xb-cloud .xb-choices > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.xb-cloud header > div { overflow-wrap: anywhere; max-width: 70%; }
+.xb-cloud header strong { font-size: 1.2em; }
+.xb-cloud .xb-sync-status { display: inline-flex; align-items: center; gap: 7px; position: relative;
+    margin-left: auto; padding: 4px 12px; background: #80909920; border-radius: 16px; font-variant-numeric: tabular-nums; }
+.xb-sync-status::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.xb-sync-status[data-state=synced] { color: #206148; background: #dff1e7; }
+.xb-sync-status[data-state=pending] { color: #805008; background: #fff0ca; }
+.xb-sync-status[data-state=failed] { color: #9b342d; background: #fce6e3; }
+.xb-sync-status[data-state=syncing] { color: #16567d; background: #e1f1fc; }
+.xb-sync-status[data-state=syncing]::before { border: 2px solid currentColor; border-right-color: transparent;
+    background: none; animation: xb-cloud-spin .9s linear infinite; }
+@keyframes xb-cloud-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .xb-sync-status[data-state=syncing]::before { animation: none; } }
+.xb-cloud .xb-sync-status button { color: inherit; background: transparent; padding: 0; font: inherit; }
+.xb-cloud .xb-sync-status button::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.xb-cloud .xb-sync-status button:enabled:hover { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+.xb-sync-status progress { position: absolute; bottom: -4px; left: 8%; width: 84%; height: 3px; border: none;
+    appearance: none; border-radius: 3px; overflow: hidden; }
+.xb-sync-status progress::-webkit-progress-bar { background: #d6e5ee; }
+.xb-sync-status progress::-webkit-progress-value { background: #247ba9; }
+.xb-cloud p { margin: 8px 0; opacity: .82; }
+.xb-cloud fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+.xb-cloud .xb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+.xb-cloud .xb-fields label { display: grid; gap: 4px; min-width: 0; cursor: text; }
+.xb-cloud .xb-fields input { box-sizing: border-box; width: 100%; padding: 9px 10px; min-width: 0; background: transparent;
+    color: inherit; font: inherit; border: 1px solid #8598a68c; border-radius: 7px; }
+.xb-cloud :focus-visible { outline: 2px solid #4c8eb1; outline-offset: 2px; }
+.xb-cloud summary { cursor: pointer; width: fit-content; opacity: .82; }
+.xb-cloud .xb-actions { margin-top: 16px; gap: 8px; }
+.xb-cloud button { color: inherit; font: inherit; font-weight: 500; border: none; padding: 8px 15px; border-radius: 7px;
+    cursor: pointer; background: #7499aa20; }
+.xb-cloud button.primary { background: #1c5775; color: white; min-width: 100px; }
+.xb-cloud button.signout { margin-left: auto; background: transparent; }
+.xb-cloud button:enabled:hover { box-shadow: inset 0 0 0 1px #4c8eb1; }
+.xb-cloud button:disabled { opacity: .6; cursor: default; }
+.xb-cloud .xb-choices { border-top: 1px solid #8998a337; margin-top: 14px; padding-top: 14px; }
+.xb-cloud .xb-choices > div { margin-top: 8px; gap: 12px 26px; }
+.xb-cloud label { cursor: pointer; gap: 6px; }
+.xb-cloud input[type=checkbox] { accent-color: #1c5775; width: 16px; height: 16px; margin: 0; }
+.xb-cloud label span { font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 6px; background: #7499aa22; }
+.xb-cloud .xb-status { margin: 16px 0 8px; justify-content: space-between; }
+.xb-cloud [role=alert] { padding: 7px 10px; background: #d17e4920; border-left: 3px solid #d17e49; opacity: 1; }

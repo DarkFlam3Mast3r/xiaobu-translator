@@ -1,7 +1,7 @@
 import { activityChanged, activityFor, findWord, spellings, wordKey } from './vocabulary';
 import type { OriginInfo } from './lookup-policy';
 import type { TranslateResult, Translation } from '../types';
-import scIndexedDB, { DB_STORE_COLLECTION, DB_STORE_LOOKUP_HISTORY, readRequest, type StoreCollectionValue } from './sc-indexed-db';
+import scIndexedDB, { markPending, DB_STORE_COLLECTION, DB_STORE_LOOKUP_HISTORY, readRequest, type StoreCollectionValue } from './sc-indexed-db';
 
 export type LookupContext = 'page' | 'popup' | 'window';
 
@@ -55,6 +55,7 @@ export const recordLookup = (input: LookupInput): Promise<boolean> => {
         const store = transaction.objectStore(DB_STORE_LOOKUP_HISTORY);
         if (await readRequest(store.getKey(entry.id))) { return false; }
         store.add(entry);
+        markPending(transaction,'history',entry.id);
         return true;
     }).then(saved => { if (saved) { activityChanged(text); } return saved; });
 };
@@ -165,6 +166,7 @@ export const upsertCollectedText = (text: string, translations: Translation[], o
             ...(pageUrl && origin ? { origin: { pageUrl, pageTitle: origin.pageTitle, sentence: origin.sentence, createdAt: origin.createdAt ?? date } } : {})
         };
         store.put(value);
+        markPending(transaction,'word',value.text);
         return { text: value.text, date, added: !previous };
     });
 
@@ -174,6 +176,7 @@ export const undoWord = (text: string, date: number) =>
         const word: StoreCollectionValue | undefined = await readRequest(store.get(text));
         if (!word || word.date !== date || word.note !== undefined || word.tags?.length || word.review) { return false; }
         store.delete(text);
+        markPending(transaction,'word',text,true);
         return true;
     });
 
@@ -191,6 +194,7 @@ export const saveLookupToCollection = (id: string): Promise<boolean> =>
             ]
         };
         store.add(value);
+        markPending(transaction,'word',value.text);
         return true;
     }, { stores: [DB_STORE_COLLECTION] });
 

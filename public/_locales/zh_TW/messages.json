@@ -387,7 +387,7 @@
         "message": "你需要在不同環境中的相同瀏覽器中登錄相同帳號以啟用此功能。同時，你需要確認你的帳號已啟用擴展的同步功能。"
     },
     "optionsSyncSettings": {
-        "message": "同步設置"
+        "message": "帳號與雲端同步"
     },
     "optionsDisplayOfTranslation": {
         "message": "翻譯結果的展示"
@@ -1048,5 +1048,158 @@
     },
     "xbInvalidDomain": {
         "message": "請輸入有效網域，如 example.org，子網域會一起排除。"
+    },
+    "xbCloudTitle": {
+        "message": "跨裝置學習"
+    },
+    "xbCloudOff": {
+        "message": "僅限本機"
+    },
+    "xbCloudSynced": {
+        "message": "已同步"
+    },
+    "xbCloudJustNow": {
+        "message": "剛剛"
+    },
+    "xbCloudSyncing": {
+        "message": "正在同步"
+    },
+    "xbCloudPending": {
+        "message": "等待同步"
+    },
+    "xbCloudCount": {
+        "message": "{count} 筆"
+    },
+    "xbCloudFailed": {
+        "message": "同步失敗"
+    },
+    "xbCloudRetry": {
+        "message": "點擊重試"
+    },
+    "xbCloudPaused": {
+        "message": "已暫停"
+    },
+    "xbCloudExpiredTitle": {
+        "message": "登入已過期"
+    },
+    "xbCloudSignInAgain": {
+        "message": "重新登入"
+    },
+    "xbCloudProgressLabel": {
+        "message": "本機生詞和查詢紀錄處理進度"
+    },
+    "xbCloudLast": {
+        "message": "上次同步成功"
+    },
+    "xbCloudIntro": {
+        "message": "用同一帳號在其他裝置繼續學習。登入後，可先選擇同步內容。"
+    },
+    "xbCloudEmail": {
+        "message": "電子郵件"
+    },
+    "xbCloudPassword": {
+        "message": "小布帳號密碼"
+    },
+    "xbCloudLogin": {
+        "message": "登入"
+    },
+    "xbCloudRegister": {
+        "message": "註冊小布帳號"
+    },
+    "xbCloudExisting": {
+        "message": "已有帳號，去登入"
+    },
+    "xbCloudRegisterHelp": {
+        "message": "個人專案請用 Supabase 團隊成員信箱，設定獨立密碼，至少 8 碼。"
+    },
+    "xbCloudProject": {
+        "message": "Supabase 專案"
+    },
+    "xbCloudTrust": {
+        "message": "只連接你信任的專案。請填 Publishable key，切勿輸入管理員金鑰。"
+    },
+    "xbCloudVerify": {
+        "message": "請查看信箱，點擊確認連結後回到這裡登入。"
+    },
+    "xbCloudWord": {
+        "message": "生詞本"
+    },
+    "xbCloudHistory": {
+        "message": "查詢記錄"
+    },
+    "xbCloudSettings": {
+        "message": "一般設定"
+    },
+    "xbCloudPages": {
+        "message": "網頁標題與網址"
+    },
+    "xbCloudSentences": {
+        "message": "選取詞彙所在原句"
+    },
+    "xbCloudAuto": {
+        "message": "自動同步"
+    },
+    "xbCloudAutoHelp": {
+        "message": "本機變更約 30 秒後自動同步，每 5 分鐘檢查一次雲端。"
+    },
+    "xbCloudContent": {
+        "message": "同步內容"
+    },
+    "xbCloudOptional": {
+        "message": "可選的閱讀資訊"
+    },
+    "xbCloudDetail": {
+        "message": "詞卡包含譯文、標籤、筆記和複習進度。查詢次數由記錄統計。"
+    },
+    "xbCloudPrivacy": {
+        "message": "網址會移除參數和片段。關閉選項會停止後續同步，已上傳的內容會保留。"
+    },
+    "xbCloudConsent": {
+        "message": "所選內容會合併到目前帳號，之後刪除也會同步。首次開啟前建議匯出備份。"
+    },
+    "xbCloudEnable": {
+        "message": "合併並開啟同步"
+    },
+    "xbCloudSave": {
+        "message": "儲存並同步"
+    },
+    "xbCloudNow": {
+        "message": "立即同步"
+    },
+    "xbCloudPause": {
+        "message": "暫停同步"
+    },
+    "xbCloudLogout": {
+        "message": "登出"
+    },
+    "xbCloudBusy": {
+        "message": "處理中…"
+    },
+    "xbCloudCONFIG": {
+        "message": "請檢查專案網址和公開金鑰。"
+    },
+    "xbCloudNETWORK": {
+        "message": "網路連線失敗，本機變更已保留。請連線後重試。"
+    },
+    "xbCloudLOGIN": {
+        "message": "請檢查專案、信箱與密碼，並確認電子郵件已驗證。"
+    },
+    "xbCloudSIGNUP": {
+        "message": "註冊失敗。請檢查密碼和專案郵件設定，或嘗試登入。"
+    },
+    "xbCloudLIMIT": {
+        "message": "請求過於頻繁，請稍後再試。"
+    },
+    "xbCloudACCOUNT": {
+        "message": "本機資料已綁定其他帳號。請用原帳號登入，或換一個 Chrome 使用者。"
+    },
+    "xbCloudEXPIRED": {
+        "message": "登入已過期，請登出後重新登入。"
+    },
+    "xbCloudSCHEMA": {
+        "message": "同步表或權限設定異常，請檢查專案中的 sync.sql。"
+    },
+    "xbCloudLOCAL": {
+        "message": "操作未完成。本機資料仍在，請稍後重試。"
     }
 }

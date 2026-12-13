@@ -5,6 +5,7 @@ import './tabs';
 import './commands';
 import './web-request';
 import './sync';
+import './cloud-sync';
 import './web-navigation';
 
 // A history page opened during an unpacked upgrade can otherwise keep the previous worker active.

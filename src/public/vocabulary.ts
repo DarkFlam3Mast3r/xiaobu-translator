@@ -1,4 +1,4 @@
-import db, { DB_STORE_COLLECTION as WORDS, DB_STORE_LOOKUP_HISTORY as HISTORY, readRequest, type StoreCollectionValue as Word } from './sc-indexed-db';
+import db, { markPending, DB_STORE_COLLECTION as WORDS, DB_STORE_LOOKUP_HISTORY as HISTORY, readRequest, type StoreCollectionValue as Word } from './sc-indexed-db';
 import { cleanAddress } from './lookup-policy';
 
 export const wordKey = (word: string) => /^[A-Z][a-z'-]+$/.test(word.trim()) ? word.trim().toLowerCase() : word.trim();
@@ -25,6 +25,7 @@ export const patchWord = (text: string, change: Edit) => db.withTransaction([WOR
     else if ('remove' in change) { value.tags = value.tags?.filter(t => t !== change.remove); }
     else { value.review = change.review; }
     store.put(value);
+    markPending(tx,'word',value.text);
     return value;
 }, {metadataOnly:true});
 
@@ -32,21 +33,37 @@ export const removeTag = (texts: string[], tag: string) => db.withTransaction([W
     const store = tx.objectStore(WORDS);
     return Promise.all(texts.map(async text => {
         const value: Word | undefined = await readRequest(store.get(text));
-        if (value?.tags?.includes(tag)) { store.put({ ...value, tags: value.tags.filter(t => t !== tag) }); }
+        if (value?.tags?.includes(tag)) { markPending(tx,'word',text); store.put({ ...value, tags: value.tags.filter(t => t !== tag) }); }
     }));
 }, {metadataOnly:true});
+
+// Older imports could create a second row differing only in initial case.
+// Preserve independent notes before assigning a shared cloud identifier.
+export function combineDuplicateWords(first:Word,second:Word):Word {
+    const notes = [first.note,second.note].filter((value):value is string=>!!value);
+    const note = [...new Set(notes.flatMap(n=>n.split('\n\n——\n\n')))].join('\n\n——\n\n');
+    const translations = new Map([...second.translations,...first.translations].map(item=>[item.source,item]));
+    return {
+        ...first, note:note||undefined, translations:[...translations.values()],
+        tags:[...new Set([...(first.tags??[]),...(second.tags??[])])],
+        origin:first.origin??second.origin,
+        review:(second.review?.at??0)>(first.review?.at??0)?second.review:first.review
+    };
+}
 
 export const mergeVocabulary = (words: Word[]) => db.withTransaction([WORDS], 'readwrite', async tx => {
     const store = tx.objectStore(WORDS);
     for (const item of words) {
-        const old: Word | undefined = await readRequest(store.get(item.text));
+        const old = await findWord(store,item.text);
         const next = { ...item };
         if (next.origin) {
             const pageUrl = cleanAddress(next.origin.pageUrl);
             if (pageUrl && typeof next.origin.createdAt === 'number') { next.origin = { ...next.origin, pageUrl }; }
             else { delete next.origin; }
         }
+        markPending(tx,'word',old?.text??next.text);
         if (!old) { store.add(next); continue; }
+        if (old.text!==next.text) {store.put(combineDuplicateWords(old,next));continue;}
         const translations = [...old.translations, ...next.translations.filter(t => !old.translations.some(prev => prev.source === t.source))];
         store.put({ ...next, ...old, translations, tags: [...new Set([...(old.tags ?? []), ...(next.tags ?? [])])] });
     }

@@ -387,7 +387,7 @@
         "message": "この機能を有効にするには、異なる環境で同じブラウザで同じアカウントにログインする必要があります。また、アカウントで拡張機能の同期が有効になっていることを確認する必要があります。"
     },
     "optionsSyncSettings": {
-        "message": "設定の同期"
+        "message": "アカウントと同期"
     },
     "optionsDisplayOfTranslation": {
         "message": "翻訳結果の表示"
@@ -1048,5 +1048,158 @@
     },
     "xbInvalidDomain": {
         "message": "example.org などのドメインを入力してください。サブドメインも除外されます。"
+    },
+    "xbCloudTitle": {
+        "message": "デバイス間の同期"
+    },
+    "xbCloudOff": {
+        "message": "端末のみ"
+    },
+    "xbCloudSynced": {
+        "message": "同期済み"
+    },
+    "xbCloudJustNow": {
+        "message": "たった今"
+    },
+    "xbCloudSyncing": {
+        "message": "同期中"
+    },
+    "xbCloudPending": {
+        "message": "同期待ち"
+    },
+    "xbCloudCount": {
+        "message": "{count} 件"
+    },
+    "xbCloudFailed": {
+        "message": "同期失敗"
+    },
+    "xbCloudRetry": {
+        "message": "再試行"
+    },
+    "xbCloudPaused": {
+        "message": "一時停止中"
+    },
+    "xbCloudExpiredTitle": {
+        "message": "ログイン期限切れ"
+    },
+    "xbCloudSignInAgain": {
+        "message": "再ログイン"
+    },
+    "xbCloudProgressLabel": {
+        "message": "端末の単語と検索履歴の処理状況"
+    },
+    "xbCloudLast": {
+        "message": "前回の同期成功"
+    },
+    "xbCloudIntro": {
+        "message": "各端末で同じアカウントにログインし、同期する項目を選んでください。"
+    },
+    "xbCloudEmail": {
+        "message": "メールアドレス"
+    },
+    "xbCloudPassword": {
+        "message": "小布のパスワード"
+    },
+    "xbCloudLogin": {
+        "message": "ログイン"
+    },
+    "xbCloudRegister": {
+        "message": "新規登録"
+    },
+    "xbCloudExisting": {
+        "message": "ログインに戻る"
+    },
+    "xbCloudRegisterHelp": {
+        "message": "個人用プロジェクトでは Supabase チームのメールアドレスと専用のパスワード（8 文字以上）を使ってください。"
+    },
+    "xbCloudProject": {
+        "message": "Supabase プロジェクト"
+    },
+    "xbCloudTrust": {
+        "message": "信頼するプロジェクトの公開キーのみ入力してください。秘密鍵は入力しないでください。"
+    },
+    "xbCloudVerify": {
+        "message": "確認メールのリンクを開き、ここに戻ってログインしてください。"
+    },
+    "xbCloudWord": {
+        "message": "単語帳"
+    },
+    "xbCloudHistory": {
+        "message": "検索履歴"
+    },
+    "xbCloudSettings": {
+        "message": "基本設定"
+    },
+    "xbCloudPages": {
+        "message": "ページのタイトルと URL"
+    },
+    "xbCloudSentences": {
+        "message": "選択した単語を含む文"
+    },
+    "xbCloudAuto": {
+        "message": "自動同期する"
+    },
+    "xbCloudAutoHelp": {
+        "message": "端末の変更は約 30 秒後に同期し、クラウドの変更は 5 分ごとに確認します。"
+    },
+    "xbCloudContent": {
+        "message": "同期する内容"
+    },
+    "xbCloudOptional": {
+        "message": "任意の読書情報"
+    },
+    "xbCloudDetail": {
+        "message": "単語には訳、タグ、メモ、復習状況を含みます。検索回数は履歴から集計します。"
+    },
+    "xbCloudPrivacy": {
+        "message": "URL のクエリとフラグメントは除外します。オフにしても同期済みの内容は残ります。"
+    },
+    "xbCloudConsent": {
+        "message": "選択した内容が統合され、以後は削除も同期されます。事前にバックアップをお勧めします。"
+    },
+    "xbCloudEnable": {
+        "message": "統合して同期を開始"
+    },
+    "xbCloudSave": {
+        "message": "保存して同期"
+    },
+    "xbCloudNow": {
+        "message": "今すぐ同期"
+    },
+    "xbCloudPause": {
+        "message": "同期を一時停止"
+    },
+    "xbCloudLogout": {
+        "message": "ログアウト"
+    },
+    "xbCloudBusy": {
+        "message": "処理中…"
+    },
+    "xbCloudCONFIG": {
+        "message": "プロジェクト URL と公開キーを確認してください。"
+    },
+    "xbCloudNETWORK": {
+        "message": "接続できません。変更は端末に保存済みです。接続後にお試しください。"
+    },
+    "xbCloudLOGIN": {
+        "message": "プロジェクト、メールアドレス、パスワードとメール認証を確認してください。"
+    },
+    "xbCloudSIGNUP": {
+        "message": "パスワードとメール設定を確認するか、ログインしてください。"
+    },
+    "xbCloudLIMIT": {
+        "message": "しばらくして再試行してください。"
+    },
+    "xbCloudACCOUNT": {
+        "message": "別のアカウントに紐付いています。元のアカウントまたは別の Chrome プロフィールを使ってください。"
+    },
+    "xbCloudEXPIRED": {
+        "message": "ログアウトしてから再度ログインしてください。"
+    },
+    "xbCloudSCHEMA": {
+        "message": "プロジェクトの sync.sql と権限を確認してください。"
+    },
+    "xbCloudLOCAL": {
+        "message": "完了できませんでした。端末上のデータは残っています。再試行してください。"
     }
 }

@@ -1,4 +1,14 @@
 const path = require('path');
+const fs = require('fs');
+const { DefinePlugin } = require('webpack');
+const serviceFile = path.join(__dirname, 'cloud.local.json');
+const personal = fs.existsSync(serviceFile) ? JSON.parse(fs.readFileSync(serviceFile,'utf8')) : {};
+if (personal.key && !/^sb_publishable_[A-Za-z0-9_-]{16,200}$/.test(personal.key)) {
+    throw Error('Only a Supabase publishable key may be bundled');
+}
+if (personal.url && !/^https:\/\/[a-z0-9]{12,36}\.supabase\.co$/.test(personal.url)) {
+    throw Error('Expected a Supabase project URL');
+}
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const paths = require('./paths');
@@ -75,6 +85,7 @@ module.exports = (env) => {
             ],
         },
         plugins: [
+            new DefinePlugin({__XB_SERVICE__:JSON.stringify({url:personal.url||'',key:personal.key||''})}),
             new CopyPlugin({
                 patterns: [
                     {

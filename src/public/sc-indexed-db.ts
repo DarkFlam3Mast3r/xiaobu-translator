@@ -3,7 +3,20 @@ import type { LookupEntry } from './lookup-history';
 import type { WebpageTranslateResult } from './web-page-translate';
 
 const DB_NAME = 'ScTranslator';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
+export const CLOUD = 'xb-cloud';
+export const OUTBOX = 'xb-outbox';
+export type Pending = {kind:'word'|'history';key:string;deleted:boolean;stamp:string};
+
+// The edit and its pending marker commit together, even if Chrome suspends the worker.
+export function markPending(tx:IDBTransaction,kind:Pending['kind'],key:string,deleted=false) {
+    if (!tx.objectStoreNames.contains(OUTBOX)) {return;}
+    const owner=tx.objectStore(CLOUD).get('owner');
+    owner.onsuccess=()=>{
+        if (!owner.result) {return;}
+        tx.objectStore(OUTBOX).put({kind,key,deleted,stamp:crypto.randomUUID()});
+    };
+}
 
 export const DB_STORE_COLLECTION = 'collection';
 
@@ -40,7 +53,7 @@ export type StorePageTranslationRuleValue = {
 
 export const DB_STORE_LOOKUP_HISTORY = 'lookup-history';
 
-type StoreName = typeof DB_STORE_COLLECTION | typeof DB_STORE_PAGE_TRANSLATION_CACHE | typeof DB_STORE_PAGE_TRANSLATION_RULE | typeof DB_STORE_LOOKUP_HISTORY;
+type StoreName = typeof CLOUD | typeof OUTBOX | typeof DB_STORE_COLLECTION | typeof DB_STORE_PAGE_TRANSLATION_CACHE | typeof DB_STORE_PAGE_TRANSLATION_RULE | typeof DB_STORE_LOOKUP_HISTORY;
 type StoreValue<T> = 
     T extends typeof DB_STORE_COLLECTION ? StoreCollectionValue :
     T extends typeof DB_STORE_PAGE_TRANSLATION_CACHE ? StorePageTranslationCacheValue :
@@ -82,6 +95,9 @@ const scIndexedDB = (() => {
                 reject(request.error);
             };
             request.onupgradeneeded = () => {
+                const db = request.result;
+                if (!db.objectStoreNames.contains(CLOUD)) {db.createObjectStore(CLOUD);}
+                if (!db.objectStoreNames.contains(OUTBOX)) {db.createObjectStore(OUTBOX,{keyPath:['kind','key']});}
                 if (!request.result.objectStoreNames.contains(DB_STORE_COLLECTION)) {
                     request.result.createObjectStore(DB_STORE_COLLECTION, { keyPath: 'text' });
                 }
@@ -114,7 +130,9 @@ const scIndexedDB = (() => {
         notify: { stores?: StoreName[]; metadataOnly?: boolean } = {}
     ): Promise<T> => {
         const instance = await getInstance();
-        const transaction = instance.transaction(storeNames, mode);
+        const tracked = mode === 'readwrite' && !storeNames.includes(CLOUD) &&
+            (storeNames.includes(DB_STORE_COLLECTION) || storeNames.includes(DB_STORE_LOOKUP_HISTORY));
+        const transaction = instance.transaction(tracked ? [...storeNames,CLOUD,OUTBOX] : storeNames, mode);
 
         const done = new Promise<void>((resolve, reject) => {
             transaction.oncomplete = () => resolve();
@@ -162,10 +180,26 @@ const scIndexedDB = (() => {
         delete: <T extends StoreName>(storeName: T, query: IDBValidKey | IDBKeyRange | (IDBValidKey | IDBKeyRange)[]): Promise<void> =>
             withStore(storeName, 'readwrite', store => {
                 const keys = Array.isArray(query) ? query : [query];
-                keys.forEach(key => store.delete(key));
+                keys.forEach(key => {
+                    if (storeName===DB_STORE_COLLECTION || storeName===DB_STORE_LOOKUP_HISTORY) {
+                        markPending(store.transaction,storeName===DB_STORE_COLLECTION?'word':'history',String(key),true);
+                    }
+                    store.delete(key);
+                });
             }),
         clear: <T extends StoreName>(storeName: T): Promise<void> =>
-            withStore(storeName, 'readwrite', store => { store.clear(); })
+            withStore(storeName, 'readwrite', async store => {
+                if (storeName===DB_STORE_COLLECTION || storeName===DB_STORE_LOOKUP_HISTORY) {
+                    const tx=store.transaction;
+                    if (await readRequest(tx.objectStore(CLOUD).get('owner'))) {
+                        const kind=storeName===DB_STORE_COLLECTION?'word':'history';
+                        for (const key of await readRequest(store.getAllKeys())) {
+                            tx.objectStore(OUTBOX).put({kind,key,deleted:true,stamp:crypto.randomUUID()});
+                        }
+                    }
+                }
+                store.clear();
+            })
     }
 })();
 

@@ -1,6 +1,6 @@
 {
   "name": "xiaobu-translator",
-  "version": "6.1.2",
+  "version": "6.2.1",
   "private": true,
   "description": "Xiaobu Translate with local lookup history and a vocabulary list.",
   "scripts": {
@@ -24,6 +24,7 @@
     "@babel/preset-env": "^8.0.2",
     "@babel/preset-react": "^8.0.1",
     "@babel/preset-typescript": "^8.0.1",
+    "@electric-sql/pglite": "0.6.3",
     "@types/chrome": "^0.2.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

@@ -405,6 +405,9 @@ async function main() {
     const base = 'http://127.0.0.1:' + server.address().port;
     let browser = startChrome();
     try {
+        if (process.env.XIAOBU_CLOUD_TEST) {
+            return await require('./chrome-cloud.cjs')({ browser, profile, testBuild, waitFor });
+        }
         if (previousBuild) { cpSync(previousBuild, extensionPath, { recursive: true }); }
         console.log('Browser', (await browser.send('Browser.getVersion')).product);
         const { id } = await browser.send('Extensions.loadUnpacked', { path: extensionPath });
@@ -576,7 +579,7 @@ async function main() {
                 const opts=await chrome.storage.local.get(['lookupHistoryEnabled','multipleTranslateSourceList']);
                 return [request.result.tags,request.result.note,opts.lookupHistoryEnabled,opts.multipleTranslateSourceList,db.version];
             });
-            assert.deepEqual(check,[['旧标签'],'旧笔记',false,['fixture-a','fixture-b'],4]);
+            assert.deepEqual(check,[['旧标签'],'旧笔记',false,['fixture-a','fixture-b'],5]);
             console.log('Upgrade to',targetVersion,'verified with same ID, new worker, original history, vocabulary, notes, tags, pause setting and providers.');
         }
         await studyChecks(browser,extension,reopened,base);

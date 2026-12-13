@@ -1,4 +1,5 @@
 import React from 'react';
+import CloudSync from './CloudSync';
 import Button from '../../../../components/Button';
 import { getMessage } from '../../../../public/i18n';
 import { sendSyncSettingsToOtherBrowsers } from '../../../../public/send';
@@ -11,6 +12,7 @@ const SyncSettings: React.FC<SyncSettingsProps> = () => {
     const [status, setStatus] = React.useState('');
     return (
         <div className='opt-section'>
+            <CloudSync />
             <div className='opt-section-row'>
                 <Button
                     variant='outlined'

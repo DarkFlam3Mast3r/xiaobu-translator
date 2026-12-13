@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <title>邮箱确认 · 小布翻译</title>
+    <script src="/status.js"></script>
+    <link rel="icon" href="/xiaobu.png">
+    <link rel="stylesheet" href="/mail.css">
+</head>
+<body>
+<main>
+    <article aria-labelledby="title">
+        <header>
+            <div class="brand">小布翻译<span>XIAOBU TRANSLATE</span></div>
+            <div class="stamp" aria-hidden="true">
+                <svg width="96" height="36" viewBox="0 0 96 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M2 9 C32 -4 49 26 94 8 M2 17 C32 4 49 34 94 16 M2 25 C32 12 49 42 94 24"/>
+                </svg>
+                <img src="/xiaobu.png" width="62" height="62" alt="">
+            </div>
+        </header>
+        <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path class="mail" d="M7 13h34v23H7z M7 13l17 13 17-13 M7 36l11-12 M41 36L30 24"/>
+                <path class="tick" d="M10 24l9 9 19-20"/>
+                <path class="warning" d="M24 12v15 M24 35h.1"/>
+            </svg>
+        </div>
+        <h1 id="title">确认小布账号邮箱</h1>
+        <p id="detail">请打开注册邮件中的确认链接。已经确认过邮箱，可以直接回到小布翻译登录。</p>
+        <form id="reset" hidden method="post" autocomplete="off">
+            <label for="password">新密码</label>
+            <input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="至少 8 位">
+            <label for="repeat">确认新密码</label>
+            <input id="repeat" type="password" autocomplete="new-password" minlength="8" required placeholder="再输入一次">
+            <p id="issue" role="alert"></p>
+            <button id="save" type="submit">保存新密码</button>
+        </form>
+        <button id="retry" type="button" hidden>重新验证</button>
+        <p class="route"><span>右键小布翻译图标</span><i aria-hidden="true">›</i><span>选项</span><i aria-hidden="true">›</i><span>账号与云同步</span></p>
+        <footer>登录后，你可以选择要同步的内容。</footer>
+    </article>
+    <aside id="notice">此页面无需输入密码或验证码，可以安全关闭。</aside>
+</main>
+</body>
+</html>

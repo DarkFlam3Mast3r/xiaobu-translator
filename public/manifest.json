@@ -1,8 +1,8 @@
 {
   "name": "__MSG_extName__",
   "default_locale": "en",
-  "version": "6.1.2",
-  "version_name": "6.1.2 Xiaobu",
+  "version": "6.2.1",
+  "version_name": "6.2.1 Xiaobu",
   "description": "__MSG_extDescription__",
   "icons": {
     "16": "image/icon-16.png",
@@ -13,7 +13,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "122",
   "background": {
-    "service_worker": "background-6.1.2.js"
+    "service_worker": "background-6.2.1.js"
   },
   "action": {
     "default_popup": "popup.html",
@@ -68,6 +68,7 @@
     "webNavigation"
   ],
   "permissions": [
+    "alarms",
     "storage",
     "contextMenus",
     "webRequest"
