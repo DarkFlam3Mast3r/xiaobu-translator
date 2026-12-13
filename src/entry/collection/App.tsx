@@ -5,7 +5,6 @@ import DeskHeader from '../../components/DeskHeader';
 import { mergeVocabulary, reviewOrder, wordKey } from '../../public/vocabulary';
 import { useActivity } from './useActivity';
 import { Context, Review } from './Review';
-import ListenButton from '../../components/ListenButton';
 import { Phonetic } from '../../components/Phonetic';
 import { getMessage } from '../../public/i18n';
 import SearchField from './components/SearchField';
@@ -415,9 +414,8 @@ const Collection: React.FC = () => {
                             </div>
                             <div className="xb-word-title">
                                 <h1 className="translations-container__title" dir="auto">{currentValue.text}</h1>
-                                <Phonetic text={currentValue.text} from={original?.from} provided={original?.phonetic} />
-                                {original && <ListenButton key={currentValue.text} source={currentValue.translations[0].source}
-                                    text={currentValue.text} from={original.from} />}
+                                {original && <Phonetic key={currentValue.text} text={currentValue.text} from={original.from}
+                                    source={currentValue.translations[0].source} provided={original.phonetic} />}
                             </div>
                             <Context word={currentValue}/>
                             <TranslationsContainer key={currentValue.text} collectionValue={currentValue} updateCurrentValue={updateCurrentValue} />

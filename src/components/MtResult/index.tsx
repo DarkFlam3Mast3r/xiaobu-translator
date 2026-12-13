@@ -12,6 +12,7 @@ import BrowserAIResult from '../BrowserAIResult';
 
 type MtResultProps = {
     source: string;
+    hidePhonetic?: boolean;
     translateRequest: TranslateRequest;
     remove: () => void;
     retry: () => void;
@@ -19,7 +20,7 @@ type MtResultProps = {
     insertResult?: (result: string) => void;
 };
 
-const MtResult: React.FC<MtResultProps> = ({ source, translateRequest, remove, retry, setText, insertResult }) => {
+const MtResult: React.FC<MtResultProps> = ({ source, translateRequest, remove, retry, setText, insertResult, hidePhonetic }) => {
     const [fold, setFold] = useState(false);
 
     return (
@@ -68,6 +69,7 @@ const MtResult: React.FC<MtResultProps> = ({ source, translateRequest, remove, r
                 retry={retry}
                 insertResult={insertResult}
             /> : <TranslateResult
+                hidePhonetic={hidePhonetic}
                 translateRequest={translateRequest}
                 source={source}
                 style={fold ? {display: 'none'} : {}}

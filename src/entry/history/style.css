@@ -64,17 +64,7 @@ a { color: var(--blue); }
     color: var(--muted);
     font: .9rem/1.35 "Segoe UI", "Noto Sans", "Microsoft YaHei UI", sans-serif;
 }
-.lookup-speech {
-    padding: 2px 7px;
-    border: 1px solid #b7cbd4;
-    border-radius: 6px;
-    background: #f1f7f8;
-    color: var(--blue);
-    font-size: .76rem;
-    white-space: nowrap;
-}
-.lookup-speech:hover { background: var(--wash); }
-.lookup-speech[aria-pressed='true'] { color: white; background: var(--blue); border-color: var(--blue); }
+.lookup-speech:hover { outline: 1px solid #b7cbd4; border-radius: 4px; }
 .lookup-record-translation { color: #344752; font-size: .94rem; }
 .lookup-record-origin { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; }
 .lookup-record-origin a { text-decoration: none; }

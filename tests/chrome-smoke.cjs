@@ -14,7 +14,7 @@ const tempRoot = realpathSync(tmpdir());
 const profile = mkdtempSync(join(tempRoot, 'xiaobu-chrome-'));
 const extensionPath = previousBuild ? join(profile, 'unpacked-xiaobu') : testBuild;
 const queries = new Map();
-const words = { resilient: '有韧性的', adapt: '适应', setback: '挫折' };
+const words = { resilient: '有韧性的', adapt: '适应', setback: '挫折', articulate: '表达清楚' };
 
 const server = createServer(async (request, response) => {
     const url = new URL(request.url, 'http://127.0.0.1');
@@ -28,8 +28,8 @@ const server = createServer(async (request, response) => {
         return;
     }
     if (url.pathname === '/practice') {
-        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        response.end('<!doctype html><title>Learning to begin again</title><style>body{background:#fffefb;color:#273c45;margin:72px 110px;max-width:780px;font:22px/1.7 Georgia}small{font:14px sans-serif;letter-spacing:2px;color:#4b706b}h1{font-size:45px;margin:12px 0 18px}article{border-top:1px solid #cdcabc}</style><small>READING NOTES　 /　 01</small><h1>Learning to begin again</h1><article><p>It takes time to adapt after a setback and stay resilient.</p><p>Every new attempt starts with a small decision. Pick one thing to try, notice what changed, and give yourself a chance to learn.</p></article>');
+        response.writeHead(200, { 'Content-Security-Policy': "media-src 'none'", 'Content-Type': 'text/html; charset=utf-8' });
+        response.end('<!doctype html><title>Learning to begin again</title><style>body{background:#fffefb;color:#273c45;margin:72px 110px;max-width:780px;font:22px/1.7 Georgia}small{font:14px sans-serif;letter-spacing:2px;color:#4b706b}h1{font-size:45px;margin:12px 0 18px}article{border-top:1px solid #cdcabc}</style><small>READING NOTES　 /　 01</small><h1>Learning to begin again</h1><article><p>It takes time to adapt after a setback and stay resilient. We articulate our ideas clearly.</p><p>Every new attempt starts with a small decision. Pick one thing to try, notice what changed, and give yourself a chance to learn.</p></article>');
         return;
     }
     const title = url.pathname === '/reading' ? '如何在变化中保持韧性' : '从挫折中学习';
@@ -39,7 +39,7 @@ const server = createServer(async (request, response) => {
 
 function startChrome() {
     const process = spawn(chromePath, [
-        '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+        '--headless=new', '--mute-audio', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
         '--disable-background-networking', '--lang=zh-CN', '--accept-lang=zh-CN', '--remote-debugging-pipe',
         '--enable-unsafe-extension-debugging', '--user-data-dir=' + profile, 'about:blank'
     ], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'], windowsHide: true });
@@ -222,24 +222,26 @@ async function studyChecks(browser, extension, history, base) {
         },word);
         await waitFor('visible translate button',()=>article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.translate-button').offsetWidth>0));
         await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.translate-button button').click());
-        await waitFor('word header and translations',()=>article.evaluate(text=>{
+        await waitFor('expanded translations and toolbar star',()=>article.evaluate(text=>{
             const root=document.querySelector('#xiaobu-translator-shadow').shadowRoot;
-            return root.querySelector('.xb-head strong')?.textContent===text &&
-                root.querySelectorAll('.translate-result__result').length===2 && !!root.querySelector('.xb-head button:enabled');
+            const rows=[...root.querySelectorAll('.translate-result__result')];
+            return rows.length===2 && rows.every(row=>row.getClientRects().length>0) &&
+                root.querySelector('.mt-result__head button[aria-label]')?.getAttribute('aria-label').endsWith(' '+text) &&
+                !!root.querySelector('.panel__header-icons .panel-icon-btn:first-child:enabled') && !root.querySelector('.xb-others');
         },word));
         await delay(120);
     };
     await choose('resilient');
     assert.deepEqual(await count(),[7,1]);
     await choose('setback');
-    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.xb-head button').click());
+    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.panel__header-icons .panel-icon-btn:first-child').click());
     await waitFor('first saved word',async()=>(await count())[1]===2);
     await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.xb-undo').click());
     await waitFor('safe undo',async()=>(await count())[1]===1);
-    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.xb-head button').click());
+    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.panel__header-icons .panel-icon-btn:first-child').click());
     await waitFor('saved again',async()=>(await count())[1]===2);
     await choose('adapt');
-    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.xb-head button').click());
+    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.panel__header-icons .panel-icon-btn:first-child').click());
     await waitFor('third saved word',async()=>(await count())[1]===3);
     await waitFor('quick tag ready',()=>article.evaluate(()=>!!document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.xb-tag')));
     await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.xb-tag').click());
@@ -298,9 +300,10 @@ async function studyChecks(browser, extension, history, base) {
         const btn=document.querySelector('.xb-word-title button');
         const idle=btn.getAttribute('aria-label');
         btn.click();
-        await new Promise(r=>setTimeout(r,80));
+        await new Promise(r=>setTimeout(r,1200));
         speech.getVoices=voices;
-        return btn.getAttribute('aria-label')===idle && !!document.querySelector('.xb-word-title [role="alert"]');
+        return !btn.disabled && btn.getAttribute('aria-pressed')==='false' && btn.title!==idle && btn.hasAttribute('data-error')
+            && !document.querySelector('.xb-word-title [role="alert"]');
     });
     assert.equal(speechFailure,true,'Absent local voice should show an error and allow retry');
     await setOptions({localSpeechOnly:false});
@@ -321,7 +324,78 @@ async function studyChecks(browser, extension, history, base) {
     assert.equal(await history.evaluate(async()=>!!(await chrome.runtime.sendMessage({type:'SCTS_TRANSLATE',
         payload:{text:'blocked',from:'en',to:'zh-CN',source:'fixture-a'}})).code),true);
     assert.equal(queries.get('blocked'),undefined);
-    await setOptions({localTranslationOnly:false});
+    await setOptions({localTranslationOnly:false,localSpeechOnly:true});
+    await article.command('Page.bringToFront');
+    await choose('articulate');
+    const ipaButtons = '.lookup-phonetic button';
+    await waitFor('one speaker per IPA',()=>article.evaluate(sel=>
+        document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelectorAll(sel).length===2,ipaButtons));
+    const sounds=await article.evaluate(sel=>[...document.querySelector('#xiaobu-translator-shadow').shadowRoot
+        .querySelectorAll(sel)].map(b=>b.getAttribute('aria-label')),ipaButtons);
+    assert.ok(sounds[0].includes('ɫeɪt') && sounds[1].includes('ɫət'));
+    await shoot(article,'pronunciations');
+    const clickSpeaker = async index => {
+        const point = await article.evaluate((sel,i)=>{
+            const button = document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelectorAll(sel)[i];
+            button.scrollIntoView({block:'nearest'});
+            const r = button.getBoundingClientRect();
+            return {x:r.x+r.width/2,y:r.y+r.height/2};
+        },ipaButtons,index);
+        for (const type of ['mousePressed','mouseReleased']) {
+            await article.command('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1});
+        }
+    };
+    const playing = () => article.evaluate(sel => [...document.querySelector('#xiaobu-translator-shadow').shadowRoot
+        .querySelectorAll(sel)].map(b=>b.hasAttribute('data-error')?'error':b.getAttribute('aria-pressed')),ipaButtons);
+    for (const index of [0,1]) {
+        await clickSpeaker(index);
+        await waitFor('speaker active',async()=>(await playing())[index]==='true');
+        await waitFor('finished with restrictive media policy',async()=>(await playing())[index]!=='true');
+        assert.deepEqual(await playing(),['false','false']);
+    }
+    await clickSpeaker(0);
+    await clickSpeaker(1);
+    assert.deepEqual(await playing(),['false','true']);
+    await clickSpeaker(1);
+    assert.deepEqual(await playing(),['false','false']);
+    const storeWord = await count();
+    await article.evaluate(()=>document.querySelector('#xiaobu-translator-shadow').shadowRoot.querySelector('.panel__header-icons .panel-icon-btn:first-child').click());
+    await waitFor('saved word with multiple readings', async()=>(await count())[1] === storeWord[1]+1);
+    const verifyReadings = async (page, selector) => {
+        await waitFor('both pronunciation buttons in '+selector,()=>page.evaluate(sel=>document.querySelectorAll(sel).length===2,selector));
+        assert.deepEqual(await page.evaluate(sel=>[...document.querySelectorAll(sel)].map(b=>b.getAttribute('aria-label')),selector),sounds);
+        await page.evaluate(sel=>document.querySelectorAll(sel)[1].click(),selector);
+        await waitFor('second pronunciation plays',()=>page.evaluate(sel=>
+            document.querySelectorAll(sel)[1].getAttribute('aria-pressed')==='true',selector));
+        await waitFor('pronunciation finishes',()=>page.evaluate(sel=>{
+            const b=document.querySelectorAll(sel)[1];
+            return b.getAttribute('aria-pressed')==='false' && !b.hasAttribute('data-error');
+        },selector));
+    };
+    await history.command('Page.bringToFront');
+    await history.command('Page.reload');
+    await verifyReadings(history,'.lookup-record .lookup-phonetic button[aria-label*="articulate"]');
+    await shoot(history,'history-multi');
+    await c.command('Page.bringToFront');
+    await c.command('Page.reload');
+    await waitFor('saved articulate card',()=>c.evaluate(()=>[...document.querySelectorAll('.card-wrapper')].some(b=>b.textContent.includes('articulate'))));
+    await c.evaluate(()=>[...document.querySelectorAll('.card-wrapper')].find(b=>b.textContent.includes('articulate')).click());
+    await verifyReadings(c,'.xb-word-title .lookup-phonetic button');
+    await shoot(c,'vocabulary-multi');
+    await c.evaluate(()=>document.querySelector('.xb-review').click());
+    await waitFor('review with new term',()=>c.evaluate(()=>!!document.querySelector('.xb-study h1')));
+    for(let i=0;i<4;i++){
+        const title=await c.evaluate(()=>document.querySelector('.xb-study h1')?.textContent);
+        if(title==='articulate'){break;}
+        await c.evaluate(()=>document.querySelector('.xb-study .reveal').click());
+        await waitFor('answer for previous word',()=>c.evaluate(()=>!!document.querySelector('.xb-study h2')));
+        await c.evaluate(()=>document.querySelector('.xb-study button.primary').click());
+        await waitFor('next term',()=>c.evaluate(term=>document.querySelector('.xb-study h1')?.textContent!==term,title));
+    }
+    await verifyReadings(c,'.xb-study .lookup-phonetic button');
+    await shoot(c,'review-multi');
+    await setOptions({localSpeechOnly:false});
+    console.log('Checked separate IPA playback in the panel, history, saved words and review.');
     console.log('Chrome study checks passed: safe sync, privacy, context, exclusion, undo, quick tags, article filters, voice errors, local-only and scheduled review.');
 }
 
@@ -399,6 +473,10 @@ async function main() {
             const synthesis = window.speechSynthesis;
             const read = [];
             const original = synthesis.speak;
+            const originalVoices = synthesis.getVoices;
+            const Utterance = window.SpeechSynthesisUtterance;
+            window.SpeechSynthesisUtterance = class { constructor(text) {this.text=text;} };
+            synthesis.getVoices = () => [{localService:true,lang:'en-US'}];
             synthesis.speak = utterance => read.push([utterance.text, utterance.lang]);
             const row = [...document.querySelectorAll('.lookup-record')]
                 .find(item => item.querySelector('strong').textContent === 'adapt');
@@ -406,6 +484,8 @@ async function main() {
             control.click();
             control.click();
             synthesis.speak = original;
+            synthesis.getVoices = originalVoices;
+            window.SpeechSynthesisUtterance = Utterance;
             return read;
         });
         assert.deepEqual(spoken, [['adapt', 'en-US']]);

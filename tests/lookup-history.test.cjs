@@ -229,3 +229,57 @@ test('Google 整页翻译复用后台通道，保持换行和各节点位置，�
     assert.deepEqual(await translate({paragraphs:[],keys:[],targetLanguage:'zh-CN'},'google.com'),[]);
     assert.equal(sent.length,3);
 });
+
+test('音标逐个配对、按顺序去重，保留不同重音和词尾', () => {
+    const { splitPronunciations, toPhonemes } = loadSource('pronunciations');
+    const ipa = '/ɑɹˈtɪkjəˌɫeɪt/, /ɑɹˈtɪkjəɫət/';
+    assert.deepEqual(splitPronunciations(ipa + '， /ɑɹˈtɪkjəˌɫeɪt/'), ['/ɑɹˈtɪkjəˌɫeɪt/', '/ɑɹˈtɪkjəɫət/']);
+    assert.deepEqual(splitPronunciations(' /ˈɹɛd/ , [ˈɹɛd] '), ['/ˈɹɛd/']);
+    assert.deepEqual(splitPronunciations(' /ˈɹɛd/ /ˈɹid/ '), ['/ˈɹɛd/', '/ˈɹid/']);
+    assert.deepEqual(splitPronunciations('[ˈɹɛd] [ˈɹid]'), ['[ˈɹɛd]', '[ˈɹid]']);
+    assert.deepEqual(splitPronunciations(''), []);
+    assert.deepEqual(splitPronunciations('ˈhɛloʊ wɝɫd'), ['ˈhɛloʊ wɝɫd']);
+    assert.equal(toPhonemes('/ɑɹˈtɪkjəˌɫeɪt/'), "A:r'tIkj@,leIt");
+    assert.equal(toPhonemes('/ɑɹˈtɪkjəɫət/'), "A:r'tIkj@l@t");
+    assert.equal(toPhonemes('[[bad]]'), undefined);
+    assert.equal(toPhonemes('/ˈhɛ] [loʊ/'), undefined);
+    assert.equal(toPhonemes('a'.repeat(2000)), undefined);
+});
+
+test('本地英语词典中所有多音词都能映射到不同的发音指令', () => {
+    const { splitPronunciations, toPhonemes } = loadSource('pronunciations');
+    const folder = path.join(__dirname, '../public/pronunciation');
+    let words = 0;
+    for (const file of fs.readdirSync(folder).filter(f => f.endsWith('.tsv.gz'))) {
+        const data = require('node:zlib').gunzipSync(fs.readFileSync(path.join(folder,file))).toString();
+        for (const line of data.split('\n')) {
+            if (!line.includes(',')) { continue; }
+            const [word, ipa] = line.split('\t');
+            const variants = splitPronunciations(ipa);
+            if (variants.length < 2) { continue; }
+            const commands = variants.map(toPhonemes);
+            assert.ok(commands.every(Boolean), word + ' ' + ipa);
+            assert.equal(new Set(commands).size, variants.length, word + ' ' + ipa);
+            words++;
+        }
+    }
+    assert.ok(words > 8000);
+});
+
+test('离线朗读生成有声 WAV，articulate 和 read 的两种词尾或元音互不串音', async () => {
+    const { pronounce } = loadSource('synthesize-ipa');
+    for (const variants of [['/ɑɹˈtɪkjəˌɫeɪt/', '/ɑɹˈtɪkjəɫət/'], ['/ˈɹɛd/', '/ˈɹid/']]) {
+        const samples = [];
+        for (const ipa of variants) {
+            const uri = await pronounce(ipa);
+            const wav = Buffer.from(uri.split(',')[1], 'base64');
+            assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+            assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+            const pcm = new Int16Array(wav.buffer, wav.byteOffset+44, (wav.length-44)/2);
+            assert.ok(pcm.filter(s => Math.abs(s)>500).length > 500);
+            samples.push(wav);
+        }
+        assert.notDeepEqual(samples[0], samples[1]);
+    }
+    await assert.rejects(pronounce('[[bad]]'));
+});

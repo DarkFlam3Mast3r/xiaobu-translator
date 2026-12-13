@@ -6,7 +6,7 @@
 
 [下载 Chrome 安装包](https://github.com/DarkFlam3Mast3r/xiaobu-translator/releases/latest) · [中文使用说明](README.zh-CN.md) · [版本记录](CHANGELOG.md)
 
-![在网页上划词，查看音标、重复查询次数和收藏按钮](docs/images/panel.png)
+![在网页上划词，按音标分别朗读，直接对照两个翻译源](docs/images/panel.png)
 
 ## 安装
 
@@ -18,7 +18,7 @@
 
 ## 从阅读到复习
 
-- **划词翻译**　查看音标、朗读、展开其他翻译源。点星标收藏，随后可打标签或撤销。
+- **划词翻译**　翻译源默认分别展开。英语多音词的每个音标后都有一个小喇叭，点击可单独听该读音。点星标收藏，随后可打标签或撤销。
 - **查询记录**　按网页或时间回看每次查询，支持搜索、导出和定位原文。整页批量翻译不会填满查询记录。
 - **生词本**　按网站、文章、标签筛选。点「反复查」优先查看近 30 天里跨多个日期查过的词。
 - **每日复习**　每轮最多 10 个到期词。先尝试回忆，再查看释义，按「记住了」或「再练」调整下次复习时间。
@@ -58,4 +58,4 @@ npm run build
 
 ## 来源与许可
 
-小布翻译基于 [可可翻译 ScTranslator 5.11.0](https://github.com/chunibyocola/sc-translator-crx) 改造，沿用 [GNU GPL v3](LICENSE)。新增查询记录、来源与原句、频次统计、间隔复习和布偶猫主题等功能。项目保留 [PDF.js 许可](public/pdf-viewer/LICENSE) 和 [本地音标词典出处与许可](public/pronunciation/SOURCE.txt)。
+小布翻译基于 [可可翻译 ScTranslator 5.11.0](https://github.com/chunibyocola/sc-translator-crx) 改造，沿用 [GNU GPL v3](LICENSE)。新增查询记录、来源与原句、频次统计、间隔复习和布偶猫主题等功能。项目保留 [PDF.js 许可](public/pdf-viewer/LICENSE) 和 [本地音标词典及 meSpeak 语音引擎的来源与许可](public/pronunciation/SOURCE.txt)。

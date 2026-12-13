@@ -82,6 +82,7 @@ export type ChromeRuntimeMessage = GenericMessage<
 > | GenericMessage<
     typeof types.SCTS_AUDIO,
     {
+        ipa?: string;
         text: string;
         source: string;
         from: string;
@@ -145,8 +146,8 @@ export const sendTranslate = async (params: { text: string, source: string, from
 export const sendRecordLookup = (payload: LookupInput) =>
     chromeRuntimeSendMessage<{ recorded: boolean }>({ type: types.SCTS_RECORD_LOOKUP, payload });
 
-export const sendAudio = (text: string, source: string, from: string) => {
-    return chromeRuntimeSendMessage<AudioResponse>({ type: types.SCTS_AUDIO, payload: { text, source, from } });
+export const sendAudio = (text: string, source: string, from: string, ipa?: string) => {
+    return chromeRuntimeSendMessage<AudioResponse>({ type: types.SCTS_AUDIO, payload: { text, source, from, ipa } });
 };
 
 export const sendDetect = (text: string, source: string) => {

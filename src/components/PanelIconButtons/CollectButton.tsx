@@ -5,20 +5,22 @@ import {sendAddToCollection,sendIsCollected,sendRemoveFromCollection,tagCollecte
 import {confirmEdit,getActiveOrigin} from '../../public/react-use/useLookupCapture';
 import IconFont from '../IconFont';
 import PanelIconButtonWrapper from './PanelIconButtonWrapper';
-import ListenButton from '../ListenButton';
+import { createPortal } from 'react-dom';
+import { Pronunciations } from '../Phonetic';
+import scOptions from '../../public/sc-options';
 
-const CollectButton = ({expanded=false}:{expanded?:boolean}) => {
+type CollectProps = { details?: HTMLDivElement | null };
+const CollectButton = ({details}: CollectProps) => {
     const {text,translations,lookupSequence} = useAppSelector(state=>state.translation);
     const [info,setInfo]=useState<Extract<IsCollectResponse,{isCollected:boolean}>>();
     const [undo,setUndo]=useState<{text:string;date:number}>();
     const [status,setStatus]=useState<'busy'|'failed'>();
-    const [sentence,setSentence]=useState<string>();
     const [tag, setTag] = useState('');
     const [tagging, setTagging] = useState(false);
     const [addedTags, setAddedTags] = useState<string[]>([]);
     useEffect(()=>{
         let live=true;
-        setInfo(undefined);setUndo(undefined);setStatus(undefined);setSentence(undefined);
+        setInfo(undefined);setUndo(undefined);setStatus(undefined);
         if (!text) {return;}
         const refresh = () => {
             void sendIsCollected(text).then(value=>{
@@ -26,7 +28,6 @@ const CollectButton = ({expanded=false}:{expanded?:boolean}) => {
             });
         };
         refresh();
-        queueMicrotask(()=>void getActiveOrigin().then(origin=>{if(live){setSentence(origin?.sentence);}}));
         const onChange=(changes:Record<string,chrome.storage.StorageChange>,area:string)=>{
             if(area==='local'&&changes['xb:word-list']) {refresh();}
         };
@@ -41,10 +42,15 @@ const CollectButton = ({expanded=false}:{expanded?:boolean}) => {
     const finished=translations.filter(item=>item.translateRequest.status==='finished');
     const request=finished[0]?.translateRequest;
     const result=request?.status==='finished'?request.result:undefined;
-    const ipa=result?.phonetic || (/^en\b/i.test(result?.from??'')?info?.phonetic:undefined);
-    const stats=info?.activity;
+    const isEnglish = /^en(?:[-_]|$)/i.test(result?.from ?? '');
+    const options = scOptions.getInit().displayOfTranslation;
+    const showIPA = isEnglish ? options.phonetic : options.phonetic_nonEnglish;
+    const dictionary = isEnglish ? info?.phonetic : undefined;
+    const stats = info?.activity;
     const saved=!!info?.isCollected;
-    const label=t(saved?'contentUpdateToCollection':'contentAddToCollection');
+    const activity = stats ? t('lookupRecent') + ' · ' + stats.recent + ' ' + t('xbTimes') + ' · ' +
+        stats.days + ' ' + t('xbDayUnit') + '　' + t('xbLast') + ' ' + new Date(stats.latest).toLocaleDateString() : '';
+    const label=t(saved?'contentUpdateToCollection':'contentAddToCollection') + (activity ? '\n' + activity : '');
     const disabled=!info || !result || status==='busy';
     const save=async()=>{
         if(disabled){return;}
@@ -77,16 +83,17 @@ const CollectButton = ({expanded=false}:{expanded?:boolean}) => {
         setAddedTags(previous => [...new Set([...previous, name])]);
     };
     const btn=<PanelIconButtonWrapper title={label} iconGrey={!saved} disabled={disabled} onClick={()=>void save()}>
-        <IconFont iconName="#icon-collect"/>{expanded && <span>{t(saved?'lookupSaved':'lookupSaveWord')}</span>}
+        <IconFont iconName="#icon-collect"/>
     </PanelIconButtonWrapper>;
     const feedback=<>{undo && <button type="button" className="xb-undo" onClick={()=>void remove()}>{t('collectionUndo')}</button>}
         {status==='failed'&&<span role="alert" title={t('lookupFailure')}>⚠ {t('lookupFailure')}</span>}</>;
-    if(!expanded){return <>{btn}{feedback}</>;}
-    if(!text){return null;}
-    return <section className="xb-word">
-        <div className="xb-head"><strong dir="auto">{text}</strong>{btn}</div>
-        <div className="xb-sound">{ipa && <span>{ipa}</span>}
-            {result && <ListenButton source={finished[0].source} text={text} from={result.from}/>}
+    if (details === undefined) { return <>{btn}{feedback}</>; }
+    return <>{btn}{details && text && createPortal(<>
+        {result && showIPA && (result.phonetic || dictionary) && <div className="xb-pronunciation">
+            <Pronunciations text={text} from={result.from} source={finished[0].source}
+                provided={result.phonetic} dictionary={dictionary} />
+        </div>}
+        <div className="xb-actions">
             {feedback}
             {saved && !tagging && <button type="button" className="xb-tag" onClick={()=>setTagging(true)}>＋ {t('collectionAddTag')}</button>}
         </div>
@@ -97,12 +104,10 @@ const CollectButton = ({expanded=false}:{expanded?:boolean}) => {
             <button type="submit" disabled={!tag.trim() || status==='busy'}>{t('wordAdd')}</button>
             <button type="button" aria-label={t('xbClose')} onClick={()=>setTagging(false)}>×</button>
         </form>}
-        {stats && <div className="xb-stats">{t('lookupRecent')} · {stats.recent} {t('xbTimes')} · {stats.days} {t('xbDayUnit')}　{t('xbLast')} {new Date(stats.latest).toLocaleDateString()}</div>}
-        {sentence && <details><summary>{t('xbSentence')}</summary><div dir="auto">{sentence}</div></details>}
-    </section>;
+    </>, details)}</>;
 };
 // Scope edits, timers and asynchronous save feedback to one lookup.
-const LookupCollectionButton = (props: {expanded?: boolean}) => {
+const LookupCollectionButton = (props: CollectProps) => {
     const sequence = useAppSelector(state => state.translation.lookupSequence);
     return <CollectButton key={sequence} {...props} />;
 };

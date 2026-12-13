@@ -1,4 +1,3 @@
-import { getMessage } from '../../../public/i18n';
 import { closePanel } from '../../../redux/slice/panelStatusSlice';
 import { useAppDispatch } from '../../../public/react-use';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -28,13 +27,14 @@ const useOptionsDependency: GetStorageKeys<
 
 const ResultBox: React.FC = () => {
     const [panelPosition, setPanelPosition] = useState<Position>({ x: 5, y: 5 });
-    const [maxHeightGap, setMaxHeightGap] = useState(600);
+    const [details, setDetails] = useState<HTMLDivElement | null>(null);
+    const sequence = useAppSelector(state => state.translation.lookupSequence);
 
     const mtEle = useRef<HTMLDivElement>(null);
     const oldPositionRef = useRef<Position>(undefined);
     const lastStablePanelPositionRef = useRef<Position>({ x: 5, y: 5 });
 
-    const { show, position, pinning, displayEditArea } = useAppSelector(state => state.panelStatus);
+    const { show, position, pinning } = useAppSelector(state => state.panelStatus);
 
     const {
         rememberPositionOfPinnedPanel,
@@ -68,11 +68,8 @@ const ResultBox: React.FC = () => {
     }, [windowSize]);
 
     useLayoutEffect(() => {
-        if (!mtEle.current) { return; }
-
-        const maxHeight = translatePanelMaxHeight.percentage ? ~~(windowSize.height * translatePanelMaxHeight.percent / 100) : translatePanelMaxHeight.px;
-        setMaxHeightGap(maxHeight - mtEle.current.offsetHeight);
-    }, [windowSize.height, translatePanelMaxHeight, displayEditArea]);
+        if (details?.parentElement) { details.parentElement.scrollTop = 0; }
+    }, [sequence, details]);
 
     const handleMouseUpCallback = useCallback((pos: Position) => {
         if (!mtEle.current) { return; }
@@ -146,19 +143,18 @@ const ResultBox: React.FC = () => {
                 onMouseDown={e => { if(!(e.target as Element).closest('button')){drag(e.nativeEvent, panelPosition, setPanelPosition, handleMouseUpCallback);} }}
             >
                 <span className='panel__header-logo flex-align-items-center'>
-                    <Logo style={{pointerEvents: 'none'}} />{getMessage('brandName')}
+                    <Logo style={{pointerEvents: 'none'}} />
                 </span>
                 <span className='panel__header-icons flex-align-items-center'>
+                    <CollectButton details={details} />
                     <DisplayEditAreaButton />
                     <PinButton />
                     <CloseButton />
                 </span>
             </div>
             <div className='panel__content'>
-                <CollectButton expanded />
-                <MultipleTranslateResult
-                    maxHeightGap={maxHeightGap}
-                />
+                <div ref={setDetails} />
+                <MultipleTranslateResult />
             </div>
         </div>
     );

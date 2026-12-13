@@ -3,3 +3,12 @@ https://github.com/open-dict-data/ipa-dict/tree/972cd67dd5f96bc5660e28070cde26e3
 Source credits: dohliam and ipa-dict contributors, lingz/cmudict-ipa, kylebgorman/syllabify,
 and Carnegie Mellon University. Source license notices are included in this directory.
 The extension stores lowercase spellings in separate gzip-compressed TSV files.
+
+Local pronunciation synthesis uses the bundled meSpeak / eSpeak engine.
+meSpeak by Norbert Landsteiner, based on speak.js and eSpeak, GPL.
+The CommonJS package is maintained by Mikola Lysenko.
+Sources, including engine, configuration and en-us voice data, are available at
+https://registry.npmjs.org/mespeak/-/mespeak-2.0.2.tgz
+https://github.com/mikolalysenko/mespeak
+Xiaobu's IPA conversion and integration are in src/public/pronunciations.ts
+and src/public/synthesize-ipa.ts. See LICENSE in the distribution.

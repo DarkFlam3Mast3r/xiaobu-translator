@@ -6,6 +6,7 @@ import { TranslateRequest } from '../../types';
 import ErrorMessage from '../ErrorMessage';
 import IconFont from '../IconFont';
 import ListenButton from '../ListenButton';
+import { Pronunciations } from '../Phonetic';
 import './style.css';
 import { BING_COM } from '../../constants/translateSource';
 import scOptions from '../../public/sc-options';
@@ -13,12 +14,13 @@ import scOptions from '../../public/sc-options';
 type TranslateResultProps = {
     translateRequest: TranslateRequest;
     source: string;
+    hidePhonetic?: boolean;
     retry?: () => void;
     insertResult?: (result: string) => void;
     setText?: (text: string) => void;
 } & Pick<React.HTMLAttributes<HTMLDivElement>, 'style' | 'className'>;
 
-const TranslateResult: React.FC<TranslateResultProps> = ({ translateRequest, source, style, className, retry, insertResult, setText }) => {
+const TranslateResult: React.FC<TranslateResultProps> = ({ translateRequest, source, style, className, retry, insertResult, setText, hidePhonetic }) => {
     const { displayOfTranslation } = scOptions.getInit();
 
     return (
@@ -43,11 +45,12 @@ const TranslateResult: React.FC<TranslateResultProps> = ({ translateRequest, sou
                     </>}
                 </> :
             <>
-                {((displayOfTranslation.phonetic && translateRequest.result.from === LANG_EN)
+                {!hidePhonetic && ((displayOfTranslation.phonetic && translateRequest.result.from === LANG_EN)
                     || (displayOfTranslation.phonetic_nonEnglish && translateRequest.result.from !== LANG_EN))
                     && translateRequest.result.phonetic
                     && <div className='translate-result__item translate-result__phonetic'>
-                    {translateRequest.result.phonetic}
+                    <Pronunciations text={translateRequest.result.text} from={translateRequest.result.from}
+                        source={source} provided={translateRequest.result.phonetic} />
                 </div>}
                 <div className='translate-result__item translate-result__result'>
                     {translateRequest.result.result.map((item, index) => (<span

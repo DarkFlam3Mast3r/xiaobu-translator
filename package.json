@@ -1,6 +1,6 @@
 {
   "name": "xiaobu-translator",
-  "version": "6.1.1",
+  "version": "6.1.2",
   "private": true,
   "description": "Xiaobu Translate with local lookup history and a vocabulary list.",
   "scripts": {
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
+    "mespeak": "2.0.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-redux": "^9.3.0",

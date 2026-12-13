@@ -60,6 +60,15 @@ chrome.runtime.onMessage.addListener((message: ChromeRuntimeMessage, sender, sen
             return true;
         }
         case types.SCTS_AUDIO: {
+            const { ipa } = message.payload;
+            if (ipa !== undefined) {
+                // Local phoneme synthesis never calls a network provider, including in local-only mode.
+                import(/* webpackMode: "eager" */ '../../public/synthesize-ipa')
+                    .then(({ pronounce }) => pronounce(ipa))
+                    .then(dataUri => sendResponse({ dataUri }))
+                    .catch(() => sendResponse({ code: 'PRONUNCIATION_FAILED' }));
+                return true;
+            }
             scOptions.get(['useDotCn','localTranslationOnly','localSpeechOnly'])
                 .then(({ useDotCn, localTranslationOnly, localSpeechOnly }) => localTranslationOnly || localSpeechOnly ?
                     {code:getMessage('xbLocalOnly')} : (audio({ ...message.payload, com: !useDotCn })))

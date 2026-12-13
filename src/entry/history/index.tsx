@@ -6,8 +6,8 @@ import { createRoot } from 'react-dom/client';
 import DeskHeader from '../../components/DeskHeader';
 import { getMessage } from '../../public/i18n';
 import scIndexedDB, { DB_STORE_COLLECTION } from '../../public/sc-indexed-db';
-import { lookupPronunciation } from '../../public/lookup-pronunciation';
-import { useLookupSpeech } from './useLookupSpeech';
+import { Phonetic } from '../../components/Phonetic';
+import scOptions from '../../public/sc-options';
 import {
     clearLookupHistory, deleteLookup, listLookupSites, lookupHistorySetting, queryLookups, saveLookupToCollection,
     type LookupCursor, type LookupEntry, type LookupPage
@@ -30,24 +30,6 @@ const PageLink: React.FC<{ entry: LookupEntry; className?: string; }> = ({ entry
     </a>
 ) : null;
 
-const LookupPhonetic: React.FC<{ entry: LookupEntry; }> = ({ entry }) => {
-    const provided = entry.result.phonetic?.trim();
-    const [fallback, setFallback] = useState<string>();
-    const { text, result: { from } } = entry;
-
-    useEffect(() => {
-        if (provided) { return; }
-        let active = true;
-        void lookupPronunciation(text, from || '').then(value => {
-            if (active) { setFallback(value); }
-        }).catch(() => undefined);
-        return () => { active = false; };
-    }, [text, from, provided]);
-
-    const value = provided || fallback;
-    return value ? <span className='lookup-phonetic' title={label(provided ? 'lookupProvidedPhonetic' : 'lookupUsPhonetic')} dir='auto'>{value}</span> : null;
-};
-
 const LookupHistory: React.FC = () => {
     const [page, setPage] = useState<LookupPage>(emptyPage);
     const [saved, setSaved] = useState<Set<string>>(new Set());
@@ -63,7 +45,6 @@ const LookupHistory: React.FC = () => {
     const requestNumber = useRef(0);
     const controller = useRef<AbortController | null>(null);
     const [changed, setChanged] = useState(false);
-    const { speak, playing, speechError } = useLookupSpeech();
 
     const refreshMeta = useCallback(async () => {
         const [nextSites, settings] = await Promise.all([
@@ -152,17 +133,13 @@ const LookupHistory: React.FC = () => {
 
     const renderRow = (entry: LookupEntry, showPage: boolean) => {
         const when = new Date(entry.createdAt);
-        const isSpeaking = playing === entry.id;
-        const speechAction = label(isSpeaking ? 'lookupStopSpeech' : 'lookupSpeak');
         return (
             <li className='lookup-record' key={entry.id}>
                 <div className='lookup-record-word'>
                     <div className='lookup-word-line'>
                         <strong dir='auto'>{entry.text}</strong>
-                        <button type='button' className='lookup-speech' aria-pressed={isSpeaking}
-                            aria-label={speechAction + ' ' + entry.text} onClick={() => speak(entry)}>{speechAction}</button>
                     </div>
-                    <LookupPhonetic entry={entry} />
+                    <Phonetic text={entry.text} from={entry.result.from} provided={entry.result.phonetic} local />
                     {showPage && <span className='lookup-record-origin'>
                         {entry.pageUrl ? <a href={entry.pageUrl} target='_blank' rel='noopener noreferrer'>{pageHeading(entry)}</a> : pageHeading(entry)}
                     </span>}
@@ -234,7 +211,6 @@ const LookupHistory: React.FC = () => {
                 </div>
                 {changed && <button type="button" className="xb-refresh" onClick={() => { void load(); window.scrollTo(0,0); }}>{label('xbRefresh')}</button>}
                 {error && <p className='lookup-error' role='alert'>{label('lookupFailure')}</p>}
-                {speechError && <p className='lookup-error' role='alert'>{label('lookupSpeechError')}</p>}
                 {!page.entries.length && !error && <div className='lookup-empty' role='status'>
                     <img src='/image/icon-128.png' width='80' height='80' alt='' />
                     <p>{label(loading ? 'lookupLoading' : search || site || exactText ? 'lookupNoMatches' : 'lookupEmpty')}</p>
@@ -259,4 +235,4 @@ const LookupHistory: React.FC = () => {
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.title = `${label('lookupTitle')} · ${label('brandName')}`;
 const root = document.getElementById('root');
-if (root) { createRoot(root).render(<LookupHistory />); }
+if (root) { void scOptions.init().then(() => createRoot(root).render(<LookupHistory />)); }

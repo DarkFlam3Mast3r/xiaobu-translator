@@ -144,7 +144,7 @@ const TranslationsContainer: React.FC<TranslationsContainerProps> = React.memo((
                     <SourceFavicon source={source} className='translations-container__source-favicon' />
                     <ListenButton source={source} text={collectionValue.text} from={translateRequest.result.from} />
                 </div>
-                <TranslateResult source={source} translateRequest={translateRequest} />
+                <TranslateResult hidePhonetic source={source} translateRequest={translateRequest} />
             </div>))}
         </div>
     );

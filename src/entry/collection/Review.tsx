@@ -3,7 +3,6 @@ import type { StoreCollectionValue as Word } from '../../public/sc-indexed-db';
 import { patchWord, reviewResult } from '../../public/vocabulary';
 import { returnLink } from '../../public/lookup-policy';
 import { getMessage as t } from '../../public/i18n';
-import { useLookupSpeech } from '../history/useLookupSpeech';
 import { Phonetic } from '../../components/Phonetic';
 
 export const Context = ({word}:{word:Word}) => {
@@ -22,7 +21,6 @@ export function Review({queue,close,refresh}:{queue: Word[];close:()=>void;refre
     const [reveal,setReveal] = useState(false);
     const [busy,setBusy] = useState(false);
     const [error,setError] = useState(false);
-    const {speak,playing,speechError}=useLookupSpeech();
     const word = queue[index];
     const first = word?.translations.find(item=>item.translateRequest.status==='finished')?.translateRequest;
     const result = first?.status==='finished' ? first.result : undefined;
@@ -41,9 +39,7 @@ export function Review({queue,close,refresh}:{queue: Word[];close:()=>void;refre
             <progress value={index} max={queue.length || 1} />
             {word ? <>
                 <h1 dir="auto">{word.text}</h1>
-                <Phonetic text={word.text} from={result?.from} provided={result?.phonetic} />
-                {result && <button type="button" onClick={()=>speak({id:word.text,text:word.text,result})}>{t(playing===word.text?'lookupStopSpeech':'lookupSpeak')}</button>}
-                {speechError && <p role="alert">{t('lookupSpeechError')}</p>}
+                {result && <Phonetic key={word.text} text={word.text} from={result.from} provided={result.phonetic} local />}
                 <Context word={word}/>
                 {reveal ? <>
                     <h2 dir="auto">{result?.result.join(' ') ?? '—'}</h2><p>{word.note}</p>
