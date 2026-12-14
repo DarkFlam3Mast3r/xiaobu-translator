@@ -17,7 +17,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 
 const { mergeWord, projectWord, projectHistory, projectSettings, remoteKey, mergeSettings } = require('../src/public/cloud/model.ts');
-const { endpoint, authRequest } = require('../src/public/cloud/client.ts');
+const { endpoint, authRequest, requestRecovery } = require('../src/public/cloud/client.ts');
 const options = { word:true,history:true,settings:true,pages:false,sentences:false };
 const origin={createdAt:8,pageUrl:'https://user:pwd@example.org/article?secret=q#frag',pageTitle:'Reading',sentence:'We articulate our ideas.'};
 const result={text:'articulate',result:['表达清楚'],from:'en',to:'zh-CN',key:'never',example:['long']};
@@ -326,4 +326,92 @@ test('批次在途时新增记录，已确认的进度和剩余队列都正确',
     const counts=[];
     await syncRecords(api,'one',options,[],({done,total})=>counts.push([done,total]));
     assert.deepEqual(counts,[[0,1],[1,2],[2,2]]);
+});
+
+test('重置邮件只交给当前项目的 Auth，正文只含邮箱，禁重定向且不读取会话',async t=>{
+    const original=global.fetch;t.after(()=>{global.fetch=original;});
+    const config={url:'https://abcdefghijklmnopqrst.supabase.co',key:'sb_publishable_test0000000000000000'};
+    let calls=0;
+    global.fetch=async (url,opt)=>{
+        calls++;
+        assert.equal(url,config.url+'/auth/v1/recover');
+        assert.equal(opt.method,'POST');
+        assert.equal(opt.headers.apikey,config.key);
+        assert.ok(!opt.headers.Authorization);
+        assert.equal(opt.credentials,'omit');
+        assert.equal(opt.redirect,'error');
+        assert.deepEqual(JSON.parse(opt.body),{email:'learner@example.org'});
+        return Response.json({access_token:'must-not-be-returned'});
+    };
+    assert.equal(await requestRecovery(config,'learner@example.org'),undefined);
+    await assert.rejects(requestRecovery({...config,url:'https://evil.example'},'learner@example.org'),/CONFIG/);
+    assert.equal(calls,1);
+});
+
+test('邮件配置、发送限制和未验证邮箱分别提示，不回显服务商的响应或地址',async t=>{
+    const original=global.fetch;t.after(()=>{global.fetch=original;});
+    const config={url:'https://abcdefghijklmnopqrst.supabase.co',key:'sb_publishable_test0000000000000000'};
+    for(const [action,code,status,expected] of [
+        ['recover','email_address_not_authorized',422,'MAIL_CONFIG'],
+        ['signup','email_address_not_authorized',400,'MAIL_CONFIG'],
+        ['signup','over_email_send_rate_limit',429,'LIMIT'],
+        ['recover','unexpected_failure',500,'MAIL_FAILED'],
+        ['login','email_not_confirmed',400,'UNCONFIRMED'],
+        ['login','invalid_credentials',400,'LOGIN']
+    ]) {
+        global.fetch=async()=>Response.json({code,msg:'private@example.org'},{status});
+        const email='learner@example.org';
+        const call=action==='recover'?requestRecovery(config,email):authRequest(config,action,{email,password:'synthetic-password'});
+        await assert.rejects(call,e=>e.message===expected);
+    }
+});
+
+test('GitHub 登录绑定扩展回调和单次随机值，PKCE 校验串仅随换码请求发送',async t=>{
+    const {githubLogin}=require('../src/public/cloud/client.ts');
+    const service={url:'https://abcdefghijklmnopqrst.supabase.co',key:'sb_publishable_test0000000000000000'};
+    const bridge='https://example.org/github.html', id='a'.repeat(32);
+    const callback='https://'+id+'.chromiumapp.org/github';
+    const code=crypto.randomUUID();
+    const original=global.fetch;t.after(()=>{global.fetch=original;});
+    let challenge,nonce,exchanges=0;
+    const identity={
+        getRedirectURL:path=>callback,
+        launchWebAuthFlow:async ({url,interactive})=>{
+            assert.equal(interactive,true);
+            const start=new URL(url),params=start.searchParams;
+            assert.equal(start.origin+start.pathname,service.url+'/auth/v1/authorize');
+            assert.equal(params.get('provider'),'github');
+            assert.equal(params.get('code_challenge_method'),'s256');
+            assert.ok(!url.includes(service.key) && !url.includes('code_verifier'));
+            challenge=params.get('code_challenge');
+            const landing=new URL(params.get('redirect_to'));
+            assert.equal(landing.origin+landing.pathname,bridge);
+            assert.equal(landing.searchParams.get('extension'),id);
+            nonce=landing.searchParams.get('nonce');
+            assert.ok(nonce);
+            return callback+'#'+new URLSearchParams({code,nonce});
+        }
+    };
+    global.fetch=async(url,init)=>{
+        exchanges++;
+        assert.equal(url,service.url+'/auth/v1/token?grant_type=pkce');
+        assert.equal(init.redirect,'error');
+        const body=JSON.parse(init.body);
+        assert.equal(body.auth_code,code);
+        assert.equal(require('node:crypto').createHash('sha256').update(body.code_verifier).digest('base64url'),challenge);
+        return Response.json({user:{id:'one',email:'test@example.org'},access_token:'access',refresh_token:'refresh',provider_token:'discarded',expires_in:3600});
+    };
+    const result=await githubLogin(service,bridge,identity);
+    assert.equal(result.uid,'one');
+    assert.ok(!JSON.stringify(result).includes('discarded'));
+    for(const invalid of [
+        callback+'#'+new URLSearchParams({code,nonce}),
+        'https://example.org/github#code='+code,
+        callback+'#access_token=ignored',
+        callback+'#code='+code+'&nonce=wrong',
+        undefined
+    ]) {
+        await assert.rejects(githubLogin(service,bridge,{...identity,launchWebAuthFlow:async()=>invalid}),/GITHUB/);
+    }
+    assert.equal(exchanges,1);
 });

@@ -17,6 +17,8 @@ if (!source.includes('/*XIAOBU_SERVICE*/null') || !config.includes("connect-src 
 }
 const files = {
     'index.html':input('index.html'),
+    'github.html':input('github.html'),
+    'github.js':input('github.js'),
     'mail.css':input('mail.css'),
     'status.js':source.replace('/*XIAOBU_SERVICE*/null',JSON.stringify({url,key})),
     'vercel.json':config.replace("connect-src 'none'",'connect-src '+url+'/auth/v1/user '+url+'/auth/v1/logout'),
@@ -33,4 +35,4 @@ for (const [name,bytes] of Object.entries(files)) {
     if (!verify) {fs.writeFileSync(file,bytes);}
     if (!Buffer.from(bytes).equals(fs.readFileSync(file))) {throw Error('Content mismatch: '+name);}
 }
-console.log('Verified five static files for the confirmation and recovery site.');
+console.log('Verified seven static files for GitHub, email confirmation and password recovery.');

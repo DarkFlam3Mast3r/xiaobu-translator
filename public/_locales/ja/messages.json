@@ -936,7 +936,7 @@
         "message": "アメリカ英語の発音"
     },
     "optionsAboutBuild": {
-        "message": "検索履歴と単語帳を備えたローカル開発版です。"
+        "message": "選択範囲の翻訳、検索履歴、単語の復習に対応しています。必要に応じてデバイス間で同期できます。"
     },
     "optionsUpstreamSource": {
         "message": "上流の ScTranslator ソース（GitHub）"
@@ -1091,6 +1091,24 @@
     "xbCloudLast": {
         "message": "前回の同期成功"
     },
+    "xbCloudGitHubSignIn": {
+        "message": "GitHub でログイン"
+    },
+    "xbCloudGitHubHelp": {
+        "message": "初回ログイン時にアカウントを作成します。同期する内容を選択し、確認するまでアップロードされません。"
+    },
+    "xbCloudGitHubWait": {
+        "message": "GitHub のウィンドウで確認してください…"
+    },
+    "xbCloudEmailExisting": {
+        "message": "既存の小布メールアカウント"
+    },
+    "xbCloudGITHUB_CANCELLED": {
+        "message": "GitHub のログイン画面が閉じたか、開けませんでした。もう一度お試しください。"
+    },
+    "xbCloudGITHUB": {
+        "message": "GitHub ログインが完了しませんでした。GitHub のメール認証を確認し、もう一度お試しください。"
+    },
     "xbCloudIntro": {
         "message": "各端末で同じアカウントにログインし、同期する項目を選んでください。"
     },
@@ -1110,16 +1128,43 @@
         "message": "ログインに戻る"
     },
     "xbCloudRegisterHelp": {
-        "message": "個人用プロジェクトでは Supabase チームのメールアドレスと専用のパスワード（8 文字以上）を使ってください。"
+        "message": "受信可能なメールアドレスと 8 文字以上の専用パスワードを設定し、メールを確認してからログインしてください。"
     },
     "xbCloudProject": {
-        "message": "Supabase プロジェクト"
+        "message": "詳細設定 · 独自の Supabase プロジェクト"
     },
     "xbCloudTrust": {
-        "message": "信頼するプロジェクトの公開キーのみ入力してください。秘密鍵は入力しないでください。"
+        "message": "信頼できるプロジェクトの公開用キーのみ入力してください。SMTP パスワードや管理用キーは入力しないでください。"
     },
     "xbCloudVerify": {
         "message": "確認メールのリンクを開き、ここに戻ってログインしてください。"
+    },
+    "xbCloudForgot": {
+        "message": "パスワードを忘れた場合"
+    },
+    "xbCloudRecoveryHelp": {
+        "message": "登録したメールアドレスを入力し、届いたリンクから新しいパスワードを設定してください。"
+    },
+    "xbCloudSendRecovery": {
+        "message": "再設定メールを送信"
+    },
+    "xbCloudRecoverySent": {
+        "message": "登録済みの場合は再設定メールが届きます。迷惑メールもご確認ください。再設定後にここでログインしてください。"
+    },
+    "xbCloudCooldown": {
+        "message": "メールをリクエストしました。1 分ほど待ってください。"
+    },
+    "xbCloudUNCONFIRMED": {
+        "message": "確認メールのリンクを開いてからログインしてください。"
+    },
+    "xbCloudMAIL_CONFIG": {
+        "message": "このアドレスには送信できません。管理者に SMTP 設定の確認を依頼してください。"
+    },
+    "xbCloudMAIL_FAILED": {
+        "message": "メールを送信できませんでした。時間をおいて再試行してください。"
+    },
+    "xbCloudSERVER": {
+        "message": "現在クラウドに接続できません。しばらくしてから再試行してください。"
     },
     "xbCloudWord": {
         "message": "単語帳"
@@ -1155,7 +1200,7 @@
         "message": "URL のクエリとフラグメントは除外します。オフにしても同期済みの内容は残ります。"
     },
     "xbCloudConsent": {
-        "message": "選択した内容が統合され、以後は削除も同期されます。事前にバックアップをお勧めします。"
+        "message": "選択したデータはアカウントと統合され、削除も同期されます。プロジェクト管理者はクラウド上の内容を閲覧できます。初回はバックアップをおすすめします。"
     },
     "xbCloudEnable": {
         "message": "統合して同期を開始"
@@ -1182,10 +1227,10 @@
         "message": "接続できません。変更は端末に保存済みです。接続後にお試しください。"
     },
     "xbCloudLOGIN": {
-        "message": "プロジェクト、メールアドレス、パスワードとメール認証を確認してください。"
+        "message": "メールアドレスとパスワードを確認するか、パスワードを再設定してください。"
     },
     "xbCloudSIGNUP": {
-        "message": "パスワードとメール設定を確認するか、ログインしてください。"
+        "message": "登録できませんでした。メールアドレスとパスワードをご確認ください。登録済みの場合はログインしてください。"
     },
     "xbCloudLIMIT": {
         "message": "しばらくして再試行してください。"

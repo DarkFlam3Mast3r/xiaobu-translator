@@ -936,7 +936,7 @@
         "message": "美式音标 · 本地词典"
     },
     "optionsAboutBuild": {
-        "message": "本地开发版，提供查询记录和生词本。"
+        "message": "划词翻译、查询记录、生词复习，支持可选的跨设备同步。"
     },
     "optionsUpstreamSource": {
         "message": "可可翻译上游源码（GitHub）"
@@ -1091,6 +1091,24 @@
     "xbCloudLast": {
         "message": "上次同步成功"
     },
+    "xbCloudGitHubSignIn": {
+        "message": "使用 GitHub 登录"
+    },
+    "xbCloudGitHubHelp": {
+        "message": "首次登录会创建小布账号。登录后选择同步内容，确认后才上传。"
+    },
+    "xbCloudGitHubWait": {
+        "message": "请在 GitHub 窗口中确认登录…"
+    },
+    "xbCloudEmailExisting": {
+        "message": "已有小布邮箱账号"
+    },
+    "xbCloudGITHUB_CANCELLED": {
+        "message": "GitHub 登录窗口已关闭或无法打开，请重试。"
+    },
+    "xbCloudGITHUB": {
+        "message": "GitHub 登录未完成。请确认 GitHub 账号已有验证过的邮箱，再重新登录。"
+    },
     "xbCloudIntro": {
         "message": "用同一账号在其他设备接着学。登录后，可先选择同步内容。"
     },
@@ -1110,16 +1128,43 @@
         "message": "已有账号，去登录"
     },
     "xbCloudRegisterHelp": {
-        "message": "个人项目请用 Supabase 团队成员邮箱，设置独立密码，至少 8 位。"
+        "message": "请使用可以收信的邮箱，设置至少 8 位的独立密码。确认邮件后再登录。"
     },
     "xbCloudProject": {
-        "message": "Supabase 项目"
+        "message": "高级设置 · 自建 Supabase"
     },
     "xbCloudTrust": {
-        "message": "只连接你信任的项目。请填 Publishable key，切勿输入管理员密钥。"
+        "message": "只连接你信任的项目。仅填写公开的 Publishable key，请勿填写 SMTP 密码或管理员密钥。"
     },
     "xbCloudVerify": {
         "message": "请打开注册邮件中的确认链接，看到「邮箱确认完成」后回到这里登录。"
+    },
+    "xbCloudForgot": {
+        "message": "忘记密码"
+    },
+    "xbCloudRecoveryHelp": {
+        "message": "输入注册小布时用的邮箱。打开邮件中的链接就可以设置新密码。"
+    },
+    "xbCloudSendRecovery": {
+        "message": "发送重置邮件"
+    },
+    "xbCloudRecoverySent": {
+        "message": "如果此邮箱已注册，请查收重置邮件，也检查一下垃圾邮件。设置新密码后回来登录。"
+    },
+    "xbCloudCooldown": {
+        "message": "刚刚已提交邮件请求，请等一分钟再试。"
+    },
+    "xbCloudUNCONFIRMED": {
+        "message": "邮箱还未确认。请先打开验证邮件中的链接，再回来登录。"
+    },
+    "xbCloudMAIL_CONFIG": {
+        "message": "当前服务无法向这个邮箱发信。请联系服务管理员检查 SMTP 配置。"
+    },
+    "xbCloudMAIL_FAILED": {
+        "message": "邮件请求未完成，请稍后重试。"
+    },
+    "xbCloudSERVER": {
+        "message": "云服务暂时不可用，请稍后重试。"
     },
     "xbCloudWord": {
         "message": "生词本"
@@ -1155,7 +1200,7 @@
         "message": "网址会去掉参数和片段。关闭选项会停止后续同步，已上传的内容会保留。"
     },
     "xbCloudConsent": {
-        "message": "所选内容会合并到当前账号，之后删除也会同步。首次开启前建议导出备份。"
+        "message": "所选内容将合并到当前账号，之后删除也会同步。项目管理员可以读取云端内容。首次开启前建议导出备份。"
     },
     "xbCloudEnable": {
         "message": "合并并开启同步"
@@ -1182,10 +1227,10 @@
         "message": "网络连接失败，本机改动已保留。请联网后重试。"
     },
     "xbCloudLOGIN": {
-        "message": "请检查项目、邮箱和密码，并确认邮箱已验证。"
+        "message": "请检查邮箱和密码，或通过「忘记密码」重置。"
     },
     "xbCloudSIGNUP": {
-        "message": "注册失败。请检查密码和项目邮件设置，或尝试登录。"
+        "message": "注册未完成。请检查邮箱和密码。已有账号可以直接登录。"
     },
     "xbCloudLIMIT": {
         "message": "请求过于频繁，请稍后再试。"

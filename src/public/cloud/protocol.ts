@@ -7,6 +7,8 @@ export type SyncProgress = {stage:'starting'|'settings'} | RecordProgress;
 export type CloudState = {
     progress?: SyncProgress;
     service: Service;
+    customService: boolean;
+    github: boolean;
     email?: string;
     enabled: boolean;
     auto: boolean;
@@ -20,5 +22,7 @@ export type CloudState = {
 };
 export type Command =
     | {action:'login'|'signup'; email:string; password:string; service:Service}
+    | {action:'github'}
+    | {action:'recover'; email:string; service:Service}
     | {action:'enable'; scope:Scope; auto:boolean}
     | {action:'pause'|'sync'|'logout'|'state'};

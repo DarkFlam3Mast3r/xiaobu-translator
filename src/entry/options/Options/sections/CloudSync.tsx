@@ -65,14 +65,24 @@ function SyncStatus({state,busy,draft,act}:{
     </span>;
 }
 
+type Mode='login'|'signup'|'recover';
+const authLabels={
+    login:{intro:'Intro',submit:'Login'},
+    signup:{intro:'RegisterHelp',submit:'Register'},
+    recover:{intro:'RecoveryHelp',submit:'SendRecovery'}
+};
+
 export default function CloudSync() {
     const [state,setState] = React.useState<CloudState>();
     const [draft,setDraft] = React.useState<{scope:Scope;auto:boolean}>();
-    const [register,setRegister] = React.useState(false);
+    const [mode,setMode] = React.useState<Mode>('login');
+    const [notice,setNotice] = React.useState<'Verify'|'RecoverySent'>();
+    const [cooldown,setCooldown] = React.useState(false);
     const [working,setWorking] = React.useState<Command['action']>();
     const busy=!!working;
     const [failure,setFailure] = React.useState(false);
     const [advanced,setAdvanced] = React.useState(false);
+    const [editedService,setEditedService] = React.useState(false);
 
     // Ignore an older poll if a newer snapshot or a user action has overtaken it.
     const readId=React.useRef(0);
@@ -111,16 +121,33 @@ export default function CloudSync() {
         if (location.hash==='#sync-settings') {document.getElementById('sync-settings')?.scrollIntoView();}
     },[]);
 
+    React.useEffect(()=>{
+        if (!cooldown) {return;}
+        const timer=window.setTimeout(()=>setCooldown(false),60000);
+        return ()=>window.clearTimeout(timer);
+    },[cooldown]);
+
+    function changeMode(next:Mode) {
+        setMode(next);
+        setNotice(undefined);
+        setState(prev=>prev && {...prev,error:undefined,verify:false});
+    }
     async function act(command:Command) {
         if (busy) {return;}
         readId.current++;
         setWorking(command.action);
+        setNotice(undefined);
         try {
             const next = await request(command);
             readId.current++;
             setState(next);
             setDraft(undefined);
-            if (next.verify || next.email) {setRegister(false);}
+            if (next.email) {setMode('login');setEditedService(false);}
+            if (!next.email && !next.error && (next.verify || command.action==='recover')) {
+                setMode('login');
+                setNotice(next.verify?'Verify':'RecoverySent');
+                setCooldown(true);
+            }
             if (next.error==='CONFIG') {setAdvanced(true);}
             setFailure(false);
         } catch {readId.current++;setFailure(true);}
@@ -129,6 +156,15 @@ export default function CloudSync() {
     if (!state) {return <div className="opt-section-row" role="status">{failure?m('LOCAL'):m('Busy')}</div>;}
     const {email,enabled,words,history,service} = state;
     const {scope,auto}=draft??state;
+    const github=state.github && !editedService;
+    const serviceChanged=(e:React.ChangeEvent<HTMLInputElement>)=>{
+        const form=e.currentTarget.form;
+        if (!form) {return;}
+        const data=new FormData(form);
+        const edited=data.get('url')!==service.url || data.get('key')!==service.key;
+        setEditedService(edited);
+        if (!edited && state.github) {changeMode('login');}
+    };
     const error=failure?'LOCAL':state.error;
     const progress=failure?undefined:state.progress ?? (working==='sync' ? {stage:'starting' as const}:undefined);
     const option = (key:keyof Scope,count?:number) => (
@@ -147,31 +183,56 @@ export default function CloudSync() {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
             const field = (name:string) => String(data.get(name)??'');
-            void act({action:register?'signup':'login',service:{url:field('url'),key:field('key')},
-                email:field('email'),password:field('password')});
-            (event.currentTarget.elements.namedItem('password') as HTMLInputElement).value='';
+            const service={url:field('url'),key:field('key')};
+            const email=field('email');
+            if (mode!=='login' && cooldown) {return;}
+            if (mode==='recover') {
+                void act({action:'recover',email,service});
+            } else {
+                void act({action:mode,service,email,password:field('password')});
+                (event.currentTarget.elements.namedItem('password') as HTMLInputElement).value='';
+            }
         }}>
-            <p>{m(register?'RegisterHelp':'Intro')}</p>
             <fieldset disabled={busy}>
+                {github && mode==='login' ? <>
+                    <div className="xb-github-row">
+                        <button type="button" id="xb-github" onClick={()=>void act({action:'github'})}>
+                            {m('GitHubSignIn')}
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3.5 12.5l9-9m-7 0h7v7"/>
+                            </svg>
+                        </button>
+                        <p>{m('GitHubHelp')}</p>
+                    </div>
+                    <div className="xb-email-heading">{m('EmailExisting')}</div>
+                </> : <p>{m(authLabels[mode].intro)}</p>}
                 <div className="xb-fields">
                     <label>{m('Email')}<input type="email" name="email" required id="xb-email" autoComplete="username" placeholder="you@example.com"/></label>
-                    <label>{m('Password')}<input type="password" name="password" required id="xb-password" minLength={register?8:1}
-                        autoComplete={register?'new-password':'current-password'}/></label>
+                    {mode!=='recover' && <label>{m('Password')}<input key={mode} type="password" name="password" required id="xb-password"
+                        minLength={mode==='signup'?8:1} autoComplete={mode==='signup'?'new-password':'current-password'}/></label>}
                 </div>
-                <details open={advanced || !service.url} onToggle={e=>setAdvanced(e.currentTarget.open)}>
+                <details open={advanced || state.customService} onToggle={e=>setAdvanced(e.currentTarget.open)}>
                     <summary>{m('Project')}</summary>
                     <p>{m('Trust')}</p>
                     <div className="xb-fields">
-                        <label>Project URL<input id="xb-url" name="url" type="url" required defaultValue={service.url}
+                        <label>Project URL<input id="xb-url" name="url" type="url" required defaultValue={service.url} onChange={serviceChanged}
                             autoComplete="off" spellCheck={false} placeholder="https://….supabase.co"/></label>
-                        <label>Publishable key<input id="xb-key" name="key" type="text" required defaultValue={service.key}
+                        <label>Publishable key<input id="xb-key" name="key" type="text" required defaultValue={service.key} onChange={serviceChanged}
                             autoComplete="off" spellCheck={false} placeholder="sb_publishable_…"/></label>
                     </div>
                 </details>
                 <div className="xb-actions">
-                    <button className="primary" id="xb-login" type="submit">{m(register?'Register':'Login')}</button>
-                    <button type="button" onClick={()=>setRegister(!register)}>{m(register?'Existing':'Register')}</button>
+                    <button className="primary" id="xb-login" type="submit" disabled={mode!=='login' && cooldown}>
+                        {m(authLabels[mode].submit)}
+                    </button>
+                    {(!github || mode!=='login') && <button type="button" id="xb-account-mode" onClick={()=>changeMode(mode==='login'?'signup':'login')}>
+                        {m(mode==='login'?'Register':'Existing')}
+                    </button>}
+                    {mode==='login' && <button type="button" id="xb-forgot" className="signout"
+                        onClick={()=>changeMode('recover')}>{m('Forgot')}</button>}
                 </div>
+                {mode!=='login' && cooldown && <p role="status">{m('Cooldown')}</p>}
             </fieldset>
         </form> : <fieldset disabled={busy}>
             <div className="xb-choices">
@@ -200,8 +261,8 @@ export default function CloudSync() {
             </div>
         </fieldset>}
         <div aria-live="polite">
-            {progress ? null : busy ? <p role="status">{m('Busy')}</p> : error ?
-                <p role="alert">{m(error) || m('LOCAL')}</p> : state.verify && <p role="status">{m('Verify')}</p>}
+            {progress ? null : busy ? <p role="status">{m(working==='github'?'GitHubWait':'Busy')}</p> : error ?
+                <p role="alert">{m(error) || m('LOCAL')}</p> : !email && notice && <p role="status">{m(notice)}</p>}
         </div>
     </section>;
 }

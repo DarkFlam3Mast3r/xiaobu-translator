@@ -1,19 +1,21 @@
-# 小布翻译 6.2.1
+# 小布翻译 6.3.0
 
 小布翻译在可可翻译 5.11.0 的开源代码上增加了本地查询记录和生词本统计。工具栏和页面品牌使用原创的蓝眼布偶猫图标，主界面采用奶油色、浅蓝和深咖色。项目沿用上游 GPL-3.0 许可。PDF 阅读器来自同版本安装包，随文件保留其许可证。[上游版本](https://github.com/chunibyocola/sc-translator-crx/releases)
 
 ## 更新与开始使用
 
-- **从小布 5.11.2、6.1.0、6.1.1、6.1.2 或 6.2.0 升级**　沿用原来的 `build` 文件夹，在 `chrome://extensions/` 找到小布翻译，点击重新加载，再刷新打开的网页和扩展页。新版保留原有 IndexedDB 数据，在第 5 版增加同步状态和待处理队列。升级后请勿直接用旧版本打开该数据库。卸载扩展或从其他目录加载可能会导致原记录不可见。
-- **初次使用**　开启开发者模式，选择「加载已解压的扩展程序」，指定含有 `manifest.json` 的 `build` 目录。可可翻译的用户可先导出收藏，再在小布中选择「导入生词本」。[Chrome 加载说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
+- **从小布 5.11.2、6.1.0、6.1.1、6.1.2、6.2.0 或 6.2.1 升级**　备份生词本和查询记录后，将新版解压到原扩展目录（源码构建使用原 `build` 文件夹），在 `chrome://extensions/` 找到小布翻译，点击重新加载，再刷新打开的网页和扩展页。新版保留原有 IndexedDB 数据，在第 5 版增加同步状态和待处理队列。升级后请勿直接用旧版本打开该数据库。卸载扩展或从其他目录加载可能会导致原记录不可见。
+- **初次使用**　开启开发者模式，选择「加载已解压的扩展程序」，指定直接含有 `manifest.json` 的目录。可可翻译的用户可先导出收藏，再在小布中选择「导入生词本」。[Chrome 加载说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
 - **想看原句**　从「查询记录」点「记录与隐私」，开启「保存选中词所在的原句」。开关默认关闭，只影响之后的查询。选区在同一段正文文本节点内时，可提取附近原句。跨多个标签、输入框和部分阅读器可能只有来源链接。
 
 ## 账号与云同步
 
-云同步默认关闭。只有「合并并开启同步」会启动第一次数据传输。原有文件导入导出和 Chrome 自带的设置同步仍独立可用。使用小布个人版时项目已预填。自行构建的版本请先按下文部署，核实项目归属后再输入账号。
+[从 GitHub Releases 下载安装包](https://github.com/DarkFlam3Mast3r/xiaobu-translator/releases/latest)，选择文件名为 `xiaobu-translator-版本号.zip` 的附件。6.3.0 的安装包已经配置好小布云服务，无需填写 Supabase 地址或密钥。GitHub 自动生成的 Source code 是源码，构建时默认使用自建配置。
 
-1. 在「设置 → 账号与云同步」选择「注册小布账号」。使用邮箱和单独的小布密码。Supabase 控制台的账号与小布账号分开，管理员密码不用于小布登录。
-2. [Supabase 默认发信服务](https://supabase.com/docs/guides/auth/auth-smtp)只向项目团队成员邮箱发信，并有频率限制。点击邮件确认链接。看到「邮箱确认完成」后关闭页面，回到插件用密码登录。插件使用 PKCE，验证结果页不交换会话，不会自动登录或开启同步。请勿分享邮件链接。
+云同步默认关闭。文件导入导出和 Chrome 自带的设置同步仍可单独使用。
+
+1. 打开「设置 → 账号与云同步」。新用户点「使用 GitHub 登录」，在 GitHub 窗口核对应用 **Xiaobu Translate** 并授权。请使用有已验证邮箱的 GitHub 账号。首次登录会创建小布账号，取消后仍可在本机使用。
+2. **已有小布邮箱账号的用户**可直接在下方用原邮箱和小布密码登录。如忘记密码，选择「忘记密码」并按邮件提示操作。GitHub 邮箱和原账号邮箱不同时，可能进入另一个账号。要取回旧数据，请两台电脑都用原账号登录。
 3. 核对本机词卡和查询数量，建议先分别导出备份。选择生词本、查询记录或通用设置，点「合并并开启同步」。第二台设备使用同一项目和同一账号，重复确认。每个 Chrome 用户配置在首次开启后绑定一个云账号。如需为另一人使用，请另建 Chrome 用户配置。
 4. 自动模式下，修改后约 30 秒触发一次合并，浏览器运行期间约每 5 分钟检查一次。休眠、断网、限流时会推迟，可手动「立即同步」。调整选项后需「保存并同步」。暂停和退出会停止传输，保留本机数据。退出清除扩展保存的登录会话。重新开启会处理暂停期间的改动。
 5. 本机和云端双向合并。查询按事件 ID 去重，次数由历史计算。笔记同时编辑时保留两个版本，标签按增删合并，复习取答题时间较新的结果。偏好按字段合并，同一字段冲突采用云端值。删除也会同步，删除与旧修改冲突时优先保留删除状态，云端保留标识和版本以防旧设备恢复记录。同步不能代替独立备份。
@@ -31,11 +33,26 @@
 
 **范围和隐私**　词卡含词条、译文、标签、笔记和复习进度，历史含查询原文、时间、翻译源和精简译文。勾选原句和来源才包含已保存的相应信息。网址去掉用户名、密码、查询参数和片段，路径和标题仍可能泄露私人内容。关闭某一项只停止后续同步，不清除先前的云端数据。能识别来源的本机记录遵循排除网站设置。通用设置只传输允许列表内的偏好，排除第三方服务密钥、自定义服务、页面缓存、隐私开关与自定义 CSS。「仅本机翻译与朗读」仅限制翻译和语音，请单独控制云同步。数据在项目数据库内按登录用户隔离，项目管理员仍可访问明文。只使用自己信任的项目。
 
-**自行部署**　使用单独的 Supabase 项目，在 SQL Editor 中运行 [sync.sql](supabase/sync.sql)。保持邮箱验证开启。展开设置中的「Supabase 项目」，填写项目 URL 与 `sb_publishable_` 开头的客户端公开键。也可在构建前创建被 Git 忽略的 `config/cloud.local.json`，包含 `url` 和 `key` 两个字符串。构建会把这两项写入扩展，分享个人版前请确认使用范围。发布通用版时移走个人配置并重新构建。禁止使用数据库密码、secret key 或 service_role。无需 Vercel 服务器。
+### 自建同步服务
 
-**配置邮箱确认页**　自建项目请在发出第一封注册邮件前设置 [Supabase 的 Site URL](https://supabase.com/docs/guides/auth/redirect-urls)。准备好 `config/cloud.local.json` 后运行 `node scripts/prepare-auth-page.cjs`，只部署生成的 `auth-page-build/` 中的五个文件到自己的 Vercel 项目。构建脚本仅接受 Supabase 项目地址和可公开的 Publishable key，限定网页只能请求该项目的用户信息与退出接口。将稳定的 HTTPS 域名填到 Authentication → URL Configuration → Site URL，保存后重新打开设置核对。默认的 `localhost:3000` 仅适用于本地开发。请保持邮箱验证开启。
+1. 创建独立的 Supabase 项目，在 SQL Editor 运行 [sync.sql](supabase/sync.sql)，保持邮箱验证开启。自建项目使用「高级设置 · 自建 Supabase」填写项目 URL 和 `sb_publishable_` 开头的公开键。只向自己信任的项目提交登录信息。
+2. 需要预填服务或部署登录页时，在构建前创建被 Git 忽略的 `config/cloud.local.json`。填入 `url` 和 `key`。仅在配置 GitHub 登录时添加 `githubBridge`。示例中的占位符需全部替换。三项都会编入扩展，严禁填写数据库密码、GitHub 客户端密钥、Supabase secret key 或 service_role。
 
-注册确认和密码重置使用同一站点。普通访问与注册确认不发送账号请求。Supabase 的密码重置邮件使用默认隐式回跳。验证重置会话有效后，页面才允许设置新密码。新密码由浏览器直接提交给项目的 Supabase Auth。请勿将邮件链接或登录凭据发给其他人。它会从浏览器地址栏清除回跳参数，不传给第三方。托管方仍会接收到首次 HTTP 请求的 URL。页面展示不能代替身份验证，账号状态以 Supabase Auth 为准。切换站点之前发出的邮件可能仍指向旧网址。如先前已完成邮箱确认，直接回到小布登录即可。
+```json
+{
+  "url": "https://PROJECT_REF.supabase.co",
+  "key": "sb_publishable_REPLACE_WITH_YOUR_PUBLISHABLE_KEY",
+  "githubBridge": "https://your-site.example/github.html"
+}
+```
+
+3. 运行 `node scripts/prepare-auth-page.cjs`。将生成的 `auth-page-build/` 中的七个文件部署到独立的 Vercel 项目。把稳定的 HTTPS 站点根地址填入 [Supabase 的 Site URL](https://supabase.com/docs/guides/auth/redirect-urls)，保存后重新核对。生产环境请勿使用默认的 `localhost:3000`。
+4. 使用 GitHub 登录时，按 [Supabase GitHub 登录指南](https://supabase.com/docs/guides/auth/social-login/auth-github) 新建 OAuth App。GitHub 的回调地址使用 Supabase 控制台给出的 `https://PROJECT_REF.supabase.co/auth/v1/callback`。在 Supabase 的 GitHub 提供商设置中填写 Client ID 和 Client Secret，启用提供商，保持「允许无邮箱用户」关闭。扩展中的 `githubBridge` 指向第 3 步站点的 `/github.html`。运行 `npm run build` 并重新加载扩展。命令行和仓库都无需保存 GitHub 客户端密钥。
+5. 只用邮箱登录时省略 `githubBridge`，自建项目可通过「注册小布账号」注册并确认邮件。向项目团队以外的用户发验证或重置邮件前，请先[配置 SMTP](https://supabase.com/docs/guides/auth/auth-smtp)。
+
+**GitHub 授权和回跳**　小布使用 Chrome 的 `identity` 权限打开授权窗口，请求 GitHub 的 `user:email` 权限，不请求仓库权限。一次性授权码通过回跳页转回发起登录的扩展。用于换码的 PKCE 校验串留在扩展内。扩展只保存小布的 Supabase 会话，不保存 GitHub 访问令牌。托管商能看到首次请求中的扩展 ID、随机值和一次性授权码。请勿分享完整回跳链接。
+
+**邮箱确认与找回密码**　注册确认和密码重置使用同一站点。普通访问与注册确认不发送账号请求。Supabase 的密码重置邮件使用默认隐式回跳。验证重置会话有效后，页面才允许设置新密码。新密码由浏览器直接提交给项目的 Supabase Auth。请勿将邮件链接或登录凭据发给其他人。它会从浏览器地址栏清除回跳参数，不传给第三方。托管方仍会接收到首次 HTTP 请求的 URL。页面展示不能代替身份验证，账号状态以 Supabase Auth 为准。切换站点之前发出的邮件可能仍指向旧网址。如先前已完成邮箱确认，直接回到小布登录即可。
 
 ## 阅读与复习
 
@@ -79,7 +96,7 @@ npm run test:chrome
 
 ### 云同步回归测试
 
-在 PowerShell 中设置 `$env:XIAOBU_CLOUD_TEST='1'` 后运行 `npm run test:chrome`，可用两份隔离的扩展和模拟服务验证登录、授权、离线重试、跨端增删和退出。测试不会访问真实项目。恢复普通测试前请清除该变量。
+在 PowerShell 中设置 `$env:XIAOBU_CLOUD_TEST='1'` 后运行 `npm run test:chrome`，可用两份隔离的扩展和模拟服务验证登录、授权、离线重试、跨端增删和退出。测试通过本地模拟服务运行。带 GitHub 配置的构建需同时设置 `$env:XIAOBU_PUBLIC_PRESET='1'`，会额外校验登录、取消和 PKCE 换码。如需验证已部署的回跳页，可额外设置 `$env:XIAOBU_LIVE_BRIDGE='1'`，只向该页发送临时扩展 ID、随机值和模拟授权码。恢复普通测试前请清除这些变量。
 
 ### 旧版升级回归测试
 

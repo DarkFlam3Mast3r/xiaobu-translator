@@ -1,6 +1,6 @@
 {
   "name": "xiaobu-translator",
-  "version": "6.2.1",
+  "version": "6.3.0",
   "private": true,
   "description": "Xiaobu Translate with local lookup history and a vocabulary list.",
   "scripts": {

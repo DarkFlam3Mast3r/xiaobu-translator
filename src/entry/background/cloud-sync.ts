@@ -1,12 +1,13 @@
 import db, { DB_STORE_COLLECTION as WORDS, DB_STORE_LOOKUP_HISTORY as HISTORY, readRequest } from '../../public/sc-indexed-db';
 import { readPrivacy } from '../../public/lookup-policy';
 import { defaults, projectSettings, type Scope } from '../../public/cloud/model';
-import { authRequest, connect, endpoint, revoke, type Service, type Session, type CloudApi } from '../../public/cloud/client';
+import { authRequest, connect, endpoint, githubLogin, requestRecovery, revoke, type Service, type Session, type CloudApi } from '../../public/cloud/client';
 import { enableSync, pendingCount, readMeta, syncRecords, writeMeta } from '../../public/cloud/engine';
 import { preferencesPending, syncPreferences } from '../../public/cloud/preferences';
 import type { CloudState, Command, SyncProgress } from '../../public/cloud/protocol';
 
 declare const __XB_SERVICE__: Service;
+declare const __XB_GITHUB_BRIDGE__: string;
 type Profile = {
     service:Service; session:Session; scope:Scope; auto:boolean; enabled:boolean; last?:number; error?:string;
 };
@@ -15,7 +16,7 @@ const save = (value?:Profile) => writeMeta('session',value);
 const periodic = 'xb-cloud-periodic';
 const soon = 'xb-cloud-soon';
 const owner = (p:Profile) => p.service.url + ':' + p.session.uid;
-const errorCode = (e:unknown) => e instanceof Error && /^(CONFIG|NETWORK|SERVER|LIMIT|LOGIN|SIGNUP|EXPIRED|ACCOUNT|SCOPE|SCHEMA|INVALID_DATA|CONFLICT)$/.test(e.message) ? e.message : 'LOCAL';
+const errorCode = (e:unknown) => e instanceof Error && /^(CONFIG|NETWORK|SERVER|LIMIT|LOGIN|GITHUB|GITHUB_CANCELLED|SIGNUP|MAIL_CONFIG|MAIL_FAILED|UNCONFIRMED|EXPIRED|ACCOUNT|SCOPE|SCHEMA|INVALID_DATA|CONFLICT)$/.test(e.message) ? e.message : 'LOCAL';
 
 // Publish invalidations only. The same options-page guard protects snapshots
 // during a sync and at rest. A worker restart cannot leave a stale busy flag.
@@ -35,8 +36,10 @@ async function state(error?:string,verify=false):Promise<CloudState> {
     const [words,history] = await db.withTransaction([WORDS,HISTORY],'readonly',tx=>Promise.all([
         readRequest(tx.objectStore(WORDS).count()), readRequest(tx.objectStore(HISTORY).count())
     ]));
+    const service=p?.service ?? await readMeta<Service>('service') ?? __XB_SERVICE__;
+    const customService=!service.url || service.url!==__XB_SERVICE__.url || service.key!==__XB_SERVICE__.key;
     return {
-        service:p?.service ?? await readMeta<Service>('service') ?? __XB_SERVICE__,
+        service, customService, github:!!__XB_GITHUB_BRIDGE__ && !customService,
         email:p?.session.email, enabled:!!p?.enabled, auto:p?.auto??true, scope:p?.scope??defaults,
         pending:p?.enabled?await pendingChanges(p.scope):0, progress, last:p?.last, words,history, error:error??p?.error,verify
     };
@@ -117,13 +120,26 @@ async function runSync(p:Profile,generation:number) {
 async function handle(command:Command,generation:number):Promise<CloudState> {
     const p = await profile();
     switch(command.action) {
+        case 'recover': {
+            if (p) {return state();}
+            const email=command.email.trim();
+            if (!email) {throw Error('MAIL_FAILED');}
+            await requestRecovery(endpoint(command.service),email);
+            break;
+        }
+        case 'github':
         case 'login':
         case 'signup': {
             if (p) {return state();}
-            const service = endpoint(command.service);
-            const email = command.email.trim();
-            if (!email || !command.password) {throw Error('LOGIN');}
-            const session = await authRequest(service,command.action,{email,password:command.password});
+            const service=endpoint(command.action==='github'?__XB_SERVICE__:command.service);
+            let session:Session|undefined;
+            if (command.action==='github') {
+                session=await githubLogin(service,__XB_GITHUB_BRIDGE__);
+            } else {
+                const email=command.email.trim();
+                if (!email || !command.password) {throw Error('LOGIN');}
+                session=await authRequest(service,command.action,{email,password:command.password});
+            }
             if (!session) {return state(undefined,true);}
             const next:Profile = {service,session,scope:defaults,auto:true,enabled:false};
             const bound = await readMeta<string>('owner');
@@ -185,7 +201,7 @@ chrome.runtime.onMessage.addListener((message,sender,reply) => {
     if (['pause','logout','enable'].includes(message.action)) {stop++;}
     const generation=stop;
     void serialize(()=>handle(message,generation)).catch(e=>state(errorCode(e))).then(result=>{
-        if (['pause','logout','login','signup'].includes(message.action) && !result.error && !result.verify) {notify();}
+        if (['pause','logout','login','signup','github'].includes(message.action) && !result.error && !result.verify) {notify();}
         reply(result);
     },()=>reply({error:'LOCAL'}));
     return true;

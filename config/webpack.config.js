@@ -9,6 +9,10 @@ if (personal.key && !/^sb_publishable_[A-Za-z0-9_-]{16,200}$/.test(personal.key)
 if (personal.url && !/^https:\/\/[a-z0-9]{12,36}\.supabase\.co$/.test(personal.url)) {
     throw Error('Expected a Supabase project URL');
 }
+const githubBridge=personal.githubBridge || '';
+if (githubBridge && (!personal.url || !personal.key || !/^https:\/\/[a-z0-9.-]+\/github\.html$/.test(githubBridge))) {
+    throw Error('The GitHub callback requires a configured Supabase project and an HTTPS github.html page');
+}
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const paths = require('./paths');
@@ -85,7 +89,10 @@ module.exports = (env) => {
             ],
         },
         plugins: [
-            new DefinePlugin({__XB_SERVICE__:JSON.stringify({url:personal.url||'',key:personal.key||''})}),
+            new DefinePlugin({
+                __XB_SERVICE__:JSON.stringify({url:personal.url||'',key:personal.key||''}),
+                __XB_GITHUB_BRIDGE__:JSON.stringify(githubBridge)
+            }),
             new CopyPlugin({
                 patterns: [
                     {

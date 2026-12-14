@@ -112,3 +112,28 @@ test('密码重置被拒绝时不显示成功、不暴露原始响应、允许�
     assert.equal(requests[2][1],'PUT');
     assert.equal(document.documentElement.dataset.status,'success');
 });
+
+test('GitHub 回跳只将一次性授权码交回合法的扩展地址，拒绝重定向注入和访问令牌',()=>{
+    const id='a'.repeat(32), nonce=fixture, code=fixture;
+    function redirect(query,hash='') {
+        let to,clean=false;
+        const location={pathname:'/github.html',search:'?'+new URLSearchParams(query),hash,replace:url=>{to=url;}};
+        const history={replaceState:(state,title,path)=>{assert.equal(path,'/github.html');clean=true;}};
+        const document={documentElement:{dataset:{}}};
+        runInNewContext(read('github.js'),{URLSearchParams,location,history,document});
+        assert.ok(clean);
+        return to;
+    }
+    const args={extension:id,nonce,code};
+    const full=redirect({...args,provider_token:'ignore',redirect_to:'https://evil.example/'});
+    const callback=new URL(full);
+    assert.equal(callback.origin+callback.pathname,'https://'+id+'.chromiumapp.org/github');
+    assert.deepEqual(Object.fromEntries(new URLSearchParams(callback.hash.slice(1))),{nonce,code});
+    assert.equal(callback.search,'');
+    for(const extension of ['a'.repeat(31),'evil.example','a'.repeat(32)+'@evil.example']) {
+        assert.equal(redirect({...args,extension}),undefined);
+    }
+    assert.equal(redirect({...args,nonce:'anything'}),undefined);
+    assert.ok(!String(redirect({...args,code:'evil'})).includes('evil'));
+    assert.ok(!String(redirect(args,'#access_token=never')).includes('never'));
+});

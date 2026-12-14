@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
-const { cpSync, mkdtempSync, realpathSync, rmSync, writeFileSync } = require('node:fs');
+const { cpSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } = require('node:fs');
 const { createServer } = require('node:http');
 const { tmpdir } = require('node:os');
 const { basename, dirname, join, resolve } = require('node:path');
@@ -18,6 +18,11 @@ const words = { resilient: '有韧性的', adapt: '适应', setback: '挫折', a
 
 const server = createServer(async (request, response) => {
     const url = new URL(request.url, 'http://127.0.0.1');
+    if (['/github.html','/github.js'].includes(url.pathname)) {
+        response.writeHead(200,{'Content-Type':url.pathname.endsWith('.js')?'application/javascript':'text/html; charset=utf-8'});
+        response.end(readFileSync(join(__dirname,'../auth-page',basename(url.pathname))));
+        return;
+    }
     if (request.method === 'POST' && url.pathname.startsWith('/translate/')) {
         const chunks = [];
         for await (const chunk of request) { chunks.push(chunk); }
@@ -406,7 +411,7 @@ async function main() {
     let browser = startChrome();
     try {
         if (process.env.XIAOBU_CLOUD_TEST) {
-            return await require('./chrome-cloud.cjs')({ browser, profile, testBuild, waitFor });
+            return await require('./chrome-cloud.cjs')({ browser, profile, testBuild, waitFor, base });
         }
         if (previousBuild) { cpSync(previousBuild, extensionPath, { recursive: true }); }
         console.log('Browser', (await browser.send('Browser.getVersion')).product);

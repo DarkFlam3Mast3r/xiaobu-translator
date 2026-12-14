@@ -14,6 +14,15 @@ function fakeTransport() {
         const path = url.pathname;
         self.calls.push(path);
         const json = value => new Response(JSON.stringify(value), {status:200});
+        if (path.endsWith('/recover') || path.endsWith('/signup')) {
+            const body=JSON.parse(init.body);
+            const recovering=path.endsWith('/recover');
+            if (body.email!=='test@example.org' || init.headers.Authorization ||
+                (recovering ? Object.keys(body).length!==1 : !body.password || !body.code_challenge)) {
+                return new Response(null,{status:400});
+            }
+            return json(recovering ? {} : {id:'test-user'});
+        }
         if (path.endsWith('/token')) {
             const refreshing=url.search.includes('refresh_token');
             if (refreshing && self.expire) {return new Response(null,{status:400});}
@@ -46,7 +55,45 @@ function fakeTransport() {
     };
 }
 
-module.exports = async ({browser,profile,testBuild,waitFor}) => {
+// Replace the authorization provider only. The browser still opens its real
+// identity flow and runs the deployed callback code with a synthetic, single-use code.
+function stubGithub(base) {
+    const launch=chrome.identity.launchWebAuthFlow.bind(chrome.identity);
+    const original=fetch;
+    const code=crypto.randomUUID();
+    let challenge,service;
+    chrome.identity.launchWebAuthFlow=async ({url,interactive})=>{
+        const start=new URL(url);
+        const params=start.searchParams;
+        const target=new URL(params.get('redirect_to'));
+        if (!interactive || start.pathname!=='/auth/v1/authorize' || params.get('provider')!=='github' ||
+            params.get('code_challenge_method')!=='s256' || target.pathname!=='/github.html' ||
+            target.searchParams.get('extension')!==chrome.runtime.id) {throw Error('Unexpected authorization request');}
+        challenge=params.get('code_challenge');
+        service=start.origin;
+        target.searchParams.set('code',code);
+        if (self.cancel) {target.searchParams.set('error','access_denied');}
+        // Only synthetic codes are sent, even when testing the deployed callback.
+        const callback=base ? new URL(target.pathname+target.search,base) : target;
+        return launch({url:callback.href,interactive});
+    };
+    self.fetch=async(address,init)=>{
+        const url=new URL(address);
+        if (url.origin!==service) {return original(address,init);}
+        self.calls.push(url.pathname);
+        if (url.pathname==='/auth/v1/logout') {return new Response(null,{status:204});}
+        if (url.pathname!=='/auth/v1/token' || url.search!=='?grant_type=pkce') {throw Error('Unexpected token call');}
+        const body=JSON.parse(init.body);
+        const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.code_verifier));
+        const proof=btoa(String.fromCharCode(...new Uint8Array(hash))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+        if (!challenge || challenge!==proof || body.auth_code!==code) {throw Error('Bad PKCE request');}
+        challenge=undefined;
+        return Response.json({user:{id:'test-github',email:'github-user@example.org'},
+            access_token:'fake-token',refresh_token:'fake-refresh',provider_token:'unused',expires_in:3600});
+    };
+}
+
+module.exports = async ({browser,profile,testBuild,waitFor,base}) => {
     async function device(name) {
         const path=join(profile,'device-'+name);
         cpSync(testBuild,path,{recursive:true});
@@ -71,7 +118,32 @@ module.exports = async ({browser,profile,testBuild,waitFor}) => {
             const res=await page.command('Page.captureScreenshot',{format:'png'});
             writeFileSync(join(process.env.XIAOBU_SAMPLE_DIR,title+'.png'),Buffer.from(res.data,'base64'));
         };
+        if (process.env.XIAOBU_PUBLIC_PRESET) {
+            assert.equal(await page.evaluate(()=>!document.querySelector('.xb-cloud details').open &&
+                document.querySelector('#xb-key').value.startsWith('sb_publishable_') &&
+                document.querySelector('#xb-url').value.endsWith('.supabase.co')),true,'missing release preset');
+        }
         if(name==='A') {await shot('cloud-login');}
+        if (process.env.XIAOBU_PUBLIC_PRESET) {
+            assert.equal(await page.evaluate(()=>!!document.querySelector('#xb-github') &&
+                !document.querySelector('#xb-account-mode')),true,'official release should sign up via GitHub');
+            const bridge=process.env.XIAOBU_LIVE_BRIDGE==='1' ? null : base;
+            await worker('('+stubGithub.toString()+')('+JSON.stringify(bridge)+')');
+            if (name==='A') {
+                await worker('self.cancel=true');
+                await page.evaluate(()=>document.querySelector('#xb-github').click());
+                await waitFor('cancelled sign-in',()=>page.evaluate(()=>!!document.querySelector('.xb-cloud [role="alert"]')));
+                assert.deepEqual(await worker('self.calls'),[]);
+                await worker('self.cancel=false');
+            }
+            await page.evaluate(()=>document.querySelector('#xb-github').click());
+            await waitFor('GitHub sign-in without sync',()=>page.evaluate(()=>
+                !!document.querySelector('#xb-enable') && document.querySelector('.xb-cloud header').innerText.includes('github-user@example.org')));
+            assert.deepEqual(await worker('self.calls'),['/auth/v1/token']);
+            await page.evaluate(()=>document.querySelector('.xb-cloud button.signout').click());
+            await waitFor('GitHub sign-out',()=>page.evaluate(()=>!!document.querySelector('#xb-github')));
+            await worker('self.calls=[]');
+        }
         await page.evaluate(()=>{
             const set=(id,text)=>{
                 const input=document.getElementById(id);
@@ -81,9 +153,30 @@ module.exports = async ({browser,profile,testBuild,waitFor}) => {
             set('xb-url','https://abcdefghijklmnopqrst.supabase.co');
             set('xb-key','sb_publishable_test0000000000000000');
             set('xb-email','test@example.org');
-            set('xb-password','synthetic-password');
+        });
+        await waitFor('custom server registration',()=>page.evaluate(()=>!!document.querySelector('#xb-account-mode')));
+        await page.evaluate(name=>document.querySelector(name==='A'?'#xb-account-mode':'#xb-forgot').click(),name);
+        await waitFor('mail form',()=>page.evaluate(name=>name==='A' ?
+            document.querySelector('#xb-password')?.autocomplete==='new-password' : !document.querySelector('#xb-password'),name));
+        if(name==='B') {await shot('cloud-recovery');}
+        const submit=()=>page.evaluate(()=>{
+            const password=document.querySelector('#xb-password');
+            if (password) {password.value='synthetic-password';}
             document.querySelector('#xb-login').click();
         });
+        await submit();
+        await waitFor('confirmation or password recovery notice',()=>page.evaluate(name=>{
+            const key=name==='A'?'xbCloudVerify':'xbCloudRecoverySent';
+            return !!document.querySelector('#xb-forgot') &&
+                document.querySelector('.xb-cloud').innerText.includes(chrome.i18n.getMessage(key));
+        },name));
+        assert.deepEqual(await worker('self.calls'),[name==='A'?'/auth/v1/signup':'/auth/v1/recover']);
+        await page.evaluate(()=>document.querySelector('#xb-account-mode').click());
+        await waitFor('cooldown',()=>page.evaluate(()=>!!document.querySelector('#xb-login:disabled')));
+        await page.evaluate(()=>document.querySelector('#xb-account-mode').click());
+        await waitFor('login remains available',()=>page.evaluate(()=>!!document.querySelector('#xb-login:enabled')));
+        await worker('self.calls=[]');
+        await submit();
         await waitFor('login without sync',()=>page.evaluate(()=>!!document.querySelector('#xb-enable')));
         assert.deepEqual(await worker('self.calls'),['/auth/v1/token']);
         assert.equal(await page.evaluate(()=>!!document.querySelector('#xb-password')),false);
@@ -249,5 +342,5 @@ module.exports = async ({browser,profile,testBuild,waitFor}) => {
     await a.badge('synced');
     assert.equal((await a.message('state')).pending,0);
     assert.ok(await a.worker('self.rows.some(r=>r.kind==="word" && r.payload?.text==="late")'));
-    console.log('Cloud browser test passed — alarm, late edits, progress, pending, retry, reopened options, pause, consent, private messaging, copies A/B, preferences, offline edit, delete, logout.');
+    console.log('Cloud browser test passed — '+(process.env.XIAOBU_PUBLIC_PRESET?'GitHub PKCE, cancellation, ':'')+'signup, recovery, cooldown, alarm, late edits, progress, pending, retry, reopened options, pause, consent, private messaging, copies A/B, preferences, offline edit, delete, logout.');
 };

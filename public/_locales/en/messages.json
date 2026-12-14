@@ -936,7 +936,7 @@
         "message": "American English pronunciation"
     },
     "optionsAboutBuild": {
-        "message": "Local development build with lookup history and a vocabulary list."
+        "message": "Translate selections, revisit lookups and review vocabulary. Cross-device sync is optional."
     },
     "optionsUpstreamSource": {
         "message": "Upstream ScTranslator source (GitHub)"
@@ -1091,6 +1091,24 @@
     "xbCloudLast": {
         "message": "Last successful sync"
     },
+    "xbCloudGitHubSignIn": {
+        "message": "Continue with GitHub"
+    },
+    "xbCloudGitHubHelp": {
+        "message": "Your first sign-in creates an account. Nothing syncs until you choose what to share and confirm."
+    },
+    "xbCloudGitHubWait": {
+        "message": "Continue in the GitHub window…"
+    },
+    "xbCloudEmailExisting": {
+        "message": "Already have an email account with Xiaobu?"
+    },
+    "xbCloudGITHUB_CANCELLED": {
+        "message": "The GitHub window closed or could not open. Please try again."
+    },
+    "xbCloudGITHUB": {
+        "message": "GitHub sign-in did not finish. Check that your GitHub account has a verified email, then try again."
+    },
     "xbCloudIntro": {
         "message": "Sign in on each device, then choose what to sync."
     },
@@ -1110,16 +1128,43 @@
         "message": "Back to sign in"
     },
     "xbCloudRegisterHelp": {
-        "message": "Use your Supabase team email and a separate password of at least 8 characters."
+        "message": "Use a working email and a unique password of at least 8 characters. Confirm the email before signing in."
     },
     "xbCloudProject": {
-        "message": "Supabase project"
+        "message": "Advanced · Custom Supabase project"
     },
     "xbCloudTrust": {
-        "message": "Only use a trusted project and its publishable key. Never enter a secret key."
+        "message": "Only connect to a project you trust. Use its publishable key. Never enter SMTP credentials or secret keys."
     },
     "xbCloudVerify": {
         "message": "Check your email, confirm the link and return here to sign in."
+    },
+    "xbCloudForgot": {
+        "message": "Forgot password?"
+    },
+    "xbCloudRecoveryHelp": {
+        "message": "Enter your account email. Follow the link in the email to choose a new password."
+    },
+    "xbCloudSendRecovery": {
+        "message": "Send reset link"
+    },
+    "xbCloudRecoverySent": {
+        "message": "If you have an account, check your inbox and spam folder for a reset link. Return here to sign in."
+    },
+    "xbCloudCooldown": {
+        "message": "An email was just requested. Wait a minute before trying again."
+    },
+    "xbCloudUNCONFIRMED": {
+        "message": "Open the confirmation link in your inbox before signing in."
+    },
+    "xbCloudMAIL_CONFIG": {
+        "message": "This service cannot email that address. Ask the administrator to check the SMTP settings."
+    },
+    "xbCloudMAIL_FAILED": {
+        "message": "The email request failed. Try again later."
+    },
+    "xbCloudSERVER": {
+        "message": "The service is temporarily unavailable. Please try again later."
     },
     "xbCloudWord": {
         "message": "Vocabulary"
@@ -1155,7 +1200,7 @@
         "message": "URLs omit queries and fragments. Turning an option off keeps previous uploads."
     },
     "xbCloudConsent": {
-        "message": "Selected data will merge with this account. Deletions sync too. Consider exporting a backup first."
+        "message": "The selected data will merge with your account. Deletions sync too. Project administrators can read cloud data. Export a backup first."
     },
     "xbCloudEnable": {
         "message": "Merge and enable sync"
@@ -1182,10 +1227,10 @@
         "message": "Offline. Your changes are saved locally. Retry when connected."
     },
     "xbCloudLOGIN": {
-        "message": "Check the project, email, password and email confirmation."
+        "message": "Check your email and password or request a reset link."
     },
     "xbCloudSIGNUP": {
-        "message": "Check password and mail settings, or try signing in."
+        "message": "Check the email and password. If you already have an account, sign in."
     },
     "xbCloudLIMIT": {
         "message": "Too many requests. Try again later."
