@@ -117,6 +117,19 @@ test('本机写入持久化待传标记，首传合并、离线重试、重放�
     assert.equal(pushes,sent);
     assert.equal(await pendingCount(scope),0);
     const hash=await remoteKey('word',word.text);
+    const {writeReview}=require('../src/public/vocabulary.ts');
+    const {schedule,restoreReview,fresh}=require('../src/public/study.ts');
+    const scored=await writeReview(word,schedule(undefined,'hard',Date.now(),true));
+    assert.equal(await pendingCount(scope),1);
+    await syncRecords(api,uid,scope,[]);
+    const uploaded=rows.get(hash).payload;
+    assert.deepEqual(uploaded.review,scored.review);
+    assert.equal(uploaded.review.hinted,true);
+    assert.equal(uploaded.sentence,undefined);
+    const reverted=await writeReview(scored,restoreReview(undefined,scored.review,Date.now()));
+    await syncRecords(api,uid,scope,[]);
+    assert.ok(fresh(rows.get(hash).payload.review));
+    assert.equal(rows.get(hash).payload.review.at,reverted.review.at);
     const row=rows.get(hash);
     await patchWord(word.text,{note:'local',previousNote:'old'});
     rows.set(hash,{...row,revision:++revision,payload:{...row.payload,note:'cloud'}});
@@ -414,4 +427,13 @@ test('GitHub 登录绑定扩展回调和单次随机值，PKCE 校验串仅随�
         await assert.rejects(githubLogin(service,bridge,{...identity,launchWebAuthFlow:async()=>invalid}),/GITHUB/);
     }
     assert.equal(exchanges,1);
+});
+
+test('旧设备只更新笔记时保留同一次评分的间隔和提示，接受真正较新的旧版评分',()=>{
+    const review={at:1000,due:2000,known:true,streak:0,grade:'hard',level:2,hinted:true};
+    const base=projectWord({...word,review},options);
+    const fromOlder={...base,note:'edited',review:{at:1000,due:2000,known:true,streak:0}};
+    assert.deepEqual(mergeWord(base,base,fromOlder),{...base,note:'edited'});
+    const later={...fromOlder,review:{...fromOlder.review,at:1500,due:3000}};
+    assert.deepEqual(mergeWord(base,base,later),later);
 });

@@ -1,4 +1,25 @@
 {
+    "xbPreparingVoice": {
+        "message": "正在準備發音，點擊取消"
+    },
+    "xbOtherVoice": {
+        "message": "一般朗讀來源"
+    },
+    "xbWordVoice": {
+        "message": "英語單字發音"
+    },
+    "xbVoiceLuna": {
+        "message": "Luna · 美式女聲"
+    },
+    "xbVoiceJasper": {
+        "message": "Jasper · 美式男聲"
+    },
+    "xbVoiceClassic": {
+        "message": "沿用舊版"
+    },
+    "xbWordVoiceHint": {
+        "message": "單字在本機合成，首次播放需短暫載入。點下方喇叭試聽兩種字尾。"
+    },
     "extName": {
         "message": "小布翻譯"
     },
@@ -1246,5 +1267,68 @@
     },
     "xbCloudLOCAL": {
         "message": "操作未完成。本機資料仍在，請稍後重試。"
-    }
+    },
+    "xbStudyToday": { "message": "Today’s review · {0}" },
+    "xbStudyLeft": { "message": "{0} left in this round" },
+    "xbStudyDueCount": { "message": "{0} due" },
+    "xbStudyFreshCount": { "message": "{0} new" },
+    "xbStudyEstimate": { "message": "~{0} min" },
+    "xbStudyStart": { "message": "Start review" },
+    "xbStudyResume": { "message": "Resume" },
+    "xbStudyNext": { "message": "Next round" },
+    "xbStudyWait": { "message": "Next review · {0}" },
+    "xbStudyPlan": { "message": "This round" },
+    "xbStudyAll": { "message": "All words" },
+    "xbStudyFilter": { "message": "Current filter" },
+    "xbStudyFrequent": { "message": "Frequent lookups" },
+    "xbStudyNew": { "message": "New" },
+    "xbStudyLate": { "message": "{0} d late" },
+    "xbStudyDue": { "message": "Due" },
+    "xbStudyRetry": { "message": "Retry" },
+    "xbStudyTomorrow": { "message": "Tomorrow" },
+    "xbStudyLater": { "message": "Today {0}" },
+    "xbStudyMinutes": { "message": "In 10 min" },
+    "xbStudyDays": { "message": "In {0} days" },
+    "xbStudyFreq": { "message": "{1} times in {0} days" },
+    "xbStudyEmptySource": { "message": "No source saved" },
+    "xbStudyBacklog": { "message": "{0} more for the next round" },
+    "xbStudyWeek": { "message": "Next 7 days" },
+    "xbStudyScheduled": { "message": "{0} scheduled" },
+    "xbStudyEmptyDay": { "message": "Nothing scheduled yet" },
+    "xbStudyUnsaved": { "message": "Unsaved · 30 days" },
+    "xbStudyEmptySuggest": { "message": "Unsaved words looked up on 3 or more separate days in the past 30 days appear here." },
+    "xbStudySuggest": { "message": "Show frequently looked up, unsaved words" },
+    "xbStudyNextTime": { "message": "Next review" },
+    "xbStudyLast": { "message": "Last review" },
+    "xbStudyThirty": { "message": "Past 30 days" },
+    "xbStudyTry": { "message": "Preview intervals" },
+    "xbStudyNoChange": { "message": "Preview only" },
+    "xbStudyAssume": { "message": "“{1}” {0}, then recall without help" },
+    "xbStudyNow": { "message": "now" },
+    "xbStudyClose": { "message": "Close" },
+    "xbStudyBack": { "message": "Back to plan" },
+    "xbStudyUndo": { "message": "Undo" },
+    "xbStudyFirst": { "message": "First review" },
+    "xbStudyHint": { "message": "Show context" },
+    "xbStudySpace": { "message": "Space" },
+    "xbStudyRecall": { "message": "Recall the meaning before reading the sentence." },
+    "xbStudyNoHint": { "message": "Recall the meaning. No sentence was saved." },
+    "xbStudyWithHint": { "message": "Does the original sentence help?" },
+    "xbStudyHelped": { "message": "With hint" },
+    "xbStudyPrompt": { "message": "Did you recall it before revealing the meaning?" },
+    "xbStudyPromptHint": { "message": "If the hint helped, choose Hard." },
+    "xbStudyagain": { "message": "Forgot" },
+    "xbStudyhard": { "message": "Hard" },
+    "xbStudygood": { "message": "Got it" },
+    "xbStudySkip": { "message": "Skip" },
+    "xbStudySkipped": { "message": "Skipped" },
+    "xbStudyNoMeaning": { "message": "No meaning yet. Add a note or skip this card." },
+    "xbStudyAddNote": { "message": "Add meaning to notes" },
+    "xbStudyConflict": { "message": "Card updated or deleted elsewhere. Return to the plan." },
+    "xbStudyFailed": { "message": "Could not save. Please try again." },
+    "xbStudyDone": { "message": "Reviewed · {0}" },
+    "xbStudyRules": { "message": "How it works" },
+    "xbStudyGuide": { "message": "Up to 10 per round, about 20 seconds each. Due retries come first, then other due words, then new ones. Ties favor words looked up on more days in the past 30 days." },
+    "xbStudyKeys": { "message": "Press H for context, Space to reveal, then a number to rate. Hinted words return by tomorrow. Viewing a card does not reschedule it." },
+    "xbStudyScale": { "message": "Forgot returns in 10 minutes, or tomorrow on a second miss today. Hard steps back one level and returns tomorrow. Successful recalls advance through gaps of 1, 3, 7, 14, 30 and 60 days." }
 }

@@ -15,6 +15,7 @@ export type TranslateResponse = GenericResponse<{
 }>;
 export type AudioResponse = GenericResponse<{
     dataUri: string;
+    rate?: number;
 }>;
 export type DetectResponse = GenericResponse<{
     langCode: string;
@@ -79,6 +80,9 @@ export type ChromeRuntimeMessage = GenericMessage<
         text: string;
         source: string;
     }
+> | GenericMessage<
+    typeof types.XB_WORD_AUDIO,
+    { text: string; ipa?: string; voice: 'luna' | 'jasper'; rate: number }
 > | GenericMessage<
     typeof types.SCTS_AUDIO,
     {
@@ -145,6 +149,9 @@ export const sendTranslate = async (params: { text: string, source: string, from
 
 export const sendRecordLookup = (payload: LookupInput) =>
     chromeRuntimeSendMessage<{ recorded: boolean }>({ type: types.SCTS_RECORD_LOOKUP, payload });
+
+export const sendWordAudio = (text: string, ipa: string | undefined, voice: 'luna' | 'jasper', rate: number) =>
+    chromeRuntimeSendMessage<AudioResponse>({ type: types.XB_WORD_AUDIO, payload: { text, ipa, voice, rate } });
 
 export const sendAudio = (text: string, source: string, from: string, ipa?: string) => {
     return chromeRuntimeSendMessage<AudioResponse>({ type: types.SCTS_AUDIO, payload: { text, source, from, ipa } });

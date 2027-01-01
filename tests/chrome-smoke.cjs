@@ -130,6 +130,92 @@ async function waitFor(label, check) {
     throw new Error(label + ' did not become ready' + (detail ? ': ' + detail : ''));
 }
 
+async function voiceChecks(browser, extension, page) {
+    const render = async (text,ipa,voice='luna',rate=1) => {
+        const start=Date.now();
+        const res=await page.evaluate(payload=>chrome.runtime.sendMessage({type:'XB_WORD_AUDIO',payload}),{text,ipa,voice,rate});
+        assert.ok(res?.dataUri,'No neural audio for '+text);
+        const wav=Buffer.from(res.dataUri.split(',')[1],'base64');
+        assert.equal(wav.toString('ascii',0,4),'RIFF');
+        assert.equal(wav.readUInt32LE(24),24000);
+        assert.equal(wav.readUInt32LE(40),wav.length-44);
+        const pcm=new Int16Array(wav.buffer,wav.byteOffset+44,(wav.length-44)/2);
+        assert.ok(pcm.filter(v=>Math.abs(v)>500).length>500);
+        console.log(voice,text,ipa||'',Date.now()-start+'ms',Math.round(pcm.length/24)+'ms audio');
+        return wav;
+    };
+    const save=(name,data)=>{ if(process.env.XIAOBU_SAMPLE_DIR) writeFileSync(join(process.env.XIAOBU_SAMPLE_DIR,name+'.wav'),data); };
+    await page.evaluate(()=>chrome.storage.local.set({localSpeechOnly:true}));
+    // Unpacked upgrades need not populate a newly introduced storage key.
+    // Check the actual default selection and audio, even with an absent setting.
+    if (!previousBuild) {
+        assert.equal(await page.evaluate(async()=> (await chrome.storage.local.get('englishWordVoice')).englishWordVoice),'luna');
+    }
+    const first=await render('resilient');
+    assert.ok(first.equals(await render('resilient')),'a repeated click should replay the cache');
+    save('01-resilient',first);
+    if (!process.env.XIAOBU_VOICE_TEST) {
+        await waitFor('default reading in history',()=>page.evaluate(()=>!!document.querySelector('.lookup-reading button[aria-label*="resilient"]')));
+        await page.evaluate(()=>{
+            const decode=AudioContext.prototype.decodeAudioData;
+            AudioContext.prototype.decodeAudioData=function(bytes,...args){
+                window.xbAudio=Array.from(new Uint8Array(bytes));
+                AudioContext.prototype.decodeAudioData=decode;
+                return decode.call(this,bytes,...args);
+            };
+            document.querySelector('.lookup-reading button[aria-label*="resilient"]').click();
+        });
+        await waitFor('actual pronunciation matches the offline Luna sample',()=>page.evaluate(()=>!!window.xbAudio));
+        const decoded=await page.evaluate(()=>window.xbAudio);
+        assert.ok(first.equals(Buffer.from(decoded)), 'history should use the selected Luna voice even without a saved preference');
+        await waitFor('loading indicator clears',()=>page.evaluate(()=>document.querySelector('.lookup-reading button[aria-label*="resilient"]').getAttribute('aria-busy')==='false'));
+    }
+    const verb=await render('articulate','/ɑɹˈtɪkjəˌɫeɪt/');
+    const adjective=await render('articulate','/ɑɹˈtɪkjəɫət/');
+    save('02-verb',verb);
+    save('03-adjective',adjective);
+    assert.ok(!verb.equals(adjective));
+    const male=await render('resilient',undefined,'jasper');
+    save('male',male);
+    assert.ok(!male.equals(first));
+    assert.ok(!first.equals(await render('resilient',undefined,'luna',0.75)));
+    assert.equal(await page.evaluate(async()=>!!(await chrome.runtime.sendMessage({type:'XB_WORD_AUDIO',
+        payload:{voice:'luna',text:'read',ipa:'[[bad]]',rate:1}})).code),true);
+    const settings=await browser.page(extension+'/options.html');
+    await waitFor('English voice settings',()=>settings.evaluate(()=>!!document.querySelector('option[value="jasper"]')));
+    assert.equal(await settings.evaluate(()=>document.querySelector('option[value="jasper"]').parentElement.value),'luna');
+    if (process.env.XIAOBU_SAMPLE_DIR) {
+        await settings.command('Emulation.setDeviceMetricsOverride',{width:1170,height:815,deviceScaleFactor:1,mobile:false});
+        await settings.evaluate(()=>window.scrollTo(0,document.querySelector('#audio').getBoundingClientRect().top+window.scrollY-75));
+        await delay(220);
+        const shot=await settings.command('Page.captureScreenshot',{format:'png'});
+        writeFileSync(join(process.env.XIAOBU_SAMPLE_DIR,'voices.png'),Buffer.from(shot.data,'base64'));
+    }
+    await settings.evaluate(()=>{
+        const sel=document.querySelector('option[value="jasper"]').parentElement;
+        sel.value='jasper';sel.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    await waitFor('selected voice persisted',()=>page.evaluate(async()=> (await chrome.storage.local.get('englishWordVoice')).englishWordVoice==='jasper'));
+    await settings.evaluate(()=>{
+        const decode=AudioContext.prototype.decodeAudioData;
+        AudioContext.prototype.decodeAudioData=function(bytes,...args){
+            window.heard=new DataView(bytes).getUint32(24,true);
+            return decode.call(this,bytes,...args);
+        };
+        document.querySelector('.lookup-phonetic button').click();
+    });
+    await waitFor('voice preview decoded actual offline audio',()=>settings.evaluate(()=>window.heard===24000));
+    await page.evaluate(()=>chrome.storage.local.set({localSpeechOnly:false,englishWordVoice:'luna'}));
+    await settings.command('Page.close');
+    if(process.env.XIAOBU_VOICE_TEST) {
+        for(const [i,word,ipa] of [[4,'gauge'],[5,'grit'],[6,'persevering'],[7,'read','/ˈɹɛd/'],[8,'read','/ˈɹid/'],
+            [9,'record','/ˈɹɛkɝd/'],[10,'record','/ɹɪˈkɔɹd/'],[11,'world'],[12,'ambiguous'],[13,'setback'],[14,'pronunciation']]){
+            save(String(i).padStart(2,'0')+'-'+word,await render(word,ipa));
+        }
+    }
+    console.log('Verified offline voices, readings, replay cache, rate changes, invalid input and settings preview.');
+}
+
 async function measureHistory() {
     const db = await new Promise((resolve, reject) => {
         const open = indexedDB.open('ScTranslator');
@@ -297,7 +383,7 @@ async function studyChecks(browser, extension, history, base) {
     await waitFor('saved source and matching sentence',()=>c.evaluate(()=>!!document.querySelector('.xb-context mark')));
     assert.equal(await c.evaluate(()=>document.querySelector('.tags__item')?.textContent.trim()),'阅读');
     await shoot(c,'vocabulary');
-    await setOptions({localSpeechOnly:true});
+    await setOptions({localSpeechOnly:true,englishWordVoice:'classic'});
     const speechFailure=await c.evaluate(async()=>{
         const speech=window.speechSynthesis;
         const voices = speech.getVoices;
@@ -311,20 +397,59 @@ async function studyChecks(browser, extension, history, base) {
             && !document.querySelector('.xb-word-title [role="alert"]');
     });
     assert.equal(speechFailure,true,'Absent local voice should show an error and allow retry');
-    await setOptions({localSpeechOnly:false});
+    await setOptions({localSpeechOnly:false,englishWordVoice:'luna'});
+    const clickStudy=async selector=>c.evaluate(s=>document.querySelector('.xb-study '+s).click(),selector);
+    const pressStudy=async (key,code)=>{
+        for (const type of ['keyDown','keyUp']) {await c.command('Input.dispatchKeyEvent',{type,key,code});}
+    };
+    const waitStudy=async selector=>waitFor('study '+selector,()=>c.evaluate(s=>!!document.querySelector('.xb-study '+s),selector));
+    await size(c,1260,880);
     await c.evaluate(()=>document.querySelector('.xb-review').click());
-    await waitFor('hidden answer',()=>c.evaluate(()=>!!document.querySelector('.xb-study .reveal')));
+    await waitStudy('.start');
+    assert.equal(await c.evaluate(()=>document.querySelectorAll('.xb-study .entry').length),2);
+    await shoot(c,'review-plan-filtered');
+    await clickStudy('.entry');
+    await waitStudy('dialog[open] .simulation');
+    await clickStudy('.sim-opts button');
+    await waitFor('ten minute preview',()=>c.evaluate(()=>document.querySelector('.simulation .path small').textContent.includes('10')));
+    await clickStudy('.mhead button');
+    await clickStudy('.start');
+    await waitStudy('.reveal');
     assert.equal(await c.evaluate(()=>document.querySelector('.xb-study progress').max),2);
-    assert.ok(await c.evaluate(()=>!!document.querySelector('.xb-study .xb-context mark')));
-    await c.evaluate(()=>document.querySelector('.xb-study .reveal').click());
-    await waitFor('revealed',()=>c.evaluate(()=>!!document.querySelector('.xb-study h2')));
-    await shoot(c,'review');
-    await c.evaluate(()=>document.querySelector('.xb-study button.primary').click());
+    assert.equal(await c.evaluate(()=>!!document.querySelector('.xb-study .xb-context')),false);
+    await shoot(c,'review-recall');
+    await pressStudy('h','KeyH');
+    await waitStudy('.xb-context mark');
+    await pressStudy(' ','Space');
+    await waitStudy('.grades');
+    assert.equal(await c.evaluate(()=>document.querySelectorAll('.rate').length),2);
+    await pressStudy('3','Digit3');
+    assert.equal(await c.evaluate(()=>document.querySelector('.xb-study progress').value),0);
+    await pressStudy('2','Digit2');
     await waitFor('next word',()=>c.evaluate(()=>document.querySelector('.xb-study progress')?.value===1));
+    await clickStudy('.undo');
+    await waitStudy('.grades');
+    assert.equal(await c.evaluate(()=>document.querySelector('.xb-study progress').value),0);
+    await clickStudy('[data-grade=again]');
+    await waitStudy('.undo');
+    await clickStudy('.back');
+    await waitStudy('.start');
+    await clickStudy('.start');
+    await waitStudy('.reveal');
+    await clickStudy('.reveal');
+    await waitStudy('[data-grade=good]');
+    await shoot(c,'review');
+    await pressStudy('3','Digit3');
+    await waitStudy('.summary');
+    assert.equal(await c.evaluate(()=>document.querySelectorAll('.result').length),2);
+    await clickStudy('.undo');
+    await waitStudy('.grades');
+    assert.deepEqual(await count(),[10,3],'Review should not generate queries');
     await c.command('Page.reload');
     await waitFor('ready daily review after reload',()=>c.evaluate(()=>!!document.querySelector('.xb-review:enabled')));
     await c.evaluate(()=>document.querySelector('.xb-review').click());
-    await waitFor('persisted review',()=>c.evaluate(()=>document.querySelector('.xb-study progress')?.max===2));
+    await waitStudy('.start');
+    assert.equal(await c.evaluate(()=>document.querySelectorAll('.xb-study .entry').length),2);
     await setOptions({localTranslationOnly:true});
     assert.equal(await history.evaluate(async()=>!!(await chrome.runtime.sendMessage({type:'SCTS_TRANSLATE',
         payload:{text:'blocked',from:'en',to:'zh-CN',source:'fixture-a'}})).code),true);
@@ -388,17 +513,122 @@ async function studyChecks(browser, extension, history, base) {
     await verifyReadings(c,'.xb-word-title .lookup-phonetic button');
     await shoot(c,'vocabulary-multi');
     await c.evaluate(()=>document.querySelector('.xb-review').click());
+    await waitStudy('.start');
+    await clickStudy('.start');
     await waitFor('review with new term',()=>c.evaluate(()=>!!document.querySelector('.xb-study h1')));
     for(let i=0;i<4;i++){
         const title=await c.evaluate(()=>document.querySelector('.xb-study h1')?.textContent);
         if(title==='articulate'){break;}
         await c.evaluate(()=>document.querySelector('.xb-study .reveal').click());
         await waitFor('answer for previous word',()=>c.evaluate(()=>!!document.querySelector('.xb-study h2')));
-        await c.evaluate(()=>document.querySelector('.xb-study button.primary').click());
+        await c.evaluate(()=>document.querySelector('.xb-study [data-grade=good]').click());
         await waitFor('next term',()=>c.evaluate(term=>document.querySelector('.xb-study h1')?.textContent!==term,title));
     }
     await verifyReadings(c,'.xb-study .lookup-phonetic button');
     await shoot(c,'review-multi');
+    // A deterministic, disposable dataset for article-free prompts, the week chart and suggestions.
+    await c.evaluate(async()=>{
+        const db=await new Promise(resolve=>{const req=indexedDB.open('ScTranslator');req.onsuccess=()=>resolve(req.result);});
+        const tx=db.transaction(['collection','lookup-history'],'readwrite');
+        const cards=tx.objectStore('collection'), events=tx.objectStore('lookup-history');
+        const now=Date.now();
+        const day=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return d.setHours(0,0,0,0);};
+        const vocab=[
+            ['resilient','有韧性的，能迅速恢复的',-2,5],['articulate','清楚地表达',-1,4],['setback','挫折',0,3],
+            ['insight','洞察',0,2],['gauge','判断',null,2],['persevere','坚持不懈',null,1],
+            ['adapt','适应',1,1],['withdraw','撤回',1,1],['subtle','微妙的',2,1],['embrace','拥抱',4,1],
+            ['persist','持续',4,1],['overlook','忽视',4,1],['clarify','澄清',5,1],['consistent','一致的',7,1],
+            ['assume','假定',7,1],['ambiguous','模棱两可的',undefined,4],['deliberate','有意的',undefined,3]
+        ];
+        for(const [i,[text,meaning,due,days]] of vocab.entries()){
+            const result={text,from:'en',to:'zh-CN',result:[meaning]};
+            const origin={pageUrl:'https://reading.example/'+i%2,pageTitle:i%2?'The art of listening':'Learning to begin again',
+                createdAt:day(-12),sentence:i===0?'A resilient team can change its plans without losing sight of its goal.':undefined};
+            if(due!==undefined){
+                cards.put({text,date:day(-12),translations:[{source:'fixture-a',translateRequest:{status:'finished',result}}],
+                    ...(i!==5&&{origin}),...(i===0&&{note:'也可以形容人或经济。'}),
+                    ...(due!==null&&{review:{at:day(due-3),due:day(due),known:true,streak:2}})});
+            }
+            for(let d=0;d<days;d++) {
+                events.put({...origin,createdAt:day(-d),text,source:'fixture-a',context:'page',result,
+                    site:'reading.example',id:'history-'+text+'-'+d});
+            }
+        }
+        await new Promise((ok,fail)=>{tx.oncomplete=ok;tx.onabort=fail;});db.close();
+    });
+    await c.command('Page.reload');
+    await waitFor('reopen latest plan',()=>c.evaluate(()=>!!document.querySelector('.xb-review:enabled')));
+    await c.evaluate(()=>document.querySelector('.xb-review').click());
+    await waitStudy('.sug .mini');
+    await waitFor('six due words',()=>c.evaluate(()=>document.querySelectorAll('.xb-study .entry').length===6));
+    assert.deepEqual(await c.evaluate(()=>[...document.querySelectorAll('.xb-study .chart b')].map(el=>Number(el.textContent))),[2,1,0,3,1,0,2]);
+    await size(c,1280,899);await shoot(c,'review-plan');
+    await clickStudy('.chart button');await waitStudy('dialog[open] .peek');
+    assert.equal(await c.evaluate(()=>document.querySelectorAll('dialog .peek').length),2);
+    await clickStudy('.mhead button');
+    await clickStudy('.entry');await waitStudy('dialog[open] .simulation');
+    await shoot(c,'review-dates');
+    await clickStudy('.mhead button');
+    for(const width of [360,390,740,1024]){
+        await size(c,width,840);
+        await delay(80);
+        assert.ok(await c.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),
+            'study page must fit the viewport excluding its vertical scrollbar at '+width);
+    }
+    await size(c,390,850);await shoot(c,'review-mobile');
+    await clickStudy('.sug .mini');
+    await waitFor('suggested word was saved',()=>c.evaluate(()=>document.querySelectorAll('.xb-study .entry').length===7 &&
+        document.querySelectorAll('.xb-study .sug').length===1));
+    await clickStudy('.planbar button:last-child');await waitStudy('dialog[open] input');
+    await clickStudy('dialog input');await clickStudy('.mhead button');
+    assert.equal(await c.evaluate(()=>!!document.querySelector('.xb-study .sug')),false);
+    await size(c,1250,880);
+    await clickStudy('.start');await waitStudy('.reveal');
+    await clickStudy('.reveal');await waitStudy('[data-grade=good]');
+    await shoot(c,'review-answer');
+    // Simulate a later grade committed from a second window.
+    await c.evaluate(async()=>{
+        const db=await new Promise(resolve=>{const req=indexedDB.open('ScTranslator');req.onsuccess=()=>resolve(req.result);});
+        const tx=db.transaction('collection','readwrite'),store=tx.objectStore('collection');
+        const req=store.get(document.querySelector('.xb-study h1').textContent);
+        req.onsuccess=()=>store.put({...req.result,review:{at:Date.now(),due:Date.now()+600000,streak:0,known:false}});
+        await new Promise((ok,fail)=>{tx.oncomplete=ok;tx.onabort=fail;});db.close();
+    });
+    await clickStudy('[data-grade=good]');await waitStudy('[role=alert]');
+    await clickStudy('.back');await waitStudy('.start');
+    await waitFor('conflicting word deferred',()=>c.evaluate(()=>document.querySelectorAll('.xb-study .entry').length===6));
+    await clickStudy('.start');await waitStudy('.reveal');
+    assert.ok(await c.evaluate(()=>!document.querySelector('.xb-study .hint')));
+    // Empty imported cards can be skipped for this visit without fake progress.
+    await c.evaluate(async()=>{
+        const db=await new Promise(resolve=>{const req=indexedDB.open('ScTranslator');req.onsuccess=()=>resolve(req.result);});
+        const tx=db.transaction('collection','readwrite');
+        tx.objectStore('collection').put({text:'untranslated',date:Date.now(),translations:[],
+            origin:{pageTitle:'Empty',pageUrl:'https://reading.example/empty',createdAt:Date.now()}});
+        await new Promise((ok,fail)=>{tx.oncomplete=ok;tx.onabort=fail;});db.close();
+    });
+    await c.command('Page.reload');
+    await waitFor('empty import ready',()=>c.evaluate(()=>!!document.querySelector('.xb-review:enabled')));
+    await c.evaluate(()=>document.querySelector('.xb-review').click());
+    await waitStudy('.start');
+    await c.evaluate(()=>{
+        const select=document.querySelector('.xb-study select');
+        select.value='https://reading.example/empty';
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    await waitFor('only empty card selected',()=>c.evaluate(()=>document.querySelectorAll('.xb-study .entry').length===1));
+    await clickStudy('.start');await waitStudy('.reveal');await clickStudy('.reveal');
+    await waitStudy('.gradebox .hintbtn');
+    assert.equal(await c.evaluate(()=>document.querySelectorAll('.rate').length),0);
+    await clickStudy('.gradebox .hintbtn');await waitStudy('.summary');
+    await clickStudy('.back');await waitStudy('.blank');
+    assert.equal(await c.evaluate(async()=>{
+        const db=await new Promise(resolve=>{const req=indexedDB.open('ScTranslator');req.onsuccess=()=>resolve(req.result);});
+        const get=db.transaction('collection').objectStore('collection').get('untranslated');
+        const card=await new Promise(resolve=>{get.onsuccess=()=>resolve(get.result);});db.close();return !!card.review;
+    }),false);
+    console.log('Review plan passed: ungraded skip, hints, keyboard, undo, session resume, week chart, 4 widths, suggestions, concurrent grade protection.');
+
     await setOptions({localSpeechOnly:false});
     console.log('Checked separate IPA playback in the panel, history, saved words and review.');
     console.log('Chrome study checks passed: safe sync, privacy, context, exclusion, undo, quick tags, article filters, voice errors, local-only and scheduled review.');
@@ -421,6 +651,7 @@ async function main() {
         await waitFor('lookup history and default settings', async () => history.evaluate(async () =>
             !!document.querySelector('.lookup-filters') && !!(await chrome.storage.local.get('multipleTranslateSourceList')).multipleTranslateSourceList));
         assert.equal(await history.evaluate(() => chrome.runtime.getManifest().homepage_url), undefined);
+        if(process.env.XIAOBU_VOICE_TEST) { return await voiceChecks(browser,extension,history); }
         await waitFor('lookup history entry in toolbar context menu', () => history.evaluate(async () => {
             await chrome.contextMenus.update('action_open_lookup_history', { visible: true });
             return true;
@@ -477,6 +708,10 @@ async function main() {
             document.querySelectorAll('.lookup-card').length === 2 && document.querySelectorAll('.lookup-record').length === 5));
         await waitFor('legacy-style records receive local phonetics', () => history.evaluate(() =>
             document.querySelectorAll('.lookup-phonetic').length === 5));
+        if (!previousBuild) {
+            await history.evaluate(()=>chrome.storage.local.set({englishWordVoice:'classic'}));
+            await delay(150);
+        }
         const spoken = await history.evaluate(() => {
             const synthesis = window.speechSynthesis;
             const read = [];
@@ -497,6 +732,7 @@ async function main() {
             return read;
         });
         assert.deepEqual(spoken, [['adapt', 'en-US']]);
+        if (!previousBuild) { await history.evaluate(()=>chrome.storage.local.set({englishWordVoice:'luna'})); }
         await history.evaluate(() => [...document.querySelectorAll('.lookup-record')]
             .find(row => row.querySelector('strong').textContent === 'resilient').querySelector('.lookup-save').click());
         await waitFor('saved state on all copies of the word', () => history.evaluate(() =>
@@ -538,7 +774,7 @@ async function main() {
                 const tx=db.transaction('collection','readwrite');
                 const store=tx.objectStore('collection');
                 const request=store.get('resilient');
-                request.onsuccess=()=>store.put({...request.result, tags:['旧标签'],note:'旧笔记'});
+                request.onsuccess=()=>store.put({...request.result, tags:['旧标签'],note:'旧笔记',review:{at:1700000000000,due:1700100000000,known:true,streak:2}});
                 await new Promise((done,fail)=>{tx.oncomplete=done;tx.onabort=fail;});
                 db.close();
             });
@@ -582,11 +818,12 @@ async function main() {
                 await new Promise((done,fail)=>{tx.oncomplete=done;tx.onabort=fail;});
                 db.close();
                 const opts=await chrome.storage.local.get(['lookupHistoryEnabled','multipleTranslateSourceList']);
-                return [request.result.tags,request.result.note,opts.lookupHistoryEnabled,opts.multipleTranslateSourceList,db.version];
+                return [request.result.tags,request.result.note,request.result.review,opts.lookupHistoryEnabled,opts.multipleTranslateSourceList,db.version];
             });
-            assert.deepEqual(check,[['旧标签'],'旧笔记',false,['fixture-a','fixture-b'],5]);
+            assert.deepEqual(check,[['旧标签'],'旧笔记',{at:1700000000000,due:1700100000000,known:true,streak:2},false,['fixture-a','fixture-b'],5]);
             console.log('Upgrade to',targetVersion,'verified with same ID, new worker, original history, vocabulary, notes, tags, pause setting and providers.');
         }
+        await voiceChecks(browser,extension,reopened);
         await studyChecks(browser,extension,reopened,base);
         console.log('Benchmark', JSON.stringify(await reopened.evaluate(measureHistory)));
     }

@@ -1,4 +1,25 @@
 {
+    "xbPreparingVoice": {
+        "message": "Preparing audio, click to cancel"
+    },
+    "xbOtherVoice": {
+        "message": "General audio source"
+    },
+    "xbWordVoice": {
+        "message": "English word voice"
+    },
+    "xbVoiceLuna": {
+        "message": "Luna · US female"
+    },
+    "xbVoiceJasper": {
+        "message": "Jasper · US male"
+    },
+    "xbVoiceClassic": {
+        "message": "Classic"
+    },
+    "xbWordVoiceHint": {
+        "message": "Words play offline. The first word takes a moment to load. Try both endings below."
+    },
     "extName": {
         "message": "Xiaobu Translate"
     },
@@ -1246,5 +1267,68 @@
     },
     "xbCloudLOCAL": {
         "message": "Could not finish. Local data is retained. Please retry."
-    }
+    },
+    "xbStudyToday": { "message": "今天複習 {0} 個詞" },
+    "xbStudyLeft": { "message": "本輪還剩 {0} 個詞" },
+    "xbStudyDueCount": { "message": "{0} 個到期詞" },
+    "xbStudyFreshCount": { "message": "{0} 個新詞" },
+    "xbStudyEstimate": { "message": "約 {0} 分鐘" },
+    "xbStudyStart": { "message": "開始複習" },
+    "xbStudyResume": { "message": "繼續複習" },
+    "xbStudyNext": { "message": "下一輪" },
+    "xbStudyWait": { "message": "下次複習 · {0}" },
+    "xbStudyPlan": { "message": "本輪詞單" },
+    "xbStudyAll": { "message": "全部生字" },
+    "xbStudyFilter": { "message": "目前篩選" },
+    "xbStudyFrequent": { "message": "反覆查過" },
+    "xbStudyNew": { "message": "新詞" },
+    "xbStudyLate": { "message": "逾期 {0} 天" },
+    "xbStudyDue": { "message": "已到期" },
+    "xbStudyRetry": { "message": "再練" },
+    "xbStudyTomorrow": { "message": "明天" },
+    "xbStudyLater": { "message": "今天 {0}" },
+    "xbStudyMinutes": { "message": "10 分鐘後" },
+    "xbStudyDays": { "message": "{0} 天後" },
+    "xbStudyFreq": { "message": "{0} 天查了 {1} 次" },
+    "xbStudyEmptySource": { "message": "未儲存來源" },
+    "xbStudyBacklog": { "message": "另有 {0} 個詞留到下一輪" },
+    "xbStudyWeek": { "message": "未來 7 天" },
+    "xbStudyScheduled": { "message": "已安排 {0} 詞" },
+    "xbStudyEmptyDay": { "message": "當天暫未安排複習" },
+    "xbStudyUnsaved": { "message": "近 30 天 · 未收藏" },
+    "xbStudyEmptySuggest": { "message": "近 30 天內，在至少 3 天查過的未收藏詞會出現在這裡。" },
+    "xbStudySuggest": { "message": "顯示反覆查詢但未收藏的詞" },
+    "xbStudyNextTime": { "message": "複習安排" },
+    "xbStudyLast": { "message": "上次複習" },
+    "xbStudyThirty": { "message": "近 30 天" },
+    "xbStudyTry": { "message": "試排接下來的複習" },
+    "xbStudyNoChange": { "message": "不變更進度" },
+    "xbStudyAssume": { "message": "{0}選「{1}」，之後每次都獨立想起" },
+    "xbStudyNow": { "message": "這次" },
+    "xbStudyClose": { "message": "關閉" },
+    "xbStudyBack": { "message": "回到計畫" },
+    "xbStudyUndo": { "message": "復原上一步" },
+    "xbStudyFirst": { "message": "首次複習" },
+    "xbStudyHint": { "message": "看原句" },
+    "xbStudySpace": { "message": "空白鍵" },
+    "xbStudyRecall": { "message": "先不看原句，想想這個詞的意思。" },
+    "xbStudyNoHint": { "message": "試著回憶詞義。這張詞卡沒有儲存原句。" },
+    "xbStudyWithHint": { "message": "結合原句，能想起它的意思嗎？" },
+    "xbStudyHelped": { "message": "提示後想起" },
+    "xbStudyPrompt": { "message": "看到釋義前，你想起來了嗎？" },
+    "xbStudyPromptHint": { "message": "看了原句才想起來，選「有點難」。" },
+    "xbStudyagain": { "message": "忘了" },
+    "xbStudyhard": { "message": "有點難" },
+    "xbStudygood": { "message": "記得" },
+    "xbStudySkip": { "message": "略過" },
+    "xbStudySkipped": { "message": "已略過" },
+    "xbStudyNoMeaning": { "message": "還沒有可用釋義，可將釋義補充到筆記，或略過。" },
+    "xbStudyAddNote": { "message": "補充釋義到筆記" },
+    "xbStudyConflict": { "message": "詞卡已在別處更新或刪除。已保留最新紀錄，請回到計畫。" },
+    "xbStudyFailed": { "message": "未能儲存，請重試。" },
+    "xbStudyDone": { "message": "完成了 {0} 個詞" },
+    "xbStudyRules": { "message": "複習規則" },
+    "xbStudyGuide": { "message": "先練到期的錯詞，再練其他到期詞，最後補新詞。每輪最多 10 個，預計每詞 20 秒。同一時間到期，近 30 天查過的天數多的優先。" },
+    "xbStudyKeys": { "message": "按 H 看原句，按空白鍵查看釋義，再用數字鍵評分。看過提示的詞最晚明天再練。瀏覽詞卡不會改動進度。" },
+    "xbStudyScale": { "message": "忘了就隔 10 分鐘再練，同一天第二次忘記留到明天。有點難則退一級，明天再練。獨立想起時依次間隔 1、3、7、14、30、60 天。" }
 }

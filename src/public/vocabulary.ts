@@ -1,3 +1,4 @@
+import { fresh, missed, localDay, type ReviewState } from './study';
 import db, { markPending, DB_STORE_COLLECTION as WORDS, DB_STORE_LOOKUP_HISTORY as HISTORY, readRequest, type StoreCollectionValue as Word } from './sc-indexed-db';
 import { cleanAddress } from './lookup-policy';
 
@@ -12,7 +13,7 @@ export const findWord = async (store: IDBObjectStore, text: string): Promise<Wor
     return rows.find(Boolean);
 };
 
-type Edit = { tag: string } | { remove: string } | { note?: string; previousNote: string | undefined } | { review: Word['review'] };
+type Edit = { tag: string } | { remove: string } | { note?: string; previousNote: string | undefined };
 export const patchWord = (text: string, change: Edit) => db.withTransaction([WORDS], 'readwrite', async tx => {
     const store = tx.objectStore(WORDS);
     const value: Word | undefined = await readRequest(store.get(text));
@@ -23,7 +24,6 @@ export const patchWord = (text: string, change: Edit) => db.withTransaction([WOR
         else { value.note = change.note; }
     } else if ('tag' in change) { value.tags = [...new Set([...(value.tags ?? []), change.tag])]; }
     else if ('remove' in change) { value.tags = value.tags?.filter(t => t !== change.remove); }
-    else { value.review = change.review; }
     store.put(value);
     markPending(tx,'word',value.text);
     return value;
@@ -65,7 +65,7 @@ export const mergeVocabulary = (words: Word[]) => db.withTransaction([WORDS], 'r
         if (!old) { store.add(next); continue; }
         if (old.text!==next.text) {store.put(combineDuplicateWords(old,next));continue;}
         const translations = [...old.translations, ...next.translations.filter(t => !old.translations.some(prev => prev.source === t.source))];
-        store.put({ ...next, ...old, translations, tags: [...new Set([...(old.tags ?? []), ...(next.tags ?? [])])] });
+        store.put({ ...next, ...old, translations, review: (next.review?.at ?? 0) > (old.review?.at ?? 0) ? next.review : old.review, tags: [...new Set([...(old.tags ?? []), ...(next.tags ?? [])])] });
     }
 });
 
@@ -105,14 +105,6 @@ export const activityFor = (texts?: string[], since = Date.now() - 30 * 86400000
     return byWord;
 });
 
-export const reviewResult = (word: Word, known: boolean, now = Date.now()) => {
-    const streak = known ? (word.review?.streak ?? 0) + 1 : 0;
-    const due = new Date(now);
-    if (known) { due.setDate(due.getDate() + [1, 3, 7, 14, 30][Math.min(4, streak - 1)]); due.setHours(0,0,0,0); }
-    else { due.setMinutes(due.getMinutes() + 10); }
-    return { known, at: now, streak, due: due.getTime() };
-};
-
 export function activityChanged(text?: string) {
     if (typeof chrome === 'undefined' || !chrome.runtime?.id) { return; }
     const channel = new BroadcastChannel('xb-activity');
@@ -125,4 +117,59 @@ export function reviewOrder(a: Word, b: Word, counts: Map<string,Activity>) {
     const y = counts.get(wordKey(b.text));
     return (y?.days ?? 0) - (x?.days ?? 0) || (y?.recent ?? 0) - (x?.recent ?? 0)
         || (y?.total ?? 0) - (x?.total ?? 0) || b.date - a.date;
+}
+
+// Compare inside the same transaction as the write. Edits to tags and notes are independent.
+export function writeReview(snapshot: Word, next: ReviewState, stamp?: string) {
+    return db.withTransaction([WORDS], 'readwrite', async tx => {
+        const store = tx.objectStore(WORDS);
+        const current = await readRequest<Word | undefined>(store.get(snapshot.text));
+        if (!current || current.date !== snapshot.date || current.review?.at !== snapshot.review?.at ||
+            current.review?.due !== snapshot.review?.due || next.at <= (current.review?.at ?? -1)) {
+            throw Error('CONFLICT');
+        }
+        const updated = { ...current, review: next };
+        store.put(updated);
+        markPending(tx, 'word', current.text);
+        return updated;
+    }, { metadataOnly: true, stamp });
+}
+
+export function studyPlan(words: Word[], counts: Map<string,Activity>, now: number) {
+    const queue: Word[] = [];
+    const days: Word[][] = Array.from({length:7}, () => []);
+    const boundaries = Array.from({length:8}, (_, i) => localDay(now, i + 1));
+    let earliest = Infinity;
+    let total = 0;
+    const group = (w:Word) => fresh(w.review) ? 2 : missed(w.review) ? 0 : 1;
+    const compare = (a:Word,b:Word) => group(a)-group(b) || (a.review?.due ?? 0)-(b.review?.due ?? 0)
+        || reviewOrder(a,b,counts);
+    for (const w of words) {
+        const due = w.review?.due ?? 0;
+        if (due > now) {
+            earliest = Math.min(earliest, due);
+            if (due >= boundaries[0] && due < boundaries[7]) {
+                days[boundaries.findIndex(t => t > due)-1].push(w);
+            }
+            continue;
+        }
+        total++;
+        const pos = queue.findIndex(other => compare(w,other) < 0);
+        if (pos >= 0) { queue.splice(pos,0,w); }
+        else if (queue.length < 10) { queue.push(w); }
+        if (queue.length > 10) { queue.pop(); }
+    }
+    return { queue, total, earliest, days };
+}
+
+export function repeatedCandidates(words: Word[], counts: Map<string,Activity>) {
+    const saved = new Set(words.map(w => wordKey(w.text)));
+    const list: { text: string; stats: Activity }[] = [];
+    for (const [text, stats] of counts) {
+        if (stats.days < 3 || saved.has(text) || text.length > 80 || text.includes('\n')) { continue; }
+        list.push({ text, stats });
+        list.sort((a,b) => b.stats.days-a.stats.days || b.stats.recent-a.stats.recent || b.stats.latest-a.stats.latest);
+        if (list.length > 3) { list.pop(); }
+    }
+    return list;
 }

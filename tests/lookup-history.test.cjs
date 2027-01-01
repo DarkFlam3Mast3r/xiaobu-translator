@@ -192,19 +192,19 @@ test('同一首字母并发读取不会因缓存驱逐而重复，失败后能�
     assert.equal(await flaky('grit','en'),'/x/');
 });
 
-test('复习按本地日期升档，忘记后十分钟再练，长期间隔封顶三十天', () => {
-    const { reviewResult } = loadSource('vocabulary');
+test('复习按本地日期升档，忘记后十分钟再练，长期间隔封顶六十天', () => {
+    const { schedule } = loadSource('study');
     const word = { text:'review', translations:[], date:0 };
     let now = new Date(2026, 11, 30, 22, 40).getTime();
-    for (const days of [1,3,7,14,30,30]) {
+    for (const days of [1,3,7,14,30,60,60]) {
         const expected = new Date(now);
         expected.setDate(expected.getDate() + days);
         expected.setHours(0,0,0,0);
-        word.review = reviewResult(word,true,now);
+        word.review = schedule(word.review,'good',now);
         assert.equal(word.review.due,expected.getTime());
         now = word.review.due;
     }
-    const next = reviewResult(word,false,now);
+    const next = schedule(word.review,'again',now);
     assert.equal(next.streak,0);
     assert.equal(next.due,now+600000);
 });
@@ -282,4 +282,106 @@ test('离线朗读生成有声 WAV，articulate 和 read 的两种词尾或元�
         assert.notDeepEqual(samples[0], samples[1]);
     }
     await assert.rejects(pronounce('[[bad]]'));
+});
+
+test('提示、跨午夜、同日第二次遗忘以及试排均按实际作答时间计算',()=>{
+    const {schedule,preview,restoreReview,fresh,localDay,answered,cleanReview}=loadSource('study');
+    const now=new Date(2026,11,31,23,57).getTime();
+    const old={at:now-8*86400000,known:true,streak:2,due:now-5*86400000};
+    const hinted=schedule(old,'hard',now,true);
+    assert.equal(hinted.level,1);
+    assert.equal(hinted.streak,0);
+    assert.equal(hinted.due,localDay(now,1));
+    assert.equal(schedule(hinted,'good',hinted.due).due,localDay(hinted.due,3));
+    assert.throws(()=>schedule(old,'good',now,true),/HINT/);
+    const plan=preview(old,'good',now);
+    assert.deepEqual(plan.map(v=>v.due),[7,21,51].map(d=>localDay(now,d)));
+    assert.equal(old.streak,2);
+    const missed=schedule(old,'again',now);
+    assert.equal(missed.due,now+600000);
+    const next=schedule(missed,'again',missed.due);
+    assert.equal(next.due,now+1200000,'new day gets a new retry');
+    const stop=schedule(next,'again',next.due);
+    assert.equal(stop.due,localDay(now,2));
+    const undo=restoreReview(next,stop,next.due);
+    assert.ok(undo.at>stop.at);
+    assert.equal(answered(undo),next.at);
+    assert.equal(schedule(undo,'again',undo.at+10).due,stop.due);
+    const freshAgain=restoreReview(undefined,hinted,now+100);
+    assert.equal(fresh(freshAgain),true);
+    assert.equal(schedule(freshAgain,'again',now+200).due,now+600200);
+    assert.deepEqual(cleanReview({...old,level:153,grade:'fake',secret:'test'}),old);
+    assert.equal(cleanReview({...old,due:NaN}),undefined);
+    assert.equal(schedule({...old,streak:12},'good',now).due,localDay(now,60));
+});
+
+test('复习队列优先错词、逾期、跨天查询，保留本周边界与候选词大小写',()=>{
+    const {studyPlan,repeatedCandidates}=loadSource('vocabulary');
+    const {localDay}=loadSource('study');
+    const now=new Date(2027,0,10,9).getTime();
+    const w=(text,due,known=true)=>({text,date:1,translations:[],review:due===undefined?undefined:{at:1,due,known,streak:1}});
+    const counts=new Map([['adapt',{days:6,recent:7}],['rare',{days:1,recent:22}],['idea',{days:4,recent:6}]]);
+    const words=[w('new'),w('rare',now),w('Adapt',now),w('late',localDay(now,-2)),w('again',now,false),
+        w('ten',now+600000),w('tomorrow',localDay(now,1)),w('week',localDay(now,7)),w('beyond',localDay(now,8))];
+    const plan=studyPlan(words,counts,now);
+    assert.deepEqual(plan.queue.map(x=>x.text),['again','late','Adapt','rare','new']);
+    assert.equal(plan.earliest,now+600000);
+    assert.deepEqual(plan.days.map(d=>d.length),[1,0,0,0,0,0,1]);
+    assert.deepEqual(repeatedCandidates(words,counts).map(x=>x.text),['idea']);
+    const all=studyPlan([...words,...Array.from({length:27},(_,i)=>w('new'+i))],counts,now);
+    assert.equal(all.queue.length,10);
+    assert.equal(all.total,32);
+    assert.equal(studyPlan(words,counts,now+600000).total,6);
+});
+
+test('相同词卡并发评分只接受一次，撤销保留新标签与笔记并拒绝过期版本',async()=>{
+    const {writeReview,patchWord}=loadSource('vocabulary');
+    const {schedule,restoreReview,fresh}=loadSource('study');
+    const word={text:'study-race',date:500,translations:[]};
+    await db.add('collection',word);
+    const now=Date.now();
+    const grades=await Promise.allSettled(['good','again'].map(g=>writeReview(word,schedule(undefined,g,now))));
+    assert.equal(grades.filter(x=>x.status==='fulfilled').length,1);
+    const saved=await db.get('collection',word.text);
+    await patchWord(word.text,{tag:'after'});
+    await patchWord(word.text,{note:'kept',previousNote:undefined});
+    const restored=await writeReview(saved,restoreReview(word.review,saved.review,now+100));
+    assert.equal(restored.note,'kept');
+    assert.deepEqual(restored.tags,['after']);
+    assert.ok(fresh(restored.review));
+    await assert.rejects(writeReview(saved,restoreReview(undefined,saved.review,now+200)),/CONFLICT/);
+    await db.delete('collection',word.text);
+    await assert.rejects(writeReview(restored,schedule(restored.review,'hard',now+300)),/CONFLICT/);
+});
+
+test('英语语音只接受单个有效读音，保留重音和元音长短', () => {
+    const {wordTokens}=loadSource('english-voice');
+    assert.deepEqual(wordTokens('/ˈɹid/'),[0,123,156,51,158,46,16,4,0]);
+    assert.deepEqual(wordTokens('/ˈɹɛd/'),[0,123,156,86,46,16,4,0]);
+    assert.deepEqual(wordTokens('ɹˈiːd'),wordTokens('/ˈɹid/'));
+    assert.notDeepEqual(wordTokens('ˈɹɛkɝd'),wordTokens('ɹɪˈkɔɹd'));
+    assert.notDeepEqual(wordTokens('ˈhɛloʊ'),wordTokens('hɛˈloʊ'));
+    for(const sample of [undefined,'','[[bad]]','ˈhɛloʊ hi','ˈhɛloʊ, hi','i'.repeat(200),'xyz']){
+        assert.equal(wordTokens(sample),undefined);
+    }
+});
+
+test('离线模型能区分英语词典全部多音词，六个无元音拟声词保留旧版回退',()=>{
+    const {wordTokens}=loadSource('english-voice');
+    const {splitPronunciations}=loadSource('pronunciations');
+    const folder = path.join(__dirname,'../public/pronunciation');
+    const fallback=[];
+    let count=0;
+    for(const file of fs.readdirSync(folder).filter(f=>f.endsWith('.tsv.gz'))){
+        const data=require('node:zlib').gunzipSync(fs.readFileSync(path.join(folder,file))).toString();
+        for(const row of data.trim().split('\n')){
+            const [word,ipa]=row.split('\t');
+            const tokens=splitPronunciations(ipa).map(reading=>wordTokens(reading)?.join(','));
+            count+=tokens.length;
+            if(tokens.some(t=>!t)){fallback.push(word);}
+            assert.equal(new Set(tokens).size,tokens.length,word);
+        }
+    }
+    assert.ok(count>130000);
+    assert.deepEqual(fallback.sort(),['hm','hmm','hmmm','mm','sh','shh']);
 });

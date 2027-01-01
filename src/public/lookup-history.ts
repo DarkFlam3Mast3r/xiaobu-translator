@@ -188,7 +188,7 @@ export const saveLookupToCollection = (id: string): Promise<boolean> =>
         if (await findWord(store, entry.text)) { return true; }
         const value: StoreCollectionValue = {
             text: entry.text, date: Date.now(),
-            ...(entry.pageUrl ? { origin: { pageUrl: entry.pageUrl, pageTitle: entry.pageTitle, createdAt: entry.createdAt, sentence: entry.sentence } } : {}),
+            ...(entry.pageUrl || entry.sentence ? { origin: { pageUrl: entry.pageUrl, pageTitle: entry.pageTitle, createdAt: entry.createdAt, sentence: entry.sentence } } : {}),
             translations: [
                 { source: entry.source, translateRequest: { status: 'finished', result: entry.result } }
             ]

@@ -87,6 +87,9 @@ const reducerMap: [(keyof DefaultOptions)[], <S>(origin: S, next: any, addition:
         return CheckData.isArrayOf('', next) ? next : origin;
     }
 ], [
+    ['englishWordVoice'],
+    (origin, next) => ['luna', 'jasper', 'classic'].includes(next) ? next : origin
+], [
     ['defaultAudioSource'],
     (origin, next) => {
         return audioSource.map(v => v.source).includes(next) ? next : origin;

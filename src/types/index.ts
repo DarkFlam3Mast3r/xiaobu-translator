@@ -141,6 +141,7 @@ export type DefaultOptions = {
     styleVarsList: StyleVarsList;
     styleVarsIndex: number;
     btnPosition: Position;
+    englishWordVoice: 'luna' | 'jasper' | 'classic';
     audioVolume: number;
     audioPlaybackRate: number;
     hideButtonAfterFixedTime: boolean;

@@ -1,4 +1,25 @@
 {
+    "xbPreparingVoice": {
+        "message": "音声を準備中、クリックしてキャンセル"
+    },
+    "xbOtherVoice": {
+        "message": "通常の読み上げ元"
+    },
+    "xbWordVoice": {
+        "message": "英単語の発音"
+    },
+    "xbVoiceLuna": {
+        "message": "Luna · 米国英語の女性の声"
+    },
+    "xbVoiceJasper": {
+        "message": "Jasper · 米国英語の男性の声"
+    },
+    "xbVoiceClassic": {
+        "message": "従来の音声"
+    },
+    "xbWordVoiceHint": {
+        "message": "英単語は本機で合成します。初回は少し時間がかかります。下のボタンで語尾の違いを試聴できます。"
+    },
     "extName": {
         "message": "小布翻訳"
     },
@@ -1246,5 +1267,68 @@
     },
     "xbCloudLOCAL": {
         "message": "完了できませんでした。端末上のデータは残っています。再試行してください。"
-    }
+    },
+    "xbStudyToday": { "message": "今日の復習 · {0} 語" },
+    "xbStudyLeft": { "message": "残り {0} 語" },
+    "xbStudyDueCount": { "message": "復習 {0} 語" },
+    "xbStudyFreshCount": { "message": "新出 {0} 語" },
+    "xbStudyEstimate": { "message": "約 {0} 分" },
+    "xbStudyStart": { "message": "復習を始める" },
+    "xbStudyResume": { "message": "再開" },
+    "xbStudyNext": { "message": "次のセット" },
+    "xbStudyWait": { "message": "次の復習 · {0}" },
+    "xbStudyPlan": { "message": "今回の単語" },
+    "xbStudyAll": { "message": "全単語" },
+    "xbStudyFilter": { "message": "絞り込み中" },
+    "xbStudyFrequent": { "message": "よく調べた単語" },
+    "xbStudyNew": { "message": "新出" },
+    "xbStudyLate": { "message": "{0} 日超過" },
+    "xbStudyDue": { "message": "復習待ち" },
+    "xbStudyRetry": { "message": "再挑戦" },
+    "xbStudyTomorrow": { "message": "明日" },
+    "xbStudyLater": { "message": "今日 {0}" },
+    "xbStudyMinutes": { "message": "10 分後" },
+    "xbStudyDays": { "message": "{0} 日後" },
+    "xbStudyFreq": { "message": "{0} 日間で {1} 回" },
+    "xbStudyEmptySource": { "message": "出典なし" },
+    "xbStudyBacklog": { "message": "ほか {0} 語は次のセットへ" },
+    "xbStudyWeek": { "message": "今後 7 日間" },
+    "xbStudyScheduled": { "message": "予定 {0} 語" },
+    "xbStudyEmptyDay": { "message": "この日の予定はありません" },
+    "xbStudyUnsaved": { "message": "未登録 · 30 日間" },
+    "xbStudyEmptySuggest": { "message": "直近 30 日のうち 3 日以上調べた未登録語を表示します。" },
+    "xbStudySuggest": { "message": "よく調べた未登録語を表示" },
+    "xbStudyNextTime": { "message": "次の復習" },
+    "xbStudyLast": { "message": "前回の復習" },
+    "xbStudyThirty": { "message": "過去 30 日間" },
+    "xbStudyTry": { "message": "復習予定を試算" },
+    "xbStudyNoChange": { "message": "保存しません" },
+    "xbStudyAssume": { "message": "{0}「{1}」を選び、次から自力で思い出せた場合" },
+    "xbStudyNow": { "message": "今回" },
+    "xbStudyClose": { "message": "閉じる" },
+    "xbStudyBack": { "message": "予定に戻る" },
+    "xbStudyUndo": { "message": "元に戻す" },
+    "xbStudyFirst": { "message": "初回" },
+    "xbStudyHint": { "message": "原文を見る" },
+    "xbStudySpace": { "message": "空白" },
+    "xbStudyRecall": { "message": "原文を見ずに意味を思い出しましょう。" },
+    "xbStudyNoHint": { "message": "意味を思い出しましょう。原文は保存されていません。" },
+    "xbStudyWithHint": { "message": "原文を読むと思い出せますか？" },
+    "xbStudyHelped": { "message": "ヒントあり" },
+    "xbStudyPrompt": { "message": "答えを見る前に思い出せましたか？" },
+    "xbStudyPromptHint": { "message": "原文がヒントになったら「難しい」を選びます。" },
+    "xbStudyagain": { "message": "忘れた" },
+    "xbStudyhard": { "message": "難しい" },
+    "xbStudygood": { "message": "覚えている" },
+    "xbStudySkip": { "message": "スキップ" },
+    "xbStudySkipped": { "message": "スキップ済み" },
+    "xbStudyNoMeaning": { "message": "訳がありません。メモに追加するか、スキップしてください。" },
+    "xbStudyAddNote": { "message": "メモに意味を追加" },
+    "xbStudyConflict": { "message": "別の画面で更新または削除されました。予定に戻ってください。" },
+    "xbStudyFailed": { "message": "保存できませんでした。再試行してください。" },
+    "xbStudyDone": { "message": "{0} 語を復習しました" },
+    "xbStudyRules": { "message": "復習の仕組み" },
+    "xbStudyGuide": { "message": "再挑戦、期限の来た単語、新出語の順に最大 10 語。目安は 1 語 20 秒。同じ期限なら直近 30 日で調べた日数が多い語を優先します。" },
+    "xbStudyKeys": { "message": "H で原文、空白で訳、数字で評価。ヒントを見た語は遅くとも翌日に復習します。閲覧だけでは進捗は変わりません。" },
+    "xbStudyScale": { "message": "忘れたら 10 分後、同日 2 度目は翌日。難しい場合は 1 段階戻って翌日。自力で思い出せたら 1、3、7、14、30、60 日と間隔を延ばします。" }
 }

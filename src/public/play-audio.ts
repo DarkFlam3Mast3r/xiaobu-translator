@@ -1,17 +1,19 @@
 import { GOOGLE_COM, BING_COM, BAIDU_COM } from '../constants/translateSource';
 import scOptions from './sc-options';
-import { sendDetect, sendAudio } from './send';
+import { sendDetect, sendAudio, sendWordAudio } from './send';
 
 type Playback = {
     onPause?: () => void;
+    onStart?: () => void;
     onError?: () => void;
     context?: AudioContext;
     gain?: GainNode;
+    renderedRate?: number;
     node?: AudioBufferSourceNode;
     utterance?: SpeechSynthesisUtterance;
     cancelWait?: () => void;
 };
-type AudioRequest = { text: string; source?: string; from?: string; auto?: boolean; ipa?: string; local?: boolean };
+type AudioRequest = { text: string; source?: string; from?: string; auto?: boolean; ipa?: string; reading?: string; local?: boolean };
 let active: Playback | undefined;
 let recording: { source: string; text: string; from: string; parts: string[] } | undefined;
 
@@ -41,9 +43,13 @@ const localVoice = (task: Playback, text: string, from: string) => {
         (/^[a-z' -]+$/i.test(text) ? 'en-US' : /[\u3400-\u9fff]/.test(text) ? 'zh-CN' : navigator.language)).toLowerCase().replaceAll('_','-');
     const speak = () => {
         if (active !== task) { return; }
-        const voices = synthesis.getVoices().filter(v => v.localService);
-        const match = voices.find(v => v.lang.toLowerCase() === lang) ??
-            voices.find(v => v.lang.toLowerCase().split('-')[0] === lang.split('-')[0]);
+        const target = lang==='en' ? 'en-us' : lang;
+        const voices = synthesis.getVoices().filter(v => v.localService && v.lang.toLowerCase().split(/[-_]/)[0]===target.split('-')[0]);
+        const score = (v: SpeechSynthesisVoice) =>
+            (v.lang.toLowerCase().replaceAll('_','-')===target ? 16 : 0) +
+            (/natural|neural|premium|enhanced/i.test(v.name) ? 8 : 0) +
+            (/zira/i.test(v.name) ? 2 : 0) + (v.default ? 1 : 0);
+        const match = voices.sort((a,b)=>score(b)-score(a))[0];
         if (!match) { return; }
         task.cancelWait?.();
         const utter = new SpeechSynthesisUtterance(text);
@@ -52,6 +58,7 @@ const localVoice = (task: Playback, text: string, from: string) => {
         utter.lang = match.lang;
         utter.volume = scOptions.getInit().audioVolume / 100;
         utter.rate = scOptions.getInit().audioPlaybackRate;
+        utter.onstart = () => { if (task===active) { task.onStart?.(); } };
         utter.onend = () => finish(task);
         utter.onerror = e => finish(task, e.error !== 'canceled' && e.error !== 'interrupted');
         try { synthesis.speak(utter); } catch { finish(task, true); }
@@ -82,7 +89,8 @@ const chunks = (text: string) => {
 
 // Decode the extension's bytes directly. An HTML audio element with a data URL can be
 // rejected by the host page's media-src policy even after a successful provider request.
-const start = async (task: Playback, text: string, source: string, from: string, ipa?: string) => {
+const start = async (task: Playback, text: string, source: string, from: string, ipa: string | undefined,
+    localOnly: boolean, voice?: 'luna'|'jasper', reading?: string) => {
     const context = task.context = new AudioContext();
     const gain = task.gain = context.createGain();
     gain.connect(context.destination);
@@ -98,18 +106,32 @@ const start = async (task: Playback, text: string, source: string, from: string,
         }
         if (active !== task) { return; }
     }
+    // Keep the AudioContext tied to the click while local inference runs.
+    // Check the active task again so a late reply never plays a previous word.
+    let rendered: string | undefined;
+    if (voice) {
+        const result = await sendWordAudio(text, ipa ?? reading, voice, scOptions.getInit().audioPlaybackRate).catch(()=>undefined);
+        if (active !== task) { return; }
+        if (result && 'dataUri' in result) {
+            rendered = result.dataUri;
+            task.renderedRate = result.rate;
+        } else if (!ipa && (localOnly || reading)) {
+            localVoice(task,text,from);
+            return;
+        }
+    }
     const pieces = !ipa && source === GOOGLE_COM ? chunks(text) : [text];
-    if (!ipa && (!from || from === 'auto' || from === 'und')) {
+    if (!rendered && !ipa && (!from || from === 'auto' || from === 'und')) {
         const result = await sendDetect(pieces[0], source);
         if (task !== active) { return; }
         if ('code' in result || !result.langCode) { throw new Error('Unknown language'); }
         from = result.langCode;
     }
     // A specific reading must never use the cached default pronunciation of the spelling.
-    if (!ipa && (!recording || recording.source !== source || recording.text !== text || recording.from !== from)) {
+    if (!rendered && !ipa && (!recording || recording.source !== source || recording.text !== text || recording.from !== from)) {
         recording = { source, text, from, parts: [] };
     }
-    const parts = ipa ? [] : recording!.parts;
+    const parts = rendered ? [rendered] : ipa ? [] : recording!.parts;
     for (let index = 0; index < pieces.length; index++) {
         if (active !== task) { return; }
         try {
@@ -127,11 +149,12 @@ const start = async (task: Playback, text: string, source: string, from: string,
             gain.gain.value = scOptions.getInit().audioVolume / 100;
             const node = task.node = context.createBufferSource();
             node.buffer = buffer;
-            node.playbackRate.value = scOptions.getInit().audioPlaybackRate;
+            node.playbackRate.value = scOptions.getInit().audioPlaybackRate / (task.renderedRate || 1);
             node.connect(gain);
             await new Promise<void>(resolve => {
                 node.onended = () => resolve();
                 node.start();
+                task.onStart?.();
             });
             task.node = undefined;
         } catch {
@@ -144,18 +167,24 @@ const start = async (task: Playback, text: string, source: string, from: string,
     finish(task);
 };
 
-export const playAudio = ({ text, source, from = '', auto, ipa, local }: AudioRequest, onPause?: () => void, onError?: () => void) => {
+export const playAudio = ({ text, source, from = '', auto, ipa, reading, local }: AudioRequest, onPause?: () => void, onError?: () => void, onStart?: () => void) => {
     const settings = scOptions.getInit();
     if (auto && (!settings.autoPlayAudio || (settings.autoPlayAudioLangs.length && !settings.autoPlayAudioLangs.includes(from)))) { return; }
     pauseAudio();
-    const task: Playback = { onPause, onError };
+    const task: Playback = { onPause, onError, onStart };
     active = task;
     if (!text.trim()) { finish(task, true); return; }
     const selected = (!source || settings.keepUsingDefaultAudioSource) ? settings.defaultAudioSource : source;
-    if (!ipa && (local || settings.localSpeechOnly || settings.localTranslationOnly || ![GOOGLE_COM, BING_COM, BAIDU_COM].includes(selected))) {
+    const localOnly = !!local || settings.localSpeechOnly || settings.localTranslationOnly ||
+        ![GOOGLE_COM, BING_COM, BAIDU_COM].includes(selected);
+    const choice = settings.englishWordVoice ?? 'luna';
+    const voice = (choice==='luna' || choice==='jasper') &&
+        (ipa || localOnly || !settings.keepUsingDefaultAudioSource) &&
+        /^en(?:[-_]|$)/i.test(from) && /^[a-z][a-z'’-]{0,63}$/i.test(text.trim()) ? choice : undefined;
+    if (!ipa && !voice && localOnly) {
         localVoice(task, text, from);
     } else {
-        void start(task, text, selected, from, ipa).catch(() => {
+        void start(task, text, selected, from, ipa, localOnly, voice, reading).catch(() => {
             if (active !== task) { return; }
             if (ipa) { finish(task, true); }
             else { localVoice(task, text, from); }
@@ -164,13 +193,13 @@ export const playAudio = ({ text, source, from = '', auto, ipa, local }: AudioRe
     if (active === task) { return () => { if (active === task) { pauseAudio(); } }; }
 };
 
-scOptions.listen(['audioVolume','audioPlaybackRate','defaultAudioSource','keepUsingDefaultAudioSource',
+scOptions.listen(['englishWordVoice','audioVolume','audioPlaybackRate','defaultAudioSource','keepUsingDefaultAudioSource',
     'autoPlayAudio','autoPlayAudioLangs','localSpeechOnly','localTranslationOnly'], changes => {
     scOptions.setInit(changes);
-    if (changes.localSpeechOnly || changes.localTranslationOnly) {
+    if (changes.englishWordVoice || changes.localSpeechOnly || changes.localTranslationOnly) {
         pauseAudio();
         recording = undefined;
     }
     if (active?.gain && changes.audioVolume !== undefined) { active.gain.gain.value = changes.audioVolume / 100; }
-    if (active?.node && changes.audioPlaybackRate !== undefined) { active.node.playbackRate.value = changes.audioPlaybackRate; }
+    if (active?.node && changes.audioPlaybackRate !== undefined) { active.node.playbackRate.value = changes.audioPlaybackRate / (active.renderedRate || 1); }
 });

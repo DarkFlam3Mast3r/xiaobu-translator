@@ -1,3 +1,4 @@
+import { speakWord } from './voice';
 import { lookupPronunciation } from '../../public/lookup-pronunciation';
 import { activityFor, findWord, patchWord, wordKey } from '../../public/vocabulary';
 import { cleanAddress, mayRecord, readPrivacy } from '../../public/lookup-policy';
@@ -57,6 +58,11 @@ chrome.runtime.onMessage.addListener((message: ChromeRuntimeMessage, sender, sen
                     return request;
                 }).then(sendResponse).catch(()=>sendResponse({code:'TRANSLATE_FAILED'}));
 
+            return true;
+        }
+        case types.XB_WORD_AUDIO: {
+            if (sender.id !== chrome.runtime.id) { return false; }
+            speakWord(message.payload).then(sendResponse).catch(()=>sendResponse({code:'WORD_VOICE_UNAVAILABLE'}));
             return true;
         }
         case types.SCTS_AUDIO: {

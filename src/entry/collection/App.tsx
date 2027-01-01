@@ -4,7 +4,9 @@ import TagSetContext from './TagSetContext';
 import DeskHeader from '../../components/DeskHeader';
 import { mergeVocabulary, reviewOrder, wordKey } from '../../public/vocabulary';
 import { useActivity } from './useActivity';
-import { Context, Review } from './Review';
+import { Review } from './Review';
+import { Context, useReviewTime } from './StudyParts';
+import { cleanReview } from '../../public/study';
 import { Phonetic } from '../../components/Phonetic';
 import { getMessage } from '../../public/i18n';
 import SearchField from './components/SearchField';
@@ -25,7 +27,13 @@ const Collection: React.FC = () => {
     const [search, setSearch] = useState('');
     const [orderIndicate, setOrderIndicate] = useState(0); // 0/1: date, 2/3: text, 4: frequency.
     const {counts, ready} = useActivity();
-    const [review,setReview] = useState<StoreCollectionValue[]>();
+    const [review,setReview] = useState(false);
+    const now = useReviewTime(collectionValues);
+    const editStamp = useRef('');
+    const reviewed = (word: StoreCollectionValue) => {
+        setCollectionValues(values => values.map(w => w.text === word.text ? word : w));
+        setCurrentValue(w => w?.text === word.text ? word : w);
+    };
     const [site, setSite] = useState('');
     const [article, setArticle] = useState('');
     const list = useRef<HTMLDivElement>(null);
@@ -93,7 +101,7 @@ const Collection: React.FC = () => {
     useEffect(() => {
         refreshCollectionValues();
         const listener = (changes: Record<string,chrome.storage.StorageChange>, area:string)=>{
-            if (area==='local' && changes['xb:collection']) { refreshCollectionValues(); }
+            if (area==='local' && changes['xb:collection'] && changes['xb:collection'].newValue !== editStamp.current) { refreshCollectionValues(); }
         };
         chrome.storage.onChanged.addListener(listener);
         return ()=>chrome.storage.onChanged.removeListener(listener);
@@ -174,7 +182,15 @@ const Collection: React.FC = () => {
         return () => chrome.runtime.onMessage.removeListener(onMessage);
     }, [refreshCollectionValues]);
 
-    if (review) { return <div className="collection"><DeskHeader current="collection"/><Review queue={review} close={()=>setReview(undefined)} refresh={refreshCollectionValues}/></div>; }
+    const dueCount = useMemo(() => filteredValues.reduce((n,w) => n + Number(!w.review || w.review.due <= now), 0), [filteredValues,now]);
+    if (review) {
+        return <div className="collection">
+            <DeskHeader current="review" onBack={()=>setReview(false)}/>
+            <Review words={collectionValues} filtered={filteredValues} counts={counts} now={now}
+                filterName={articles.get(activeArticle)?.title || activeSite || search || [...checkedTagSet].join(' · ')}
+                saveStamp={editStamp} updated={reviewed} refresh={refreshCollectionValues} close={()=>setReview(false)}/>
+        </div>;
+    }
     return (
         <TagSetContext.Provider value={tagSet}>
             <div className='collection'>
@@ -199,9 +215,8 @@ const Collection: React.FC = () => {
                         <option value="">{getMessage('xbArticle')}</option>
                         {[...articles].map(([url, page]) => <option key={url} value={url} title={url}>{page.title}</option>)}
                     </select>
-                    <button className="xb-review" type="button" disabled={!ready || !loaded} onClick={()=>setReview(filteredValues
-                        .filter(v=>!v.review || v.review.due<=Date.now())
-                        .sort((a,b)=>reviewOrder(a,b,counts)).slice(0,10))}>{getMessage('xbReview')}</button>
+                    <button className="xb-review" type="button" disabled={!ready || !loaded} onClick={()=>setReview(true)}>
+                        {getMessage('xbReview')}{loaded && dueCount > 0 ? ' · ' + dueCount : ''}</button>
                 </div>
                 {error && <p role="alert">{getMessage('lookupFailure')}</p>}
                 <div className='toolbar'>
@@ -351,7 +366,11 @@ const Collection: React.FC = () => {
                                                 if (item.origin && (!isObject(item.origin) ||
                                                     (item.origin.sentence !== undefined && typeof item.origin.sentence !== 'string') ||
                                                     (item.origin.pageTitle !== undefined && typeof item.origin.pageTitle !== 'string'))) {return false;}
-                                                if (item.review && (!Number.isFinite(item.review.due) || !Number.isInteger(item.review.streak) || item.review.streak < 0)) { return false; }
+                                                if (item.review !== undefined) {
+                                                    const review = cleanReview(item.review);
+                                                    if (!review) { return false; }
+                                                    item.review = review;
+                                                }
                                                 return true;
                                             });
 

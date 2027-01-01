@@ -12,3 +12,18 @@ https://registry.npmjs.org/mespeak/-/mespeak-2.0.2.tgz
 https://github.com/mikolalysenko/mespeak
 Xiaobu's IPA conversion and integration are in src/public/pronunciations.ts
 and src/public/synthesize-ipa.ts. See LICENSE in the distribution.
+
+Local English word pronunciation in 6.4.1
+KittenML Kitten TTS Nano 0.8 INT8, Apache-2.0.
+https://huggingface.co/KittenML/kitten-tts-nano-0.8-int8/tree/84781d74e29ee25217551556398b42f80593a813
+The bundled ONNX file is modified to limit leading silence in isolated words.
+styles.bin contains two reference vectors from voices.npz (Luna, Jasper).
+Rebuild from the two upstream files with scripts/prepare-voice.py (onnx 1.16.2,
+onnxruntime 1.19.0 and numpy). Token IDs use the model's IPA vocabulary.
+See voice/LICENSE-Kitten.txt in the extension package.
+
+ONNX Runtime Web 1.22.0, Copyright (c) Microsoft Corporation, MIT.
+https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz
+The voice directory contains dist/ort.wasm.min.mjs, dist/ort-wasm-simd-threaded.mjs
+and dist/ort-wasm-simd-threaded.wasm. See voice/LICENSE-ORT.txt and
+voice/NOTICES-ORT.txt. The runtime and model are packaged locally.

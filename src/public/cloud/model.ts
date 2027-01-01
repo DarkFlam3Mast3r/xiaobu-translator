@@ -1,3 +1,4 @@
+import { cleanReview } from '../study';
 import { cleanAddress } from '../lookup-policy';
 import { wordKey } from '../vocabulary';
 import { transferable } from '../portable-settings';
@@ -51,8 +52,7 @@ export function projectWord(word:Word, scope:Scope):Card {
     }
     return clean({text,date,translations,tags:[...new Set(strings(word.tags))].sort(),
         note:typeof word.note==='string'?word.note:undefined,
-        review:review && Number.isSafeInteger(review.at) && Number.isSafeInteger(review.streak) && Number.isSafeInteger(review.due)
-            ? {at:review.at,due:review.due,known:!!review.known,streak:review.streak} : undefined,
+        review:cleanReview(review),
         ...context(word.origin,scope)});
 }
 export function projectHistory(v:LookupEntry, scope:Scope):Event {
@@ -105,6 +105,12 @@ export function mergeSettings(base:Settings|undefined,local:Settings,cloud:Setti
 }
 export function mergeWord(base:Card|null|undefined, local:Card|null, cloud:Card|null):Card|null {
     if (!cloud || (!local && base)) {return null;}
+    // A pre-6.4 client may upload only the legacy fields after editing a note.
+    // Retain the richer grade only if both versions still refer to the same answer.
+    const r=local?.review, c=cloud.review;
+    if (r?.grade && c && !c.grade && r.at===c.at && r.due===c.due && r.known===c.known && r.streak===c.streak) {
+        cloud={...cloud,review:r};
+    }
     if (!local || same(base,local)) {return cloud;}
     if (same(local,cloud) || same(base,cloud)) {return local;}
     const [older,newer] = local.date>cloud.date ? [cloud,local] : [local,cloud];

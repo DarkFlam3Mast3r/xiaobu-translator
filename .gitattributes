@@ -6,3 +6,8 @@
 *.pfb binary
 *.bcmap binary
 public/pdf-viewer/** -text
+*.onnx binary
+*.wasm binary
+*.bin binary
+# Preserve upstream runtime files verbatim, including original whitespace.
+public/voice/ort*.mjs -text whitespace=-trailing-space

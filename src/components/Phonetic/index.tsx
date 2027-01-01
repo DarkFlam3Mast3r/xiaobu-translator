@@ -31,7 +31,7 @@ export const Pronunciations = ({ text, from, source, local, provided, dictionary
             style={{display:'inline-flex', alignItems:'center', maxWidth:'100%', gap:2, marginInlineEnd:index < variants.length-1 ? 9 : 0}}>
             <span style={{overflowWrap:'anywhere',minWidth:0}}>{ipa}</span>
             <ListenButton className="lookup-speech" text={text} source={source} from={from}
-                ipa={multiple ? ipa : undefined} local={local}/>
+                ipa={multiple ? ipa : undefined} reading={!multiple && toPhonemes(ipa) ? ipa : undefined} local={local}/>
         </span>)}
     </span>;
 };

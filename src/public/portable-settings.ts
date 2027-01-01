@@ -3,7 +3,7 @@ import type { DefaultOptions } from '../types';
 // Never derive the transfer list from storage keys. New settings are private by default.
 export const transferable = [
     'userLanguage', 'translateDirectly', 'translateWithKeyPress', 'defaultAudioSource',
-    'preferredLanguage', 'secondPreferredLanguage', 'audioVolume', 'audioPlaybackRate',
+    'preferredLanguage', 'secondPreferredLanguage', 'audioVolume', 'audioPlaybackRate', 'englishWordVoice',
     'translatePanelWidth', 'translatePanelMaxHeight', 'translatePanelFontSize', 'styleVarsList',
     'styleVarsIndex', 'btnPosition', 'hideButtonAfterFixedTime', 'hideButtonFixedTime',
     'pinThePanelWhileOpeningIt', 'translateDirectlyWhilePinning', 'doNotRespondInTextBox',

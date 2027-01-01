@@ -1,4 +1,5 @@
 import React from 'react';
+import { Pronunciations } from '../../../../components/Phonetic';
 import Button from '../../../../components/Button';
 import Slider, { SliderFormat, SliderMarks } from '../../../../components/Slider';
 import SourceSelect from '../../../../components/SourceSelect';
@@ -34,6 +35,7 @@ const volumeLabelFormat: SliderFormat = v => `${Number(v).toFixed(0)}`;
 const playbackRateLabelFormat: SliderFormat = v => `${Number(v).toFixed(2)}x`;
 
 const useOptionsDependency: GetStorageKeys<
+    'englishWordVoice' |
     'defaultAudioSource' |
     'audioVolume' |
     'audioPlaybackRate' |
@@ -41,6 +43,7 @@ const useOptionsDependency: GetStorageKeys<
     'autoPlayAudio' |
     'autoPlayAudioLangs'
 > = [
+    'englishWordVoice',
     'defaultAudioSource',
     'audioVolume',
     'audioPlaybackRate',
@@ -51,6 +54,7 @@ const useOptionsDependency: GetStorageKeys<
 
 const Audio: React.FC = () => {
     const {
+        englishWordVoice,
         defaultAudioSource,
         audioVolume,
         audioPlaybackRate,
@@ -62,7 +66,26 @@ const Audio: React.FC = () => {
     return (
         <div className='opt-section'>
             <div className='opt-section-row'>
-                {getMessage('optionsSource')}
+                <label>{getMessage('xbWordVoice')}{' '}
+                    <select style={{font:'inherit',color:'inherit',backgroundColor:'transparent',border:0,
+                        borderBottom:'1px solid #aaa',marginInlineStart:8,minWidth:148,padding:'6px 4px'}}
+                        value={englishWordVoice ?? 'luna'} onChange={event=>{
+                        const voice=event.target.value;
+                        if (voice==='luna'||voice==='jasper'||voice==='classic') { scOptions.set({englishWordVoice:voice}); }
+                    }}>
+                        <option value="luna">{getMessage('xbVoiceLuna')}</option>
+                        <option value="jasper">{getMessage('xbVoiceJasper')}</option>
+                        <option value="classic">{getMessage('xbVoiceClassic')}</option>
+                    </select>
+                </label>
+                <div className="item-description">{getMessage('xbWordVoiceHint')}</div>
+                <div key={englishWordVoice} style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:14,marginTop:12,fontSize:16}}>
+                    <strong lang="en">articulate</strong>
+                    <Pronunciations text="articulate" from="en" local dictionary="/ɑɹˈtɪkjəˌɫeɪt/, /ɑɹˈtɪkjəɫət/"/>
+                </div>
+            </div>
+            <div className='opt-section-row'>
+                {getMessage('xbOtherVoice')}
                 <SourceSelect
                     className='border-bottom-select opt-source-select'
                     sourceList={audioSource}

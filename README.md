@@ -19,9 +19,10 @@
 ## 从阅读到复习
 
 - **划词翻译**　翻译源默认分别展开。英语多音词的每个音标后都有一个小喇叭，点击可单独听该读音。点星标收藏，随后可打标签或撤销。
+- **离线发音**　英语单词默认使用 Luna 美式女声。在「设置 → 朗读」可以试听或切换 Jasper 美式男声，也可以沿用旧版。首次播放需要加载本地模型。
 - **查询记录**　按网页或时间回看每次查询，支持搜索、导出和定位原文。整页批量翻译不会填满查询记录。
 - **生词本**　按网站、文章、标签筛选。点「反复查」优先查看近 30 天里跨多个日期查过的词。
-- **每日复习**　每轮最多 10 个到期词。先尝试回忆，再查看释义，按「记住了」或「再练」调整下次复习时间。
+- **每日复习**　可以只练某篇文章里的词，先看词，再按需查看原句。选「忘了」「有点难」「记得」调整下一次练习。支持撤销上一次评分和预览未来七天的计划。
 
 ![生词本里的文章筛选、标签、原句与查询次数](docs/images/vocabulary.png)
 
@@ -29,6 +30,8 @@
 <summary>查看查询记录和每日复习的实际界面</summary>
 
 ![查询记录按网页分组](docs/images/history.png)
+
+![每日复习计划](docs/images/review-plan.png)
 
 ![每日复习卡片](docs/images/review.png)
 
@@ -38,7 +41,7 @@
 
 ## 账号与云同步
 
-[6.3.0 安装包](https://github.com/DarkFlam3Mast3r/xiaobu-translator/releases/download/v6.3.0/xiaobu-translator-6.3.0.zip) 已配好云服务。打开「设置 → 账号与云同步」，新用户点「使用 GitHub 登录」，已有小布邮箱账号的用户可继续用原邮箱和密码登录。换电脑时请使用同一账号。
+[最新安装包](https://github.com/DarkFlam3Mast3r/xiaobu-translator/releases/latest) 已配好云服务。打开「设置 → 账号与云同步」，新用户点「使用 GitHub 登录」，已有小布邮箱账号的用户可继续用原邮箱和密码登录。换电脑时请使用同一账号。
 
 默认只在本机保存。登录后勾选生词本、查询记录或通用设置，点「合并并开启同步」才会开始传输。网页来源和原句默认关闭。右上角显示[待处理条数、进度和上次成功时间](README.zh-CN.md#怎么判断同步是否完成)。
 
@@ -68,4 +71,4 @@ npm run build
 
 ## 来源与许可
 
-小布翻译基于 [可可翻译 ScTranslator 5.11.0](https://github.com/chunibyocola/sc-translator-crx) 改造，沿用 [GNU GPL v3](LICENSE)。新增查询记录、来源与原句、频次统计、间隔复习和布偶猫主题等功能。项目保留 [PDF.js 许可](public/pdf-viewer/LICENSE) 和 [本地音标词典及 meSpeak 语音引擎的来源与许可](public/pronunciation/SOURCE.txt)。
+小布翻译基于 [可可翻译 ScTranslator 5.11.0](https://github.com/chunibyocola/sc-translator-crx) 改造，沿用 [GNU GPL v3](LICENSE)。新增查询记录、来源与原句、频次统计、间隔复习和布偶猫主题等功能。项目保留 [PDF.js 许可](public/pdf-viewer/LICENSE) 和 [音标词典、Kitten TTS、ONNX Runtime Web 和 meSpeak 的来源与许可](public/pronunciation/SOURCE.txt)。

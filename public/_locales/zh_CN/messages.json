@@ -1,4 +1,25 @@
 {
+    "xbPreparingVoice": {
+        "message": "正在准备发音，点击取消"
+    },
+    "xbOtherVoice": {
+        "message": "常规朗读源"
+    },
+    "xbWordVoice": {
+        "message": "英语单词发音"
+    },
+    "xbVoiceLuna": {
+        "message": "Luna · 美式女声"
+    },
+    "xbVoiceJasper": {
+        "message": "Jasper · 美式男声"
+    },
+    "xbVoiceClassic": {
+        "message": "沿用旧版"
+    },
+    "xbWordVoiceHint": {
+        "message": "单词在本机合成，首次播放需短暂加载。点下方喇叭试听两种词尾。"
+    },
     "extName": {
         "message": "小布翻译"
     },
@@ -1246,5 +1267,68 @@
     },
     "xbCloudLOCAL": {
         "message": "操作未完成。本机数据仍在，请稍后重试。"
-    }
+    },
+    "xbStudyToday": { "message": "今天复习 {0} 个词" },
+    "xbStudyLeft": { "message": "本轮还剩 {0} 个词" },
+    "xbStudyDueCount": { "message": "{0} 个到期词" },
+    "xbStudyFreshCount": { "message": "{0} 个新词" },
+    "xbStudyEstimate": { "message": "约 {0} 分钟" },
+    "xbStudyStart": { "message": "开始复习" },
+    "xbStudyResume": { "message": "继续复习" },
+    "xbStudyNext": { "message": "下一轮" },
+    "xbStudyWait": { "message": "下次复习 · {0}" },
+    "xbStudyPlan": { "message": "本轮词单" },
+    "xbStudyAll": { "message": "全部生词" },
+    "xbStudyFilter": { "message": "当前筛选" },
+    "xbStudyFrequent": { "message": "反复查过" },
+    "xbStudyNew": { "message": "新词" },
+    "xbStudyLate": { "message": "逾期 {0} 天" },
+    "xbStudyDue": { "message": "已到期" },
+    "xbStudyRetry": { "message": "再练" },
+    "xbStudyTomorrow": { "message": "明天" },
+    "xbStudyLater": { "message": "今天 {0}" },
+    "xbStudyMinutes": { "message": "10 分钟后" },
+    "xbStudyDays": { "message": "{0} 天后" },
+    "xbStudyFreq": { "message": "{0} 天查了 {1} 次" },
+    "xbStudyEmptySource": { "message": "未保存来源" },
+    "xbStudyBacklog": { "message": "另有 {0} 个词留到下一轮" },
+    "xbStudyWeek": { "message": "未来 7 天" },
+    "xbStudyScheduled": { "message": "已安排 {0} 词" },
+    "xbStudyEmptyDay": { "message": "当天暂未安排复习" },
+    "xbStudyUnsaved": { "message": "近 30 天 · 未收藏" },
+    "xbStudyEmptySuggest": { "message": "近 30 天内，在至少 3 天查过的未收藏词会出现在这里。" },
+    "xbStudySuggest": { "message": "显示反复查询但未收藏的词" },
+    "xbStudyNextTime": { "message": "复习安排" },
+    "xbStudyLast": { "message": "上次复习" },
+    "xbStudyThirty": { "message": "近 30 天" },
+    "xbStudyTry": { "message": "试排接下来的复习" },
+    "xbStudyNoChange": { "message": "不改变进度" },
+    "xbStudyAssume": { "message": "{0}选「{1}」，之后每次都独立想起" },
+    "xbStudyNow": { "message": "这次" },
+    "xbStudyClose": { "message": "关闭" },
+    "xbStudyBack": { "message": "返回计划" },
+    "xbStudyUndo": { "message": "撤销上一步" },
+    "xbStudyFirst": { "message": "首次复习" },
+    "xbStudyHint": { "message": "看原句" },
+    "xbStudySpace": { "message": "空格" },
+    "xbStudyRecall": { "message": "先不看原句，想想这个词的意思。" },
+    "xbStudyNoHint": { "message": "试着回忆词义。这张词卡没有保存原句。" },
+    "xbStudyWithHint": { "message": "结合原句，能想起它的意思吗？" },
+    "xbStudyHelped": { "message": "提示后想起" },
+    "xbStudyPrompt": { "message": "看到释义前，你想起来了吗？" },
+    "xbStudyPromptHint": { "message": "看了原句才想起来，选「有点难」。" },
+    "xbStudyagain": { "message": "忘了" },
+    "xbStudyhard": { "message": "有点难" },
+    "xbStudygood": { "message": "记得" },
+    "xbStudySkip": { "message": "跳过" },
+    "xbStudySkipped": { "message": "已跳过" },
+    "xbStudyNoMeaning": { "message": "还没有可用释义，可将释义补充到笔记，或跳过。" },
+    "xbStudyAddNote": { "message": "补充释义到笔记" },
+    "xbStudyConflict": { "message": "词卡已在别处更新或删除。已保留最新记录，请返回计划。" },
+    "xbStudyFailed": { "message": "未能保存，请重试。" },
+    "xbStudyDone": { "message": "完成了 {0} 个词" },
+    "xbStudyRules": { "message": "复习规则" },
+    "xbStudyGuide": { "message": "先练到期的错词，再练其他到期词，最后补新词。每轮最多 10 个，预计每词 20 秒。同一时间到期，近 30 天查过的天数多的优先。" },
+    "xbStudyKeys": { "message": "按 H 看原句，按空格查看释义，再用数字键评分。看过提示的词最多排到明天。浏览词卡不会改动进度。" },
+    "xbStudyScale": { "message": "忘了就隔 10 分钟再练，同一天第二次忘记留到明天。有点难则退一级，明天再练。独立想起时依次间隔 1、3、7、14、30、60 天。" }
 }

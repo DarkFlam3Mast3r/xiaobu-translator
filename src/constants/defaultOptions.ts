@@ -27,6 +27,7 @@ const defaultOptions: DefaultOptions = {
     styleVarsList: styleVarsList,
     styleVarsIndex: 0,
     btnPosition: { x: 5, y: 5 },
+    englishWordVoice: 'luna',
     audioVolume: 100,
     audioPlaybackRate: 1,
     hideButtonAfterFixedTime: false,

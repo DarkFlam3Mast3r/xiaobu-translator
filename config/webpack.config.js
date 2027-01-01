@@ -43,6 +43,8 @@ module.exports = (env) => {
         optimization: {
             minimize: isEnvProduction,
             minimizer: [new TerserPlugin({
+                // Preserve the upstream ESM runtime and its license comments verbatim.
+                exclude: /^voice\/ort.*\.mjs$/,
                 extractComments: false,
             })],
         },

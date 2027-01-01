@@ -1,3 +1,4 @@
+import type { ReviewState } from './study';
 import type { TranslateRequest } from '../types';
 import type { LookupEntry } from './lookup-history';
 import type { WebpageTranslateResult } from './web-page-translate';
@@ -29,7 +30,7 @@ export type StoreCollectionValue = {
     }[];
     note?: string;
     origin?: { pageUrl?: string; pageTitle?: string; sentence?: string; createdAt: number };
-    review?: { at: number; known: boolean; due: number; streak: number };
+    review?: ReviewState;
     tags?: string[];
 };
 
@@ -127,7 +128,7 @@ const scIndexedDB = (() => {
 
     const withTransaction = async <T,>(
         storeNames: StoreName[], mode: IDBTransactionMode, operate: (transaction: IDBTransaction) => T | Promise<T>,
-        notify: { stores?: StoreName[]; metadataOnly?: boolean } = {}
+        notify: { stores?: StoreName[]; metadataOnly?: boolean; stamp?: string } = {}
     ): Promise<T> => {
         const instance = await getInstance();
         const tracked = mode === 'readwrite' && !storeNames.includes(CLOUD) &&
@@ -147,7 +148,7 @@ const scIndexedDB = (() => {
                     key === DB_STORE_COLLECTION || key === DB_STORE_LOOKUP_HISTORY);
                 if (!notify.metadataOnly && keys.includes(DB_STORE_COLLECTION)) { keys.push('word-list'); }
                 if (keys.length) {
-                    void chrome.storage.local.set(Object.fromEntries(keys.map(key => ['xb:' + key, crypto.randomUUID()])))
+                    void chrome.storage.local.set(Object.fromEntries(keys.map(key => ['xb:' + key, notify.stamp ?? crypto.randomUUID()])))
                         .catch(() => undefined);
                 }
             }
